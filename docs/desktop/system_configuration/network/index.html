@@ -25,12 +25,12 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://www.mocaccino.org/docs/desktop/system_configuration/network/" /><meta property="article:section" content="docs" />
 
-<meta property="article:modified_time" content="2026-11-29T11:18:51+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
+<meta property="article:modified_time" content="2026-11-29T11:22:26+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
 
 <meta itemprop="name" content="Network Configuration">
 <meta itemprop="description" content="Configure wired and wireless networking, static IP addresses, DNS and firewall settings in MocaccinoOS.">
-<meta itemprop="dateModified" content="2026-11-29T11:18:51+01:00" />
-<meta itemprop="wordCount" content="1100">
+<meta itemprop="dateModified" content="2026-11-29T11:22:26+01:00" />
+<meta itemprop="wordCount" content="1205">
 <meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="Network Configuration"/>
 <meta name="twitter:description" content="Configure wired and wireless networking, static IP addresses, DNS and firewall settings in MocaccinoOS."/>
@@ -154,7 +154,7 @@
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="/offline-search-index.ff180e470b9a8370a8e85daac6ca1a7f.json"
+  data-offline-search-index-json-src="/offline-search-index.46f2f470be25154b12d82fe7a52b140f.json"
   data-offline-search-base-href="/"
   data-offline-search-max-results="10"
 >
@@ -177,7 +177,7 @@
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="/offline-search-index.ff180e470b9a8370a8e85daac6ca1a7f.json"
+  data-offline-search-index-json-src="/offline-search-index.46f2f470be25154b12d82fe7a52b140f.json"
   data-offline-search-base-href="/"
   data-offline-search-max-results="10"
 >
@@ -475,56 +475,164 @@
 </code></pre></td></tr></table>
 </div>
 </div><p>List available network interfaces and their current state:</p>
-<pre tabindex="0"><code>nmcli device status
-</code></pre><p>List configured network connections:</p>
-<pre tabindex="0"><code>nmcli connection show
-</code></pre><p>To inspect a particular connection:</p>
-<pre tabindex="0"><code>nmcli connection show &quot;Wired connection 1&quot;
-</code></pre><p>The connection name may differ depending on your installation.</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">nmcli device status
+</code></pre></td></tr></table>
+</div>
+</div><p>List configured network connections:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">nmcli connection show
+</code></pre></td></tr></table>
+</div>
+</div><p>To inspect a particular connection:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">nmcli connection show <span style="color:#ed9d13">&#34;Wired connection 1&#34;</span>
+</code></pre></td></tr></table>
+</div>
+</div><p>The connection name may differ depending on your installation.</p>
 <h3 id="wi-fi"><strong>Wi-Fi</strong></h3>
 <p>List available wireless networks:</p>
-<pre tabindex="0"><code>nmcli device wifi list
-</code></pre><p>Connect to a wireless network:</p>
-<pre tabindex="0"><code>nmcli device wifi connect &quot;SSID&quot; password &quot;password&quot;
-</code></pre><p>Replace <code>SSID</code> and <code>password</code> with the network name and its password.</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">nmcli device wifi list
+</code></pre></td></tr></table>
+</div>
+</div><p>Connect to a wireless network:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">nmcli device wifi connect <span style="color:#ed9d13">&#34;SSID&#34;</span> password <span style="color:#ed9d13">&#34;password&#34;</span>
+</code></pre></td></tr></table>
+</div>
+</div><p>Replace <code>SSID</code> and <code>password</code> with the network name and its password.</p>
 <p>To disconnect a wireless interface:</p>
-<pre tabindex="0"><code>nmcli device disconnect wlan0
-</code></pre><p>Replace <code>wlan0</code> with the name of your wireless interface. You can find it using <code>nmcli device status</code>.</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">nmcli device disconnect wlan0
+</code></pre></td></tr></table>
+</div>
+</div><p>Replace <code>wlan0</code> with the name of your wireless interface. You can find it using <code>nmcli device status</code>.</p>
 <p>Enable or disable Wi-Fi:</p>
-<pre tabindex="0"><code>nmcli radio wifi on
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">nmcli radio wifi on
 nmcli radio wifi off
-</code></pre><h3 id="wired-connections"><strong>Wired connections</strong></h3>
+</code></pre></td></tr></table>
+</div>
+</div><h3 id="wired-connections"><strong>Wired connections</strong></h3>
 <p>Ethernet connections are normally configured automatically using DHCP when a network cable is connected.</p>
 <p>To activate or deactivate an existing connection:</p>
-<pre tabindex="0"><code>nmcli connection up &quot;Wired connection 1&quot;
-nmcli connection down &quot;Wired connection 1&quot;
-</code></pre><p>Use <code>nmcli connection show</code> to find the correct connection name.</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">nmcli connection up <span style="color:#ed9d13">&#34;Wired connection 1&#34;</span>
+nmcli connection down <span style="color:#ed9d13">&#34;Wired connection 1&#34;</span>
+</code></pre></td></tr></table>
+</div>
+</div><p>Use <code>nmcli connection show</code> to find the correct connection name.</p>
 <h3 id="configuring-a-static-ip-address"><strong>Configuring a static IP address</strong></h3>
 <p>NetworkManager normally obtains an IP address automatically through DHCP. If your network requires a static address, you can configure an existing connection manually.</p>
 <p>First, identify the connection:</p>
-<pre tabindex="0"><code>nmcli connection show
-</code></pre><p>Configure the connection with a static IPv4 address:</p>
-<pre tabindex="0"><code>sudo nmcli connection modify &quot;Wired connection 1&quot; \
-    ipv4.method manual \
-    ipv4.addresses 192.168.1.50/24 \
-    ipv4.gateway 192.168.1.1 \
-    ipv4.dns &quot;192.168.1.1&quot;
-</code></pre><p>Replace the example address, gateway and DNS server with values appropriate for your network.</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">nmcli connection show
+</code></pre></td></tr></table>
+</div>
+</div><p>Configure the connection with a static IPv4 address:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">3
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">4
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">5
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo nmcli connection modify <span style="color:#ed9d13">&#34;Wired connection 1&#34;</span> <span style="color:#ed9d13">\
+</span><span style="color:#ed9d13"></span>    ipv4.method manual <span style="color:#ed9d13">\
+</span><span style="color:#ed9d13"></span>    ipv4.addresses 192.168.1.50/24 <span style="color:#ed9d13">\
+</span><span style="color:#ed9d13"></span>    ipv4.gateway 192.168.1.1 <span style="color:#ed9d13">\
+</span><span style="color:#ed9d13"></span>    ipv4.dns <span style="color:#ed9d13">&#34;192.168.1.1&#34;</span>
+</code></pre></td></tr></table>
+</div>
+</div><p>Replace the example address, gateway and DNS server with values appropriate for your network.</p>
 <p>Activate the connection again to apply the changes:</p>
-<pre tabindex="0"><code>sudo nmcli connection up &quot;Wired connection 1&quot;
-</code></pre><p>To return to automatic DHCP configuration:</p>
-<pre tabindex="0"><code>sudo nmcli connection modify &quot;Wired connection 1&quot; \
-    ipv4.method auto \
-    ipv4.addresses &quot;&quot; \
-    ipv4.gateway &quot;&quot; \
-    ipv4.dns &quot;&quot;
-</code></pre><p>Then reactivate the connection:</p>
-<pre tabindex="0"><code>sudo nmcli connection up &quot;Wired connection 1&quot;
-</code></pre><h3 id="using-nmtui"><strong>Using nmtui</strong></h3>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo nmcli connection up <span style="color:#ed9d13">&#34;Wired connection 1&#34;</span>
+</code></pre></td></tr></table>
+</div>
+</div><p>To return to automatic DHCP configuration:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">3
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">4
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">5
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo nmcli connection modify <span style="color:#ed9d13">&#34;Wired connection 1&#34;</span> <span style="color:#ed9d13">\
+</span><span style="color:#ed9d13"></span>    ipv4.method auto <span style="color:#ed9d13">\
+</span><span style="color:#ed9d13"></span>    ipv4.addresses <span style="color:#ed9d13">&#34;&#34;</span> <span style="color:#ed9d13">\
+</span><span style="color:#ed9d13"></span>    ipv4.gateway <span style="color:#ed9d13">&#34;&#34;</span> <span style="color:#ed9d13">\
+</span><span style="color:#ed9d13"></span>    ipv4.dns <span style="color:#ed9d13">&#34;&#34;</span>
+</code></pre></td></tr></table>
+</div>
+</div><p>Then reactivate the connection:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo nmcli connection up <span style="color:#ed9d13">&#34;Wired connection 1&#34;</span>
+</code></pre></td></tr></table>
+</div>
+</div><h3 id="using-nmtui"><strong>Using nmtui</strong></h3>
 <p>If you prefer a menu-driven interface, NetworkManager includes <code>nmtui</code>.</p>
 <p>Start it from a terminal:</p>
-<pre tabindex="0"><code>nmtui
-</code></pre><p>The interface allows you to:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">nmtui
+</code></pre></td></tr></table>
+</div>
+</div><p>The interface allows you to:</p>
 <ul>
 <li>Activate and deactivate connections.</li>
 <li>Edit existing network profiles.</li>
@@ -537,127 +645,352 @@ nmcli connection down &quot;Wired connection 1&quot;
 <p><strong>Important:</strong> Do not run NetworkManager and <code>systemd-networkd</code> to manage the same network interfaces. Switching network managers can interrupt your network connection. If you are connected remotely, make sure you have an alternative way to access the machine before proceeding.</p>
 <h3 id="switching-from-networkmanager"><strong>Switching from NetworkManager</strong></h3>
 <p>Stop and disable NetworkManager:</p>
-<pre tabindex="0"><code>sudo systemctl disable --now NetworkManager
-</code></pre><p>Enable <code>systemd-networkd</code>:</p>
-<pre tabindex="0"><code>sudo systemctl enable --now systemd-networkd
-</code></pre><p>Enable systemd-resolved for DNS resolution:</p>
-<pre tabindex="0"><code>sudo systemctl enable --now systemd-resolved
-</code></pre><p>If your system does not already use the systemd-resolved stub resolver, configure <code>/etc/resolv.conf</code> to point to it:</p>
-<pre tabindex="0"><code>sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
-</code></pre><p>This makes applications use systemd-resolved for DNS queries.</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo systemctl disable --now NetworkManager
+</code></pre></td></tr></table>
+</div>
+</div><p>Enable <code>systemd-networkd</code>:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo systemctl <span style="color:#24909d">enable</span> --now systemd-networkd
+</code></pre></td></tr></table>
+</div>
+</div><p>Enable systemd-resolved for DNS resolution:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo systemctl <span style="color:#24909d">enable</span> --now systemd-resolved
+</code></pre></td></tr></table>
+</div>
+</div><p>If your system does not already use the systemd-resolved stub resolver, configure <code>/etc/resolv.conf</code> to point to it:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+</code></pre></td></tr></table>
+</div>
+</div><p>This makes applications use systemd-resolved for DNS queries.</p>
 <h3 id="identifying-network-interfaces"><strong>Identifying network interfaces</strong></h3>
 <p>List the available network interfaces:</p>
-<pre tabindex="0"><code>networkctl
-</code></pre><p>You can also use:</p>
-<pre tabindex="0"><code>ip link
-</code></pre><p>Example output:</p>
-<pre tabindex="0"><code>IDX LINK    TYPE     OPERATIONAL SETUP
-  1 lo      loopback carrier     unmanaged
-  2 enp3s0  ether    routable    configured
-  3 enp2s0  ether    off         unmanaged
-</code></pre><p>Note the name of the interface you want to configure, such as <code>enp3s0</code>.</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">networkctl
+</code></pre></td></tr></table>
+</div>
+</div><p>You can also use:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">ip link
+</code></pre></td></tr></table>
+</div>
+</div><p>Example output:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">3
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">4
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">IDX LINK    TYPE     OPERATIONAL SETUP
+  <span style="color:#3677a9">1</span> lo      loopback carrier     unmanaged
+  <span style="color:#3677a9">2</span> enp3s0  ether    routable    configured
+  <span style="color:#3677a9">3</span> enp2s0  ether    off         unmanaged
+</code></pre></td></tr></table>
+</div>
+</div><p>Note the name of the interface you want to configure, such as <code>enp3s0</code>.</p>
 <h3 id="configuring-dhcp"><strong>Configuring DHCP</strong></h3>
 <p>Create a network configuration file:</p>
-<pre tabindex="0"><code>sudo mkdir -p /etc/systemd/network
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo mkdir -p /etc/systemd/network
 sudo nano /etc/systemd/network/00-enp3s0.network
-</code></pre><p>Replace <code>enp3s0</code> with your actual interface name.</p>
+</code></pre></td></tr></table>
+</div>
+</div><p>Replace <code>enp3s0</code> with your actual interface name.</p>
 <p>For automatic DHCP configuration, use:</p>
-<pre tabindex="0"><code>[Match]
-Name=enp3s0
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">3
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">4
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">5
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">[Match]
+<span style="color:#40ffff">Name</span>=enp3s0
 
 [Network]
-DHCP=yes
-</code></pre><p>Save the file and restart <code>systemd-networkd</code>:</p>
-<pre tabindex="0"><code>sudo systemctl restart systemd-networkd
-</code></pre><h3 id="configuring-a-static-ip-address-1"><strong>Configuring a static IP address</strong></h3>
+<span style="color:#40ffff">DHCP</span>=yes
+</code></pre></td></tr></table>
+</div>
+</div><p>Save the file and restart <code>systemd-networkd</code>:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo systemctl restart systemd-networkd
+</code></pre></td></tr></table>
+</div>
+</div><h3 id="configuring-a-static-ip-address-1"><strong>Configuring a static IP address</strong></h3>
 <p>To configure a static IPv4 address, use the following configuration:</p>
-<pre tabindex="0"><code>[Match]
-Name=enp3s0
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">3
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">4
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">5
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">6
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">7
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">8
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">9
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">[Match]
+<span style="color:#40ffff">Name</span>=enp3s0
 
 [Network]
-Address=192.168.1.50/24
-DNS=192.168.1.1
+<span style="color:#40ffff">Address</span>=192.168.1.50/24
+<span style="color:#40ffff">DNS</span>=192.168.1.1
 
 [Route]
-Gateway=192.168.1.1
-</code></pre><p>Replace the example addresses with values appropriate for your network.</p>
+<span style="color:#40ffff">Gateway</span>=192.168.1.1
+</code></pre></td></tr></table>
+</div>
+</div><p>Replace the example addresses with values appropriate for your network.</p>
 <p>Restart <code>systemd-networkd</code> to apply the configuration:</p>
-<pre tabindex="0"><code>sudo systemctl restart systemd-networkd
-</code></pre><h3 id="checking-network-status-1"><strong>Checking network status</strong></h3>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo systemctl restart systemd-networkd
+</code></pre></td></tr></table>
+</div>
+</div><h3 id="checking-network-status-1"><strong>Checking network status</strong></h3>
 <p>Check the status of network interfaces:</p>
-<pre tabindex="0"><code>networkctl status
-</code></pre><p>Inspect a specific interface:</p>
-<pre tabindex="0"><code>networkctl status enp3s0
-</code></pre><p>Check the service status:</p>
-<pre tabindex="0"><code>systemctl status systemd-networkd
-</code></pre><p>For DNS troubleshooting, inspect systemd-resolved:</p>
-<pre tabindex="0"><code>resolvectl status
-</code></pre><h2 id="firewall"><strong>Firewall</strong></h2>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">networkctl status
+</code></pre></td></tr></table>
+</div>
+</div><p>Inspect a specific interface:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">networkctl status enp3s0
+</code></pre></td></tr></table>
+</div>
+</div><p>Check the service status:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">systemctl status systemd-networkd
+</code></pre></td></tr></table>
+</div>
+</div><p>For DNS troubleshooting, inspect systemd-resolved:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">resolvectl status
+</code></pre></td></tr></table>
+</div>
+</div><h2 id="firewall"><strong>Firewall</strong></h2>
 <p>MocaccinoOS includes the Linux kernel&rsquo;s <code>nftables</code> firewall framework and the <code>nft</code> userspace utility.</p>
 <p>A firewall is not automatically configured simply because these components are installed. You can create your own ruleset according to the services running on your system.</p>
 <h3 id="checking-the-firewall"><strong>Checking the firewall</strong></h3>
 <p>Check whether the nftables service is running:</p>
-<pre tabindex="0"><code>systemctl status nftables
-</code></pre><p>Display the currently active firewall rules:</p>
-<pre tabindex="0"><code>sudo nft list ruleset
-</code></pre><h3 id="configuring-nftables"><strong>Configuring nftables</strong></h3>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">systemctl status nftables
+</code></pre></td></tr></table>
+</div>
+</div><p>Display the currently active firewall rules:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo nft list ruleset
+</code></pre></td></tr></table>
+</div>
+</div><h3 id="configuring-nftables"><strong>Configuring nftables</strong></h3>
 <p>The main configuration file is:</p>
-<pre tabindex="0"><code>/etc/nftables.conf
-</code></pre><p>You can edit it with:</p>
-<pre tabindex="0"><code>sudo nano /etc/nftables.conf
-</code></pre><p>The following example provides a basic incoming-traffic filtering policy for a typical desktop system using DHCP. It allows loopback traffic, established connections, ICMP traffic and DHCP replies. It also allows SSH connections on port 22.</p>
-<pre tabindex="0"><code>#!/usr/sbin/nft -f
-
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">/etc/nftables.conf
+</code></pre></td></tr></table>
+</div>
+</div><p>You can edit it with:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo nano /etc/nftables.conf
+</code></pre></td></tr></table>
+</div>
+</div><p>The following example provides a basic incoming-traffic filtering policy for a typical desktop system using DHCP. It allows loopback traffic, established connections, ICMP traffic and DHCP replies. It also allows SSH connections on port 22.</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868"> 1
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868"> 2
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868"> 3
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868"> 4
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868"> 5
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868"> 6
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868"> 7
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868"> 8
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868"> 9
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">10
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">11
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">12
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">13
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">14
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">15
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">16
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">17
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">18
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">19
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">20
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">21
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">22
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">23
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">24
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">25
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">26
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">27
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">28
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">29
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">30
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">31
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">32
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">33
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">34
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">35
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">36
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">37
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">38
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">39
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">40
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">41
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">42
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#cd2828;font-weight:bold">#!/usr/sbin/nft -f
+</span><span style="color:#cd2828;font-weight:bold"></span>
 flush ruleset
 
 table inet filter {
     chain input {
-        type filter hook input priority 0;
+        <span style="color:#24909d">type</span> filter hook input priority 0;
         policy drop;
 
-        # Allow loopback traffic
+        <span style="color:#999;font-style:italic"># Allow loopback traffic</span>
         iif lo accept
 
-        # Allow established and related connections
+        <span style="color:#999;font-style:italic"># Allow established and related connections</span>
         ct state established,related accept
 
-        # Drop invalid packets
+        <span style="color:#999;font-style:italic"># Drop invalid packets</span>
         ct state invalid drop
 
-        # Allow ICMP and ICMPv6
+        <span style="color:#999;font-style:italic"># Allow ICMP and ICMPv6</span>
         ip protocol icmp accept
         meta l4proto ipv6-icmp accept
 
-        # Allow DHCPv4 client replies
-        udp sport 67 udp dport 68 accept
+        <span style="color:#999;font-style:italic"># Allow DHCPv4 client replies</span>
+        udp sport <span style="color:#3677a9">67</span> udp dport <span style="color:#3677a9">68</span> accept
 
-        # Allow DHCPv6 client replies
-        udp sport 547 udp dport 546 accept
+        <span style="color:#999;font-style:italic"># Allow DHCPv6 client replies</span>
+        udp sport <span style="color:#3677a9">547</span> udp dport <span style="color:#3677a9">546</span> accept
 
-        # Allow SSH connections
-        tcp dport 22 accept
+        <span style="color:#999;font-style:italic"># Allow SSH connections</span>
+        tcp dport <span style="color:#3677a9">22</span> accept
     }
 
     chain forward {
-        type filter hook forward priority 0;
+        <span style="color:#24909d">type</span> filter hook forward priority 0;
         policy drop;
     }
 
     chain output {
-        type filter hook output priority 0;
+        <span style="color:#24909d">type</span> filter hook output priority 0;
         policy accept;
     }
 }
-</code></pre><p><strong>Important:</strong> This is an example, not a universal firewall configuration. Remove the SSH rule if you do not need remote access, and add rules for any other services you intend to expose. Systems using VPNs, containers, network bridges or other networking configurations may need additional rules.</p>
+</code></pre></td></tr></table>
+</div>
+</div><p><strong>Important:</strong> This is an example, not a universal firewall configuration. Remove the SSH rule if you do not need remote access, and add rules for any other services you intend to expose. Systems using VPNs, containers, network bridges or other networking configurations may need additional rules.</p>
 <p>Before applying a restrictive firewall policy, make sure you understand which services your system needs. Incorrect rules can interrupt network access.</p>
 <h3 id="enabling-nftables"><strong>Enabling nftables</strong></h3>
 <p>After saving the configuration, check it for syntax errors:</p>
-<pre tabindex="0"><code>sudo nft -c -f /etc/nftables.conf
-</code></pre><p>If the configuration is valid, enable the service:</p>
-<pre tabindex="0"><code>sudo systemctl enable --now nftables
-</code></pre><p>Display the active ruleset:</p>
-<pre tabindex="0"><code>sudo nft list ruleset
-</code></pre><p>You can add rules to the <code>input</code> chain to allow additional services. Common examples include:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo nft -c -f /etc/nftables.conf
+</code></pre></td></tr></table>
+</div>
+</div><p>If the configuration is valid, enable the service:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo systemctl <span style="color:#24909d">enable</span> --now nftables
+</code></pre></td></tr></table>
+</div>
+</div><p>Display the active ruleset:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo nft list ruleset
+</code></pre></td></tr></table>
+</div>
+</div><p>You can add rules to the <code>input</code> chain to allow additional services. Common examples include:</p>
 <table>
 <thead>
 <tr>
@@ -700,7 +1033,7 @@ table inet filter {
 	
 	
 	<div class="text-muted mt-5 pt-3 border-top">
-  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/11cda87e0bd40fa589404f2acb3e9d36c781d84c">Move network documentation (11cda87)</a>
+  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/9f04a51dbf0bd00ebf72889a9dcb5980c8ca8090">Update network documentation (9f04a51)</a>
 </div>
 
 </div>
