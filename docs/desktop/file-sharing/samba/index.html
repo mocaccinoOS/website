@@ -19,21 +19,21 @@
 <link rel="icon" type="image/png" href="/favicons/android-192x192.png" sizes="192x192">
 
 <title>Samba | MocaccinoOS</title>
-<meta name="description" content="Configure Samba in MocaccinoOS">
+<meta name="description" content="Configure Samba on MocaccinoOS to share files with Windows, macOS and Linux computers over a local network.">
 <meta property="og:title" content="Samba" />
-<meta property="og:description" content="Configure Samba in MocaccinoOS" />
+<meta property="og:description" content="Configure Samba on MocaccinoOS to share files with Windows, macOS and Linux computers over a local network." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://www.mocaccino.org/docs/desktop/file-sharing/samba/" /><meta property="article:section" content="docs" />
 
-<meta property="article:modified_time" content="2026-11-29T12:19:32+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
+<meta property="article:modified_time" content="2026-11-29T12:21:39+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
 
 <meta itemprop="name" content="Samba">
-<meta itemprop="description" content="Configure Samba in MocaccinoOS">
-<meta itemprop="dateModified" content="2026-11-29T12:19:32+01:00" />
-<meta itemprop="wordCount" content="334">
+<meta itemprop="description" content="Configure Samba on MocaccinoOS to share files with Windows, macOS and Linux computers over a local network.">
+<meta itemprop="dateModified" content="2026-11-29T12:21:39+01:00" />
+<meta itemprop="wordCount" content="1337">
 <meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="Samba"/>
-<meta name="twitter:description" content="Configure Samba in MocaccinoOS"/>
+<meta name="twitter:description" content="Configure Samba on MocaccinoOS to share files with Windows, macOS and Linux computers over a local network."/>
 
 
 
@@ -154,7 +154,7 @@
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="/offline-search-index.f391159f63c79ba0bb29680048ea0fb9.json"
+  data-offline-search-index-json-src="/offline-search-index.d5e23ed96bd6be3a8077afe9f79442cb.json"
   data-offline-search-base-href="/"
   data-offline-search-max-results="10"
 >
@@ -177,7 +177,7 @@
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="/offline-search-index.f391159f63c79ba0bb29680048ea0fb9.json"
+  data-offline-search-index-json-src="/offline-search-index.d5e23ed96bd6be3a8077afe9f79442cb.json"
   data-offline-search-base-href="/"
   data-offline-search-max-results="10"
 >
@@ -278,7 +278,7 @@
   <a href="/docs/desktop/file-sharing/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopfile-sharing"><span class="">File sharing</span></a>
   <ul class="ul-3 foldable">
     <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child active-path" id="m-docsdesktopfile-sharingsamba-li">
-  <a href="/docs/desktop/file-sharing/samba/" title="Samba" class="align-left pl-0 active td-sidebar-link td-sidebar-link__page" id="m-docsdesktopfile-sharingsamba"><span class="td-sidebar-nav-active-item">Samba configuration</span></a>
+  <a href="/docs/desktop/file-sharing/samba/" class="align-left pl-0 active td-sidebar-link td-sidebar-link__page" id="m-docsdesktopfile-sharingsamba"><span class="td-sidebar-nav-active-item">Samba</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopfile-sharingnfs-li">
   <a href="/docs/desktop/file-sharing/nfs/" title="NFS" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopfile-sharingnfs"><span class="">NFS configuration</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopfile-sharingsftp-li">
@@ -377,14 +377,30 @@
 
 <div class="td-toc"><nav id="TableOfContents">
   <ul>
-    <li><a href="#configure-the-global-settings">Configure the Global Settings</a></li>
-    <li><a href="#define-a-share">Define a Share</a>
+    <li><a href="#before-you-begin">Before You Begin</a></li>
+    <li><a href="#configure-samba">Configure Samba</a></li>
+    <li><a href="#create-a-shared-directory">Create a Shared Directory</a></li>
+    <li><a href="#define-the-samba-share">Define the Samba Share</a></li>
+    <li><a href="#add-samba-users">Add Samba Users</a></li>
+    <li><a href="#validate-the-configuration">Validate the Configuration</a></li>
+    <li><a href="#start-and-enable-samba">Start and Enable Samba</a></li>
+    <li><a href="#access-the-share">Access the Share</a>
       <ul>
-        <li><a href="#key-share-options">Key Share Options:</a></li>
+        <li><a href="#windows">Windows</a></li>
+        <li><a href="#linux">Linux</a></li>
+        <li><a href="#macos">macOS</a></li>
       </ul>
     </li>
-    <li><a href="#add-samba-users">Add Samba Users</a></li>
-    <li><a href="#start-and-enable-the-samba-service">Start and Enable the Samba Service</a></li>
+    <li><a href="#firewall-configuration">Firewall Configuration</a></li>
+    <li><a href="#troubleshooting">Troubleshooting</a>
+      <ul>
+        <li><a href="#the-samba-service-does-not-start">The Samba Service Does Not Start</a></li>
+        <li><a href="#the-share-is-not-accessible">The Share Is Not Accessible</a></li>
+        <li><a href="#authentication-fails">Authentication Fails</a></li>
+        <li><a href="#permission-denied-when-writing-files">Permission Denied When Writing Files</a></li>
+      </ul>
+    </li>
+    <li><a href="#further-reading">Further Reading</a></li>
   </ul>
 </nav></div>
 
@@ -427,14 +443,14 @@
     <a href="https://www.mocaccino.org/docs/desktop/file-sharing/">File sharing</a>
   </li>
   <li class="breadcrumb-item active" aria-current="page">
-    <a href="https://www.mocaccino.org/docs/desktop/file-sharing/samba/">Samba configuration</a>
+    <a href="https://www.mocaccino.org/docs/desktop/file-sharing/samba/">Samba</a>
   </li>
   </ol>
 </nav>
             
 <div class="td-content">
 	<h1>Samba</h1>
-	<div class="lead">Configure Samba in MocaccinoOS</div>
+	<div class="lead">Configure Samba on MocaccinoOS to share files with Windows, macOS and Linux computers over a local network.</div>
 	<header class="article-meta">
 		
 		
@@ -450,9 +466,27 @@
 		
 		
 	</header>    
-	<p>Samba allows MocaccinoOS to act as a file and print server for Windows, macOS, and Linux systems using the common Server Message Block (SMB) protocol. Since the core packages are already installed, we only need to focus on configuration and user setup.</p>
-<h2 id="configure-the-global-settings">Configure the Global Settings</h2>
-<p>MocaccinoOS provides a default configuration file. You <strong>must</strong> copy this file before making any changes to create the active configuration:</p>
+	<p>Samba allows a MocaccinoOS computer to share files and printers with other
+devices using the Server Message Block (SMB) protocol.</p>
+<p>This guide covers a basic standalone Samba file server on a local network.
+It explains how to configure a shared directory, create Samba users, start
+the service and connect to the share from another computer.</p>
+<h2 id="before-you-begin">Before You Begin</h2>
+<p>Samba is provided by the MocaccinoOS repositories. The configuration
+examples in this guide assume that Samba is already installed.</p>
+<p>You should also know:</p>
+<ul>
+<li>The directory you want to share.</li>
+<li>Which local users should be allowed to access it.</li>
+<li>The hostname or IP address of the MocaccinoOS computer.</li>
+</ul>
+<p>Samba uses the Linux filesystem permissions in addition to its own
+authentication. A user must have permission to access the shared directory
+on the MocaccinoOS system as well as permission to connect through Samba.</p>
+<h2 id="configure-samba">Configure Samba</h2>
+<p>Samba uses <code>/etc/samba/smb.conf</code> as its main configuration file.</p>
+<p>MocaccinoOS provides a default configuration template. Copy it to create
+the active configuration:</p>
 <div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
 <table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
 <pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
@@ -461,84 +495,414 @@
 <pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo cp /etc/samba/smb.conf.default /etc/samba/smb.conf
 </code></pre></td></tr></table>
 </div>
-</div><p>The main Samba configuration file is now located at <code>/etc/samba/smb.conf</code>. Ensure the <code>[global]</code> section contains basic networking information. If you only need simple sharing, the defaults are usually sufficient.</p>
-<h2 id="define-a-share">Define a Share</h2>
-<p>To create a new shared folder, add a section to the end of your <code>/etc/samba/smb.conf</code> file. Replace <code>/mnt/storage/shared_data</code> with the actual path to your data.</p>
+</div><p>Open the configuration file with your preferred text editor:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo nano /etc/samba/smb.conf
+</code></pre></td></tr></table>
+</div>
+</div><p>The <code>[global]</code> section contains settings that apply to the Samba server.
+For a typical home or small office network, the default workgroup
+<code>WORKGROUP</code> is usually suitable.</p>
+<p>You can change the workgroup name if your network uses a different one:</p>
 <div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
 <table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
 <pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
 </span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
-</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">3
-</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">4
-</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">5
-</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">6
-</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">7
-</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">8
-</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">9
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">[Shared_Docs]
-  <span style="color:#40ffff">comment</span> = Collaborative Document Sharing
-  <span style="color:#40ffff">path</span> = /mnt/storage/shared_data
-  <span style="color:#40ffff">browsable</span> = yes
-  guest <span style="color:#40ffff">ok</span> = no
-  <span style="color:#24909d">read</span> <span style="color:#40ffff">only</span> = no
-  create <span style="color:#40ffff">mask</span> = <span style="color:#3677a9">0775</span>
-  directory <span style="color:#40ffff">mask</span> = <span style="color:#3677a9">0775</span>
-  valid <span style="color:#40ffff">users</span> = @staff, &lt;username&gt;
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-ini" data-lang="ini"><span style="color:#6ab825;font-weight:bold">[global]</span>
+   <span style="color:#bbb">workgroup</span> = <span style="color:#ed9d13">WORKGROUP</span>
 </code></pre></td></tr></table>
 </div>
-</div><h3 id="key-share-options">Key Share Options:</h3>
-<ul>
-<li>
-<p><strong><code>path</code></strong>: The absolute path to the directory being shared.</p>
-</li>
-<li>
-<p><strong><code>browsable</code></strong>: Allows the share to be visible when browsing the network.</p>
-</li>
-<li>
-<p><strong><code>guest ok</code></strong>: If <code>no</code>, authentication is required. If <code>yes</code>, anyone can access it (usually discouraged).</p>
-</li>
-<li>
-<p><strong><code>valid users</code></strong>: Only specified users or groups (prefixed with <code>@</code>) can connect.</p>
-</li>
-</ul>
+</div><p>The default configuration template may contain additional example shares,
+such as <code>[homes]</code> and <code>[printers]</code>. Review these sections and disable any
+that you do not intend to use. In particular, avoid exposing entire home
+directories when you only intend to share a specific folder.</p>
+<h2 id="create-a-shared-directory">Create a Shared Directory</h2>
+<p>For this example, we will create a directory named <code>shared</code> under
+<code>/srv/samba/</code>.</p>
+<p>Create a dedicated group for users who should have access to the share:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo groupadd sambashare
+</code></pre></td></tr></table>
+</div>
+</div><p>Add your Linux user to the new group. Replace <code>username</code> with your
+actual account name:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo usermod -aG sambashare username
+</code></pre></td></tr></table>
+</div>
+</div><p>Create the shared directory and assign ownership to the group:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo install -d -o root -g sambashare -m <span style="color:#3677a9">2770</span> /srv/samba/shared
+</code></pre></td></tr></table>
+</div>
+</div><p>The permissions allow the owner and members of the <code>sambashare</code> group to
+access the directory. The set-group-ID bit (<code>2</code>) ensures that newly
+created files and directories inherit the <code>sambashare</code> group.</p>
+<p>You may need to log out and back in before your new group membership
+takes effect.</p>
+<h2 id="define-the-samba-share">Define the Samba Share</h2>
+<p>Open <code>/etc/samba/smb.conf</code> and add the following section at the end of
+the file:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868"> 1
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868"> 2
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868"> 3
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868"> 4
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868"> 5
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868"> 6
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868"> 7
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868"> 8
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868"> 9
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">10
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-ini" data-lang="ini"><span style="color:#6ab825;font-weight:bold">[Shared]</span>
+   <span style="color:#bbb">comment</span> = <span style="color:#ed9d13">Shared files
+</span><span style="color:#ed9d13">   path = /srv/samba/shared
+</span><span style="color:#ed9d13">   browsable = yes
+</span><span style="color:#ed9d13">   read only = no
+</span><span style="color:#ed9d13">   guest ok = no
+</span><span style="color:#ed9d13">   valid users = @sambashare
+</span><span style="color:#ed9d13">   force group = sambashare
+</span><span style="color:#ed9d13">   create mask = 0660
+</span><span style="color:#ed9d13">   directory mask = 2770</span>
+</code></pre></td></tr></table>
+</div>
+</div><p>The settings used in this example are:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>comment</code></td>
+<td>A short description of the share.</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>The absolute path to the shared directory.</td>
+</tr>
+<tr>
+<td><code>browsable</code></td>
+<td>Makes the share visible when browsing available network shares.</td>
+</tr>
+<tr>
+<td><code>read only</code></td>
+<td>Set to <code>no</code> to allow authorised users to write to the share.</td>
+</tr>
+<tr>
+<td><code>guest ok</code></td>
+<td>Set to <code>no</code> to require authentication.</td>
+</tr>
+<tr>
+<td><code>valid users</code></td>
+<td>Restricts access to members of the specified group.</td>
+</tr>
+<tr>
+<td><code>force group</code></td>
+<td>Uses the specified group for files created through the share.</td>
+</tr>
+<tr>
+<td><code>create mask</code></td>
+<td>Sets the maximum permissions for newly created files.</td>
+</tr>
+<tr>
+<td><code>directory mask</code></td>
+<td>Sets the maximum permissions for newly created directories.</td>
+</tr>
+</tbody>
+</table>
+<p>This configuration allows members of the <code>sambashare</code> group to access
+the share, provided they also have a Samba account.</p>
+<p><strong>Note:</strong> Samba permissions do not override Linux filesystem permissions.
+The underlying directory and its contents must also be accessible to the
+users connecting through Samba.</p>
 <h2 id="add-samba-users">Add Samba Users</h2>
-<p>Samba maintains its own database of passwords, separate from the system&rsquo;s Linux passwords. Any user who needs to access the share must have an existing Linux account and be added to the Samba database.</p>
+<p>Samba maintains its own password database. A Linux user account must
+exist before it can be added to the Samba database.</p>
+<p>Add a user with:</p>
 <div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
 <table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
 <pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
-</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#999;font-style:italic"># Replace &lt;username&gt; with the account name</span>
-$ sudo smbpasswd -a &lt;username&gt;
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo smbpasswd -a username
 </code></pre></td></tr></table>
 </div>
-</div><p>You will be prompted to set a new Samba password for that user.</p>
-<h2 id="start-and-enable-the-samba-service">Start and Enable the Samba Service</h2>
-<p>After configuration, you need to start the Samba service and enable it to persist across reboots.</p>
+</div><p>Replace <code>username</code> with the name of the existing Linux account.</p>
+<p>You will be prompted to enter and confirm a Samba password. This password
+is used when connecting to the share from another computer.</p>
+<p>The Samba password is separate from the user&rsquo;s Linux login password.
+Changing one does not automatically change the other.</p>
+<p>To disable or re-enable a Samba account:</p>
 <div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
 <table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
 <pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
 </span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
-</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">3
-</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">4
-</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">5
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#999;font-style:italic"># Enable the service to start automatically on boot</span>
-sudo systemctl <span style="color:#24909d">enable</span> smb
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo smbpasswd -d username
+$ sudo smbpasswd -e username
+</code></pre></td></tr></table>
+</div>
+</div><p>To remove a user from the Samba password database:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo smbpasswd -x username
+</code></pre></td></tr></table>
+</div>
+</div><p>Removing a Samba account does not remove the corresponding Linux user.</p>
+<h2 id="validate-the-configuration">Validate the Configuration</h2>
+<p>Before starting Samba, check the configuration for syntax errors:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo testparm
+</code></pre></td></tr></table>
+</div>
+</div><p><code>testparm</code> reads <code>/etc/samba/smb.conf</code> and reports configuration errors
+and warnings. Review the output and correct any problems before continuing.</p>
+<p>You can also display the effective configuration:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo testparm -s
+</code></pre></td></tr></table>
+</div>
+</div><p>It is good practice to run <code>testparm</code> after every significant change to
+the Samba configuration.</p>
+<h2 id="start-and-enable-samba">Start and Enable Samba</h2>
+<p>Once the configuration is ready, enable the Samba service and start it
+immediately:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo systemctl <span style="color:#24909d">enable</span> --now smb
+</code></pre></td></tr></table>
+</div>
+</div><p>Check its status:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ systemctl status smb
+</code></pre></td></tr></table>
+</div>
+</div><p>The <code>smb</code> service provides the SMB file-sharing functionality.</p>
+<p>For a basic modern SMB network, this is generally sufficient. The
+additional <code>nmb</code> service provides legacy NetBIOS name and browsing
+functionality and is not normally required when clients can discover the
+server through DNS or connect directly using its hostname or IP address.</p>
+<h2 id="access-the-share">Access the Share</h2>
+<p>Once Samba is running, other computers on the local network can connect
+to the shared directory.</p>
+<h3 id="windows">Windows</h3>
+<p>Open File Explorer and enter the following address in the location bar:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">\\hostname\Shared
+</code></pre></td></tr></table>
+</div>
+</div><p>Replace <code>hostname</code> with the hostname or IP address of the MocaccinoOS
+computer.</p>
+<p>For example:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">\\192.168.1.100\Shared
+</code></pre></td></tr></table>
+</div>
+</div><p>When prompted, enter the Samba username and password created earlier.</p>
+<p>You can also map the share as a network drive through File Explorer.</p>
+<h3 id="linux">Linux</h3>
+<p>Most Linux desktop environments can access SMB shares directly through
+their file manager.</p>
+<p>Enter the following address in the location bar:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">smb://hostname/Shared
+</code></pre></td></tr></table>
+</div>
+</div><p>Alternatively, use <code>smbclient</code> from a terminal to list the available
+shares:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ smbclient -L //hostname -U username
+</code></pre></td></tr></table>
+</div>
+</div><p>To connect directly to the shared directory:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ smbclient //hostname/Shared -U username
+</code></pre></td></tr></table>
+</div>
+</div><p>Replace <code>hostname</code> and <code>username</code> with the appropriate values.</p>
+<h3 id="macos">macOS</h3>
+<p>In Finder, select <strong>Go → Connect to Server</strong> and enter:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">smb://hostname/Shared
+</code></pre></td></tr></table>
+</div>
+</div><p>Authenticate with the Samba username and password when prompted.</p>
+<h2 id="firewall-configuration">Firewall Configuration</h2>
+<p>Samba uses TCP port <code>445</code> for modern SMB file sharing.</p>
+<p>If a firewall is enabled on MocaccinoOS, allow incoming connections to
+this port from trusted devices on your local network.</p>
+<p>Avoid exposing SMB services directly to the internet. Do not forward
+port <code>445</code> from your router to the Samba server.</p>
+<p>The older NetBIOS services use additional ports, but they are not
+normally needed for a basic modern SMB setup.</p>
+<p>For firewall configuration, see
+<a href="../../network/">Network Configuration</a>.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="the-samba-service-does-not-start">The Samba Service Does Not Start</h3>
+<p>Check the service status:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ systemctl status smb
+</code></pre></td></tr></table>
+</div>
+</div><p>Inspect the service logs:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo journalctl -u smb -b
+</code></pre></td></tr></table>
+</div>
+</div><p>Validate the configuration:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo testparm
+</code></pre></td></tr></table>
+</div>
+</div><p>Correct any reported configuration errors and try starting the service
+again.</p>
+<h3 id="the-share-is-not-accessible">The Share Is Not Accessible</h3>
+<p>Check the following:</p>
+<ul>
+<li>The <code>smb</code> service is running.</li>
+<li>The hostname or IP address of the server is correct.</li>
+<li>The firewall allows incoming SMB connections from the local network.</li>
+<li>The share name in the connection address matches the section name
+in <code>smb.conf</code>.</li>
+<li>The connecting user has a Samba account.</li>
+<li>The user is listed in <code>valid users</code> or belongs to the configured group.</li>
+<li>The Linux filesystem permissions allow access to the shared directory.</li>
+</ul>
+<h3 id="authentication-fails">Authentication Fails</h3>
+<p>Make sure the user exists as a Linux account and has been added to the
+Samba password database:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo pdbedit -L
+</code></pre></td></tr></table>
+</div>
+</div><p>If necessary, set the Samba password again:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo smbpasswd username
+</code></pre></td></tr></table>
+</div>
+</div><h3 id="permission-denied-when-writing-files">Permission Denied When Writing Files</h3>
+<p>Samba access permissions and Linux filesystem permissions both apply.</p>
+<p>Check the directory ownership and permissions:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ ls -ld /srv/samba/shared
+</code></pre></td></tr></table>
+</div>
+</div><p>Also check that the user belongs to the <code>sambashare</code> group:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ id username
+</code></pre></td></tr></table>
+</div>
+</div><p>If the user was recently added to the group, log out and back in before
+testing again.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://www.samba.org/samba/docs/">Samba Documentation</a></li>
+<li><a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html">smb.conf manual</a></li>
+<li><a href="https://wiki.gentoo.org/wiki/Samba">Gentoo Wiki: Samba</a></li>
+<li><code>man smb.conf</code></li>
+<li><code>man smbpasswd</code></li>
+<li><code>man testparm</code></li>
+</ul>
 
-<span style="color:#999;font-style:italic"># Start the service immediately</span>
-sudo systemctl start smb
-</code></pre></td></tr></table>
-</div>
-</div>
 	
 	
 	<div class="text-muted mt-5 pt-3 border-top">
-  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/caa898660ca903e6bb9beb983acb72c02758babd">Update Using Luet commands in the command shell (caa8986)</a>
+  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/90c5b9d2f2ce5e9ddd0bcc4cd72686f250fc6cd9">Update Samba (90c5b9d)</a>
 </div>
 
 </div>
