@@ -25,12 +25,12 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://www.mocaccino.org/docs/desktop/system_configuration/display_and_monitors/" /><meta property="article:section" content="docs" />
 
-<meta property="article:modified_time" content="2026-11-29T11:33:43+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
+<meta property="article:modified_time" content="2026-11-29T11:38:13+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
 
 <meta itemprop="name" content="Display and Monitor Configuration">
 <meta itemprop="description" content="Configure display resolution, refresh rates, scaling and multiple monitors in MocaccinoOS.">
-<meta itemprop="dateModified" content="2026-11-29T11:33:43+01:00" />
-<meta itemprop="wordCount" content="902">
+<meta itemprop="dateModified" content="2026-11-29T11:38:13+01:00" />
+<meta itemprop="wordCount" content="922">
 <meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="Display and Monitor Configuration"/>
 <meta name="twitter:description" content="Configure display resolution, refresh rates, scaling and multiple monitors in MocaccinoOS."/>
@@ -154,7 +154,7 @@
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="/offline-search-index.3f7ebccc5625a332c1fa666e3d873aac.json"
+  data-offline-search-index-json-src="/offline-search-index.c2cc27e827a2ff07df750e2670d8db5f.json"
   data-offline-search-base-href="/"
   data-offline-search-max-results="10"
 >
@@ -177,7 +177,7 @@
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="/offline-search-index.3f7ebccc5625a332c1fa666e3d873aac.json"
+  data-offline-search-index-json-src="/offline-search-index.c2cc27e827a2ff07df750e2670d8db5f.json"
   data-offline-search-base-href="/"
   data-offline-search-max-results="10"
 >
@@ -557,12 +557,33 @@ environment&rsquo;s display settings when running Wayland.</p>
 <h2 id="configure-resolution-and-refresh-rate"><strong>Configure Resolution and Refresh Rate</strong></h2>
 <p>On an X11 session, <code>xrandr</code> can change the active display mode.</p>
 <p>First, identify the output name and supported modes:</p>
-<pre tabindex="0"><code>xrandr
-</code></pre><p>Set a resolution:</p>
-<pre tabindex="0"><code>xrandr --output DP-1 --mode 1920x1080
-</code></pre><p>Set a refresh rate:</p>
-<pre tabindex="0"><code>xrandr --output DP-1 --mode 1920x1080 --rate 60
-</code></pre><p>Replace <code>DP-1</code>, the resolution and the refresh rate with values supported by<br>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ xrandr
+</code></pre></td></tr></table>
+</div>
+</div><p>Set a resolution:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ xrandr --output DP-1 --mode 1920x1080
+</code></pre></td></tr></table>
+</div>
+</div><p>Set a refresh rate:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ xrandr --output DP-1 --mode 1920x1080 --rate <span style="color:#3677a9">60</span>
+</code></pre></td></tr></table>
+</div>
+</div><p>Replace <code>DP-1</code>, the resolution and the refresh rate with values supported by<br>
 your display.</p>
 <p>Changes made with <code>xrandr</code> are normally temporary and may be overwritten when<br>
 the desktop session restarts or the display configuration is changed.</p>
@@ -579,16 +600,51 @@ display settings.</p>
 </ul>
 <p>On X11, <code>xrandr</code> can also be used to arrange displays.</p>
 <p>For example, place an external monitor to the right of the primary display:</p>
-<pre tabindex="0"><code>xrandr --output HDMI-1 --auto --right-of DP-1
-</code></pre><p>Place it to the left:</p>
-<pre tabindex="0"><code>xrandr --output HDMI-1 --auto --left-of DP-1
-</code></pre><p>Set a display as the primary output:</p>
-<pre tabindex="0"><code>xrandr --output DP-1 --primary
-</code></pre><p>Disable a display:</p>
-<pre tabindex="0"><code>xrandr --output HDMI-1 --off
-</code></pre><p>Enable a connected display using its preferred mode:</p>
-<pre tabindex="0"><code>xrandr --output HDMI-1 --auto
-</code></pre><p>These examples assume an X11 session. For Wayland, use the display<br>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ xrandr --output HDMI-1 --auto --right-of DP-1
+</code></pre></td></tr></table>
+</div>
+</div><p>Place it to the left:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ xrandr --output HDMI-1 --auto --left-of DP-1
+</code></pre></td></tr></table>
+</div>
+</div><p>Set a display as the primary output:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ xrandr --output DP-1 --primary
+</code></pre></td></tr></table>
+</div>
+</div><p>Disable a display:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ xrandr --output HDMI-1 --off
+</code></pre></td></tr></table>
+</div>
+</div><p>Enable a connected display using its preferred mode:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ xrandr --output HDMI-1 --auto
+</code></pre></td></tr></table>
+</div>
+</div><p>These examples assume an X11 session. For Wayland, use the display<br>
 configuration interface provided by the desktop environment.</p>
 <h2 id="display-scaling"><strong>Display Scaling</strong></h2>
 <p>Display scaling changes the size of interface elements relative to the<br>
@@ -632,10 +688,24 @@ correct display capabilities from being detected.</p>
 <p>If display output stops working or behaves unexpectedly after a graphics<br>
 driver update, verify that the correct driver is installed and loaded.</p>
 <p>You can inspect kernel messages with:</p>
-<pre tabindex="0"><code>sudo journalctl -k -b
-</code></pre><p>To look for graphics-related messages:</p>
-<pre tabindex="0"><code>sudo journalctl -k -b | grep -iE 'drm|gpu|display'
-</code></pre><p>The output may help identify driver initialization failures, connector<br>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo journalctl -k -b
+</code></pre></td></tr></table>
+</div>
+</div><p>To look for graphics-related messages:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo journalctl -k -b | grep -iE <span style="color:#ed9d13">&#39;drm|gpu|display&#39;</span>
+</code></pre></td></tr></table>
+</div>
+</div><p>The output may help identify driver initialization failures, connector<br>
 detection problems or other graphics-related errors.</p>
 <h2 id="further-reading"><strong>Further Reading</strong></h2>
 <ul>
@@ -648,7 +718,7 @@ detection problems or other graphics-related errors.</p>
 	
 	
 	<div class="text-muted mt-5 pt-3 border-top">
-  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/e230fa6c59dbb05230cf589c6d9faec9d8fbf0c3">Add Display and Monitor Configuration (e230fa6)</a>
+  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/54aa6bf291d7d85ade369a1fbaf4942677d558ab">Update Display and Monitor Configuration (54aa6bf)</a>
 </div>
 
 </div>
