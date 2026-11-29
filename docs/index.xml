@@ -1721,11 +1721,13 @@ useful for sharing files between computers on a trusted local network.&lt;/p&gt;
 &lt;/ul&gt;
 &lt;p&gt;This guide covers configuring both roles in MocaccinoOS.&lt;/p&gt;
 &lt;h2 id=&#34;requirements&#34;&gt;Requirements&lt;/h2&gt;
-&lt;p&gt;NFS support requires the NFS utilities and appropriate kernel support.
-The &lt;code&gt;nfs-utils&lt;/code&gt; package provides the server and client utilities.&lt;/p&gt;
-&lt;p&gt;The server and client must be able to communicate over the network. For
-reliable access, it is recommended to use stable IP addresses or hostnames
-that can be resolved consistently.&lt;/p&gt;
+&lt;p&gt;NFS support requires the NFS utilities and appropriate kernel support.&lt;/p&gt;
+&lt;p&gt;The &lt;code&gt;nfs-utils&lt;/code&gt; package, included in the &lt;code&gt;layers/sys-fs&lt;/code&gt; layer, provides
+the NFS server and client utilities. It is already installed in
+MocaccinoOS, so no additional package installation is required.&lt;/p&gt;
+&lt;p&gt;The server and client must be able to communicate over the network.
+For reliable access, it is recommended to use stable IP addresses or
+hostnames that can be resolved consistently.&lt;/p&gt;
 &lt;p&gt;The examples below use:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Server hostname: &lt;code&gt;mocaccino-server&lt;/code&gt;&lt;/li&gt;

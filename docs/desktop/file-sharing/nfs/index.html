@@ -25,12 +25,12 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://www.mocaccino.org/docs/desktop/file-sharing/nfs/" /><meta property="article:section" content="docs" />
 
-<meta property="article:modified_time" content="2026-11-29T12:31:33+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
+<meta property="article:modified_time" content="2026-11-29T12:33:33+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
 
 <meta itemprop="name" content="NFS Configuration">
 <meta itemprop="description" content="Configure Network File System (NFS) in MocaccinoOS to share directories between Linux and Unix-like systems.">
-<meta itemprop="dateModified" content="2026-11-29T12:31:33+01:00" />
-<meta itemprop="wordCount" content="1129">
+<meta itemprop="dateModified" content="2026-11-29T12:33:33+01:00" />
+<meta itemprop="wordCount" content="1148">
 <meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="NFS Configuration"/>
 <meta name="twitter:description" content="Configure Network File System (NFS) in MocaccinoOS to share directories between Linux and Unix-like systems."/>
@@ -154,7 +154,7 @@
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="/offline-search-index.a33ea8053b98af96ef2d7f27fa220ca4.json"
+  data-offline-search-index-json-src="/offline-search-index.31c98c4c55f72ab2bc56fe33216a181c.json"
   data-offline-search-base-href="/"
   data-offline-search-max-results="10"
 >
@@ -177,7 +177,7 @@
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="/offline-search-index.a33ea8053b98af96ef2d7f27fa220ca4.json"
+  data-offline-search-index-json-src="/offline-search-index.31c98c4c55f72ab2bc56fe33216a181c.json"
   data-offline-search-base-href="/"
   data-offline-search-max-results="10"
 >
@@ -480,11 +480,13 @@ useful for sharing files between computers on a trusted local network.</p>
 </ul>
 <p>This guide covers configuring both roles in MocaccinoOS.</p>
 <h2 id="requirements">Requirements</h2>
-<p>NFS support requires the NFS utilities and appropriate kernel support.
-The <code>nfs-utils</code> package provides the server and client utilities.</p>
-<p>The server and client must be able to communicate over the network. For
-reliable access, it is recommended to use stable IP addresses or hostnames
-that can be resolved consistently.</p>
+<p>NFS support requires the NFS utilities and appropriate kernel support.</p>
+<p>The <code>nfs-utils</code> package, included in the <code>layers/sys-fs</code> layer, provides
+the NFS server and client utilities. It is already installed in
+MocaccinoOS, so no additional package installation is required.</p>
+<p>The server and client must be able to communicate over the network.
+For reliable access, it is recommended to use stable IP addresses or
+hostnames that can be resolved consistently.</p>
 <p>The examples below use:</p>
 <ul>
 <li>Server hostname: <code>mocaccino-server</code></li>
@@ -835,7 +837,7 @@ and can create a significant security risk.</p>
 	
 	
 	<div class="text-muted mt-5 pt-3 border-top">
-  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/5548c90bcaf59def5622bc2412a221a2d736496f">Update NFS (5548c90)</a>
+  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/c8708f288485138691bbd51f5888b9345293f012">Update NFS (c8708f2)</a>
 </div>
 
 </div>
