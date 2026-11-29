@@ -47,15 +47,15 @@ Once the service is running, the system can accept SSH and SFTP connections.
 
 ### Finding your IP address
 
-To find the IP addresses assigned to your system:
+To display the IP addresses assigned to your network interfaces, run:
 
 ```bash
-$ hostname -I
+$ ip -brief address
 ```
 
-You can also use the system hostname if it is resolvable by the client computer.
+Look for the `UP` network interface and its `inet` (IPv4) or `inet6` (IPv6) address. Use the address reachable from the client computer.
 
-For reliable access between computers on the same network, using a stable IP address or a hostname that can be resolved consistently is recommended.
+You can also use the system hostname instead, provided it can be resolved by the client computer.
 
 ### Firewall configuration
 
