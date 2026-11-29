@@ -25,11 +25,11 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://www.mocaccino.org/docs/desktop/system_configuration/power_management/" /><meta property="article:section" content="docs" />
 
-<meta property="article:modified_time" content="2026-11-29T11:45:10+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
+<meta property="article:modified_time" content="2026-11-29T11:48:17+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
 
 <meta itemprop="name" content="Power Management">
 <meta itemprop="description" content="Configure power management, battery behaviour, suspend and hibernation in MocaccinoOS.">
-<meta itemprop="dateModified" content="2026-11-29T11:45:10+01:00" />
+<meta itemprop="dateModified" content="2026-11-29T11:48:17+01:00" />
 <meta itemprop="wordCount" content="994">
 <meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="Power Management"/>
@@ -154,7 +154,7 @@
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="/offline-search-index.6c80a00981a82b94caea857f5c2ea1f5.json"
+  data-offline-search-index-json-src="/offline-search-index.50ba79c845eae6dcda960aaa9a539e64.json"
   data-offline-search-base-href="/"
   data-offline-search-max-results="10"
 >
@@ -177,7 +177,7 @@
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="/offline-search-index.6c80a00981a82b94caea857f5c2ea1f5.json"
+  data-offline-search-index-json-src="/offline-search-index.50ba79c845eae6dcda960aaa9a539e64.json"
   data-offline-search-base-href="/"
   data-offline-search-max-results="10"
 >
@@ -552,9 +552,15 @@ state in memory.</p>
 <p>It consumes a small amount of power and allows the system to resume quickly.<br>
 If power is completely lost while suspended, unsaved work may be lost.</p>
 <p>To suspend the system:</p>
-<p>bash</p>
-<pre tabindex="0"><code>$ sudo systemctl suspend
-</code></pre><h3 id="hibernate"><strong>Hibernate</strong></h3>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo systemctl <span style="color:#24909d">suspend</span>
+</code></pre></td></tr></table>
+</div>
+</div><h3 id="hibernate"><strong>Hibernate</strong></h3>
 <p>Hibernation saves the system state to persistent storage and powers off the<br>
 computer.</p>
 <p>Unlike suspend, hibernation does not require continuous power to preserve<br>
@@ -833,7 +839,7 @@ requirements.</p>
 	
 	
 	<div class="text-muted mt-5 pt-3 border-top">
-  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/82a9233741631fbc9584ffcff0bf2143b2d69274">Update Power Management (82a9233)</a>
+  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/d7f4a3b78d4c69590dfaa70d8285bd88f5618742">Update Power Management (d7f4a3b)</a>
 </div>
 
 </div>
