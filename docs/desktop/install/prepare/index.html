@@ -19,21 +19,21 @@
 <link rel="icon" type="image/png" href="/favicons/android-192x192.png" sizes="192x192">
 
 <title>Preparing Boot Media | MocaccinoOS</title>
-<meta name="description" content="How to write MocaccinoOS to a USB stick, DVD, or boot it directly from your hard drive">
+<meta name="description" content="Create bootable installation media for MocaccinoOS using a USB drive, DVD or an existing GRUB installation.">
 <meta property="og:title" content="Preparing Boot Media" />
-<meta property="og:description" content="How to write MocaccinoOS to a USB stick, DVD, or boot it directly from your hard drive" />
+<meta property="og:description" content="Create bootable installation media for MocaccinoOS using a USB drive, DVD or an existing GRUB installation." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://www.mocaccino.org/docs/desktop/install/prepare/" /><meta property="article:section" content="docs" />
 
-<meta property="article:modified_time" content="2026-11-29T13:24:21+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
+<meta property="article:modified_time" content="2026-11-29T13:49:12+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
 
 <meta itemprop="name" content="Preparing Boot Media">
-<meta itemprop="description" content="How to write MocaccinoOS to a USB stick, DVD, or boot it directly from your hard drive">
-<meta itemprop="dateModified" content="2026-11-29T13:24:21+01:00" />
-<meta itemprop="wordCount" content="554">
+<meta itemprop="description" content="Create bootable installation media for MocaccinoOS using a USB drive, DVD or an existing GRUB installation.">
+<meta itemprop="dateModified" content="2026-11-29T13:49:12+01:00" />
+<meta itemprop="wordCount" content="1004">
 <meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="Preparing Boot Media"/>
-<meta name="twitter:description" content="How to write MocaccinoOS to a USB stick, DVD, or boot it directly from your hard drive"/>
+<meta name="twitter:description" content="Create bootable installation media for MocaccinoOS using a USB drive, DVD or an existing GRUB installation."/>
 
 
 
@@ -154,7 +154,7 @@
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="/offline-search-index.9036a21b65cf21b8e4c74ca40c5b899b.json"
+  data-offline-search-index-json-src="/offline-search-index.4541dc35198824c9d54c894edc35872a.json"
   data-offline-search-base-href="/"
   data-offline-search-max-results="10"
 >
@@ -177,7 +177,7 @@
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="/offline-search-index.9036a21b65cf21b8e4c74ca40c5b899b.json"
+  data-offline-search-index-json-src="/offline-search-index.4541dc35198824c9d54c894edc35872a.json"
   data-offline-search-base-href="/"
   data-offline-search-max-results="10"
 >
@@ -370,22 +370,26 @@
 
 <div class="td-toc"><nav id="TableOfContents">
   <ul>
-    <li><a href="#option-1-usb-stick-recommended">Option 1: USB Stick (Recommended)</a>
+    <li><a href="#before-you-begin">Before you begin</a></li>
+    <li><a href="#creating-a-bootable-usb-drive">Creating a bootable USB drive</a>
       <ul>
-        <li><a href="#using-etcher-beginner-friendly">Using Etcher (Beginner-friendly)</a></li>
-        <li><a href="#using-ventoy-multiboot">Using Ventoy (Multiboot)</a></li>
-        <li><a href="#using-dd-linux-command-line">Using <code>dd</code> (Linux command line)</a></li>
+        <li><a href="#using-balenaetcher">Using balenaEtcher</a></li>
+        <li><a href="#using-ventoy">Using Ventoy</a></li>
+        <li><a href="#using-the-command-line">Using the command line</a></li>
       </ul>
     </li>
-    <li><a href="#option-2-dvd">Option 2: DVD</a></li>
-    <li><a href="#option-3-boot-from-iso-file-on-hard-drive-advanced">Option 3: Boot from ISO file on Hard Drive (Advanced)</a>
+    <li><a href="#creating-a-bootable-dvd">Creating a bootable DVD</a></li>
+    <li><a href="#booting-directly-from-an-iso-file-using-grub">Booting directly from an ISO file using GRUB</a>
       <ul>
-        <li><a href="#preparing-the-iso-file">Preparing the ISO file</a></li>
-        <li><a href="#adding-a-grub-menu-entry">Adding a GRUB menu entry</a></li>
-        <li><a href="#manual-boot-from-the-grub-console">Manual boot from the GRUB console</a></li>
         <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#preparing-the-iso-image">Preparing the ISO image</a></li>
+        <li><a href="#adding-a-grub-menu-entry">Adding a GRUB menu entry</a></li>
+        <li><a href="#booting-manually-from-the-grub-console">Booting manually from the GRUB console</a></li>
       </ul>
     </li>
+    <li><a href="#booting-from-the-prepared-media">Booting from the prepared media</a></li>
+    <li><a href="#next-steps">Next steps</a></li>
+    <li><a href="#further-reading">Further reading</a></li>
   </ul>
 </nav></div>
 
@@ -435,7 +439,7 @@
             
 <div class="td-content">
 	<h1>Preparing Boot Media</h1>
-	<div class="lead">How to write MocaccinoOS to a USB stick, DVD, or boot it directly from your hard drive</div>
+	<div class="lead">Create bootable installation media for MocaccinoOS using a USB drive, DVD or an existing GRUB installation.</div>
 	<header class="article-meta">
 		
 		
@@ -451,124 +455,200 @@
 		
 		
 	</header>    
-	<p>Once you have downloaded a MocaccinoOS ISO, you need to make it bootable. This page covers three methods: USB stick (recommended), DVD, and booting directly from an ISO file on your hard drive using GRUB.</p>
-<h2 id="option-1-usb-stick-recommended">Option 1: USB Stick (Recommended)</h2>
-<p>This is the simplest and most reliable method for most users.</p>
-<h3 id="using-etcher-beginner-friendly">Using Etcher (Beginner-friendly)</h3>
-<p><a href="https://etcher.balena.io">balenaEtcher</a> is a free, cross-platform tool that works on Linux, Windows, and macOS.</p>
-<ol>
-<li>Download and install balenaEtcher.</li>
-<li>Click <strong>Flash from file</strong> and select the MocaccinoOS ISO.</li>
-<li>Click <strong>Select target</strong> and choose your USB stick.</li>
-<li>Click <strong>Flash</strong> and wait for the process to complete.</li>
-</ol>
-<h3 id="using-ventoy-multiboot">Using Ventoy (Multiboot)</h3>
-<p><a href="https://www.ventoy.net">Ventoy</a> lets you store multiple ISOs on a single USB stick and boot any of them from a menu.</p>
-<ol>
-<li>Install Ventoy to your USB stick using the Ventoy installer.</li>
-<li>Copy the MocaccinoOS ISO to the USB stick — no further steps needed.</li>
-<li>Boot from the USB and select MocaccinoOS from the Ventoy menu.</li>
-</ol>
-<h3 id="using-dd-linux-command-line">Using <code>dd</code> (Linux command line)</h3>
-<p>Replace <code>/dev/sdX</code> with your USB device (check with <code>lsblk</code> first — <strong>do not</strong> select your hard drive):</p>
+	<p>Before installing MocaccinoOS, you need to prepare bootable media from the downloaded ISO image. This page describes three methods: creating a bootable USB drive (recommended), burning a DVD, or booting the ISO directly from an existing Linux installation using GRUB.</p>
+<h2 id="before-you-begin">Before you begin</h2>
+<p>Make sure you have downloaded the MocaccinoOS ISO image you want to install.</p>
+<p>If a checksum is published alongside the ISO, verify the downloaded file before writing it to your boot media. This helps detect incomplete or corrupted downloads.</p>
+<p>On Linux, calculate the SHA-256 checksum:</p>
 <div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
 <table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
 <pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo dd <span style="color:#6ab825;font-weight:bold">if</span>=MocaccinoOS-COSMIC-0.20260605.iso <span style="color:#40ffff">of</span>=/dev/sdX <span style="color:#40ffff">bs</span>=4M <span style="color:#40ffff">status</span>=progress <span style="color:#40ffff">oflag</span>=sync
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sha256sum MocaccinoOS.iso
 </code></pre></td></tr></table>
 </div>
-</div><hr>
-<h2 id="option-2-dvd">Option 2: DVD</h2>
-<p>Burn the ISO to a blank DVD using your preferred tool:</p>
+</div><p>Compare the result with the checksum published for that ISO.</p>
+<h2 id="creating-a-bootable-usb-drive">Creating a bootable USB drive</h2>
+<p>A USB drive is the simplest and most convenient way to install MocaccinoOS. You will need a USB drive with sufficient capacity for the ISO image. All existing data on the drive will be erased.</p>
+<p>There are several ways to create the bootable drive.</p>
+<h3 id="using-balenaetcher">Using balenaEtcher</h3>
+<p><a href="https://etcher.balena.io/">balenaEtcher</a> is a graphical, cross-platform application available for Linux, Windows and macOS.</p>
+<ol>
+<li>Download and install balenaEtcher.</li>
+<li>Start the application and select <strong>Flash from file</strong>.</li>
+<li>Choose the downloaded MocaccinoOS ISO image.</li>
+<li>Select <strong>Select target</strong> and choose your USB drive.</li>
+<li>Click <strong>Flash</strong> and wait for the process to complete.</li>
+<li>Safely remove the USB drive when the operation has finished.</li>
+</ol>
+<h3 id="using-ventoy">Using Ventoy</h3>
+<p><a href="https://www.ventoy.net/">Ventoy</a> allows you to keep multiple ISO images on a single USB drive and select which one to boot.</p>
+<ol>
+<li>Download Ventoy from its official website.</li>
+<li>Install Ventoy on your USB drive using the Ventoy installer.</li>
+<li>Copy the MocaccinoOS ISO image to the USB drive.</li>
+<li>Boot your computer from the USB drive.</li>
+<li>Select the MocaccinoOS ISO from the Ventoy menu.</li>
+</ol>
+<p>Ventoy is convenient for testing different distributions or keeping multiple installation images available. Compatibility can depend on the ISO and firmware, so use a directly written USB drive if Ventoy does not boot the image correctly.</p>
+<h3 id="using-the-command-line">Using the command line</h3>
+<p>On Linux, you can write the ISO image directly to a USB drive using <code>dd</code>.</p>
+<p>First, identify your USB device:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ lsblk -o NAME,SIZE,MODEL,TRAN,MOUNTPOINTS
+</code></pre></td></tr></table>
+</div>
+</div><p>Make sure you identify the correct device. The target must be the whole USB drive, not one of its partitions.</p>
+<p>For example:</p>
 <ul>
-<li><strong>Linux:</strong> <code>growisofs -dvd-compat -Z /dev/dvd=MocaccinoOS.iso</code></li>
-<li><strong>Windows:</strong> Right-click the ISO and choose <strong>Burn disc image</strong>.</li>
-<li><strong>macOS:</strong> Use Disk Utility → <strong>Burn</strong>.</li>
+<li><code>/dev/sdb</code> is a USB drive.</li>
+<li><code>/dev/sdb1</code> is a partition on that drive.</li>
+<li><code>/dev/nvme0n1</code> may be an NVMe drive.</li>
 </ul>
-<hr>
-<h2 id="option-3-boot-from-iso-file-on-hard-drive-advanced">Option 3: Boot from ISO file on Hard Drive (Advanced)</h2>
-<p>If you already have a Linux system with GRUB installed, you can boot MocaccinoOS directly from an ISO file stored on your hard drive — no USB stick or DVD required. This is useful for testing or multiboot setups.</p>
-<blockquote>
-<p><strong>Note:</strong> This method only works with MocaccinoOS ISOs. It cannot be used with ISOs from other distributions.</p>
-</blockquote>
-<h3 id="preparing-the-iso-file">Preparing the ISO file</h3>
-<p>Copy the MocaccinoOS ISO to a location on your hard drive, for example:</p>
+<p>Unmount any mounted partitions on the USB drive before proceeding.</p>
+<p>Write the ISO image to the device:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo dd <span style="color:#6ab825;font-weight:bold">if</span>=MocaccinoOS.iso <span style="color:#40ffff">of</span>=/dev/sdX <span style="color:#40ffff">bs</span>=4M <span style="color:#40ffff">status</span>=progress <span style="color:#40ffff">conv</span>=fsync
+</code></pre></td></tr></table>
+</div>
+</div><p>Replace <code>MocaccinoOS.iso</code> with the actual ISO filename and <code>/dev/sdX</code> with your USB device.</p>
+<p><strong>Warning:</strong> This operation overwrites the selected device completely. Selecting the wrong device can destroy the data on your system disk.</p>
+<p>Once the command finishes, safely remove the USB drive.</p>
+<h2 id="creating-a-bootable-dvd">Creating a bootable DVD</h2>
+<p>If your computer has an optical drive, you can also burn the ISO image to a DVD.</p>
+<p>Use your preferred disc-burning application:</p>
+<ul>
+<li><strong>Linux:</strong> Use an application such as K3b or Brasero and select the option to burn an image.</li>
+<li><strong>Windows:</strong> Right-click the ISO file and choose <strong>Burn disc image</strong>.</li>
+<li><strong>macOS:</strong> Use Disk Utility to burn the image.</li>
+</ul>
+<p>Make sure you burn the ISO as a disc image rather than copying the ISO file onto the DVD as a regular file.</p>
+<h2 id="booting-directly-from-an-iso-file-using-grub">Booting directly from an ISO file using GRUB</h2>
+<p>This method allows you to boot MocaccinoOS directly from an ISO image stored on your hard drive, without creating a USB drive or DVD.</p>
+<p>This method is supported by MocaccinoOS release images newer than 26.06.</p>
+<h3 id="requirements">Requirements</h3>
+<ul>
+<li>An existing Linux installation using GRUB2.</li>
+<li>A MocaccinoOS ISO image.</li>
+<li>The ISO must be stored on a filesystem supported by the MocaccinoOS initramfs, such as ext2/3/4, FAT32 or NTFS.</li>
+<li>Sufficient free space on the partition containing the ISO image.</li>
+</ul>
+<h3 id="preparing-the-iso-image">Preparing the ISO image</h3>
+<p>Create a directory for ISO images and copy the downloaded image into it:</p>
 <div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
 <table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
 <pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
 </span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo mkdir -p /boot/iso
-sudo cp MocaccinoOS-COSMIC-0.20260605.iso /boot/iso/
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo mkdir -p /boot/iso
+$ sudo cp MocaccinoOS.iso /boot/iso/
 </code></pre></td></tr></table>
 </div>
-</div><h3 id="adding-a-grub-menu-entry">Adding a GRUB menu entry</h3>
-
-
-<div class="alert alert-primary" role="alert">
-<h4 class="alert-heading">Note</h4>
-
-    This feature is only available on release images &gt; 26.06
-
-</div>
-
-<p>Add the following to <code>/etc/grub.d/40_custom</code>, adjusting the <code>isofile</code> path to match your ISO:</p>
-<pre tabindex="0"><code class="language-grub" data-lang="grub">menuentry &quot;MocaccinoOS Live (ISO Loopback)&quot; {
-    set isofile=&quot;/boot/iso/MocaccinoOS-COSMIC-0.20260605.iso&quot;
+</div><p>The example above assumes that <code>/boot</code> is accessible from your existing Linux installation.</p>
+<h3 id="adding-a-grub-menu-entry">Adding a GRUB menu entry</h3>
+<p>Edit <code>/etc/grub.d/40_custom</code> with your preferred text editor and add the following entry:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">3
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">4
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">5
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">6
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">7
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">menuentry &#34;MocaccinoOS Live (ISO Loopback)&#34; {
+    set isofile=&#34;/boot/iso/MocaccinoOS.iso&#34;
     search --no-floppy --file --set=root $isofile
     loopback loop $isofile
     linux (loop)/boot/kernel.xz iso-scan/filename=$isofile rootdelay=5 quiet
     initrd (loop)/boot/rootfs.xz
 }
-</code></pre><p><strong>Parameter details:</strong></p>
+</code></pre></td></tr></table>
+</div>
+</div><p>Adjust <code>isofile</code> to match the location and filename of your ISO image.</p>
+<p>The entry uses the following parameters:</p>
 <ul>
-<li><strong><code>isofile</code></strong>: The path to the ISO file, relative to the root of the partition it resides on.</li>
-<li><strong><code>iso-scan/filename</code></strong>: Tells the MocaccinoOS initramfs which ISO file to find and mount.</li>
-<li><strong><code>rootdelay=5</code></strong>: Recommended — gives the kernel time to initialize storage devices before scanning.</li>
+<li><code>isofile</code>: Path to the ISO image, relative to the root of the partition containing it.</li>
+<li><code>search</code>: Locates the partition containing the ISO image.</li>
+<li><code>loopback</code>: Makes the ISO image accessible to GRUB as a loopback device.</li>
+<li><code>iso-scan/filename</code>: Tells the MocaccinoOS initramfs which ISO image to locate and mount.</li>
+<li><code>rootdelay=5</code>: Gives the kernel additional time to initialize storage devices.</li>
 </ul>
-<p>Then regenerate your GRUB configuration:</p>
+<p>Regenerate the GRUB configuration:</p>
 <div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
 <table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
 <pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo grub-mkconfig -o /boot/grub/grub.cfg
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo grub-mkconfig -o /boot/grub/grub.cfg
 </code></pre></td></tr></table>
 </div>
-</div><p>Reboot and select <strong>MocaccinoOS Live (ISO Loopback)</strong> from the GRUB menu.</p>
-<h3 id="manual-boot-from-the-grub-console">Manual boot from the GRUB console</h3>
-<p>If you are at the GRUB command line, you can boot manually:</p>
+</div><p>Reboot your computer and select <strong>MocaccinoOS Live (ISO Loopback)</strong> from the GRUB menu.</p>
+<h3 id="booting-manually-from-the-grub-console">Booting manually from the GRUB console</h3>
+<p>You can also boot the ISO manually from the GRUB command line.</p>
+<p>First, locate the partition containing the ISO image:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">grub&gt; search --no-floppy --file --set=root /boot/iso/MocaccinoOS.iso
+</code></pre></td></tr></table>
+</div>
+</div><p>Then create the loopback device and load the kernel and initramfs:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">3
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">4
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">grub&gt; loopback loop /boot/iso/MocaccinoOS.iso
+grub&gt; linux (loop)/boot/kernel.xz iso-scan/filename=/boot/iso/MocaccinoOS.iso rootdelay=5
+grub&gt; initrd (loop)/boot/rootfs.xz
+grub&gt; boot
+</code></pre></td></tr></table>
+</div>
+</div><p>Note that <code>rootfs.xz</code> is the MocaccinoOS live initramfs, despite its filename.</p>
+<h2 id="booting-from-the-prepared-media">Booting from the prepared media</h2>
+<p>Once your USB drive or DVD is ready:</p>
 <ol>
-<li><strong>Find and set root to the partition containing the ISO:</strong>
-<code>grub&gt; search --no-floppy --file --set=root /boot/iso/MocaccinoOS.iso</code></li>
-<li><strong>Loop-mount the ISO:</strong>
-<code>grub&gt; loopback loop /boot/iso/MocaccinoOS.iso</code></li>
-<li><strong>Load the kernel:</strong>
-<code>grub&gt; linux (loop)/boot/kernel.xz iso-scan/filename=/boot/iso/MocaccinoOS.iso rootdelay=5</code></li>
-<li><strong>Load the initramfs:</strong>
-<code>grub&gt; initrd (loop)/boot/rootfs.xz</code>
-<blockquote>
-<p>Note: <code>rootfs.xz</code> is the MocaccinoOS live initramfs, despite the name.</p>
-</blockquote>
-</li>
-<li><strong>Boot:</strong>
-<code>grub&gt; boot</code></li>
+<li>Connect the USB drive or insert the DVD.</li>
+<li>Restart your computer.</li>
+<li>Open the firmware boot menu. The key varies by manufacturer and is commonly F8, F11, F12 or Esc.</li>
+<li>Select the USB drive or optical drive.</li>
+<li>Wait for the MocaccinoOS boot menu to appear.</li>
 </ol>
-<h3 id="requirements">Requirements</h3>
+<p>If the system does not boot from the selected device, check the firmware boot order and confirm that the boot mode is compatible with your installation media.</p>
+<p>For additional troubleshooting, consult your motherboard or computer manufacturer&rsquo;s documentation.</p>
+<h2 id="next-steps">Next steps</h2>
+<p>Once MocaccinoOS has booted successfully, you can explore the live environment and proceed with the installation.</p>
+<p>See <a href="../installation/">Installation</a> for instructions on installing MocaccinoOS using the Calamares installer.</p>
+<h2 id="further-reading">Further reading</h2>
 <ul>
-<li>The ISO must be a MocaccinoOS ISO. ISOs from other distributions will not work with this method.</li>
-<li>The ISO must be stored on a filesystem supported by the initramfs (ext2/4, FAT32, NTFS).</li>
-<li>An existing GRUB2 installation is required.</li>
-<li>The path to the ISO must be the absolute path from the root of the partition it resides on.</li>
+<li><a href="../download/">MocaccinoOS Downloads</a></li>
+<li><a href="https://etcher.balena.io/">balenaEtcher</a></li>
+<li><a href="https://www.ventoy.net/">Ventoy</a></li>
+<li><a href="https://www.gnu.org/software/grub/manual/grub/grub.html">GNU GRUB Manual</a></li>
 </ul>
 
 	
 	
 	<div class="text-muted mt-5 pt-3 border-top">
-  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/6b5a56ca50cb9926ebf549288fc1c0b782245f29">Update pages weight (6b5a56c)</a>
+  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/45aec617fab4134687a9849f1bfc6c30349d27de">Update Preparing Boot Media (45aec61)</a>
 </div>
 
 </div>
