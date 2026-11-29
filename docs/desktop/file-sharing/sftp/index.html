@@ -19,21 +19,21 @@
 <link rel="icon" type="image/png" href="/favicons/android-192x192.png" sizes="192x192">
 
 <title>Secure File Transfer (SFTP) | MocaccinoOS</title>
-<meta name="description" content="Learn how to transfer files securely with SFTP using the built-in OpenSSH service in MocaccinoOS">
+<meta name="description" content="Transfer files securely between computers using SFTP and the built-in OpenSSH service in MocaccinoOS.">
 <meta property="og:title" content="Secure File Transfer (SFTP)" />
-<meta property="og:description" content="Learn how to transfer files securely with SFTP using the built-in OpenSSH service in MocaccinoOS" />
+<meta property="og:description" content="Transfer files securely between computers using SFTP and the built-in OpenSSH service in MocaccinoOS." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://www.mocaccino.org/docs/desktop/file-sharing/sftp/" /><meta property="article:section" content="docs" />
 
-<meta property="article:modified_time" content="2026-11-29T18:42:04+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
+<meta property="article:modified_time" content="2026-11-29T18:45:34+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
 
 <meta itemprop="name" content="Secure File Transfer (SFTP)">
-<meta itemprop="description" content="Learn how to transfer files securely with SFTP using the built-in OpenSSH service in MocaccinoOS">
-<meta itemprop="dateModified" content="2026-11-29T18:42:04+01:00" />
-<meta itemprop="wordCount" content="366">
+<meta itemprop="description" content="Transfer files securely between computers using SFTP and the built-in OpenSSH service in MocaccinoOS.">
+<meta itemprop="dateModified" content="2026-11-29T18:45:34+01:00" />
+<meta itemprop="wordCount" content="1606">
 <meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="Secure File Transfer (SFTP)"/>
-<meta name="twitter:description" content="Learn how to transfer files securely with SFTP using the built-in OpenSSH service in MocaccinoOS"/>
+<meta name="twitter:description" content="Transfer files securely between computers using SFTP and the built-in OpenSSH service in MocaccinoOS."/>
 
 
 
@@ -154,7 +154,7 @@
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="/offline-search-index.a22f86362cd01c646145f9241d45bf98.json"
+  data-offline-search-index-json-src="/offline-search-index.3c8a02a7ec63b11eb4de464caf50fb03.json"
   data-offline-search-base-href="/"
   data-offline-search-max-results="10"
 >
@@ -177,7 +177,7 @@
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="/offline-search-index.a22f86362cd01c646145f9241d45bf98.json"
+  data-offline-search-index-json-src="/offline-search-index.3c8a02a7ec63b11eb4de464caf50fb03.json"
   data-offline-search-base-href="/"
   data-offline-search-max-results="10"
 >
@@ -284,7 +284,7 @@
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopfile-sharingnfs-li">
   <a href="/docs/desktop/file-sharing/nfs/" title="NFS Configuration" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopfile-sharingnfs"><span class="">NFS</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child active-path" id="m-docsdesktopfile-sharingsftp-li">
-  <a href="/docs/desktop/file-sharing/sftp/" title="Secure File Transfer (SFTP)" class="align-left pl-0 active td-sidebar-link td-sidebar-link__page" id="m-docsdesktopfile-sharingsftp"><span class="td-sidebar-nav-active-item">SFTP configuration</span></a>
+  <a href="/docs/desktop/file-sharing/sftp/" title="Secure File Transfer (SFTP)" class="align-left pl-0 active td-sidebar-link td-sidebar-link__page" id="m-docsdesktopfile-sharingsftp"><span class="td-sidebar-nav-active-item">SFTP</span></a>
 </li>
   </ul>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsdesktopvirtualization-li">
@@ -370,22 +370,44 @@
 
 <div class="td-toc"><nav id="TableOfContents">
   <ul>
-    <li><a href="#connecting-to-your-mocaccinoos-system">Connecting to Your MocaccinoOS System</a>
+    <li><a href="#how-sftp-works">How SFTP works</a></li>
+    <li><a href="#enabling-the-ssh-service">Enabling the SSH service</a>
       <ul>
-        <li><a href="#command-line">Command Line</a></li>
-        <li><a href="#graphical-file-manager">Graphical File Manager</a></li>
-        <li><a href="#windows-client">Windows Client</a></li>
+        <li><a href="#finding-your-ip-address">Finding your IP address</a></li>
+        <li><a href="#firewall-configuration">Firewall configuration</a></li>
       </ul>
     </li>
-    <li><a href="#checking-service-status">Checking Service Status</a></li>
-    <li><a href="#security-recommendations">Security Recommendations</a>
+    <li><a href="#connecting-to-your-mocaccinoos-system">Connecting to your MocaccinoOS system</a>
       <ul>
-        <li><a href="#use-ssh-keys-instead-of-passwords">Use SSH Keys Instead of Passwords</a></li>
-        <li><a href="#restrict-sftp-only-accounts-optional">Restrict SFTP-Only Accounts (Optional)</a></li>
+        <li><a href="#command-line">Command line</a></li>
+        <li><a href="#graphical-file-managers">Graphical file managers</a></li>
+        <li><a href="#windows-clients">Windows clients</a></li>
       </ul>
     </li>
-    <li><a href="#useful-tips">Useful Tips</a></li>
-    <li><a href="#summary">Summary</a></li>
+    <li><a href="#using-ssh-keys-instead-of-passwords">Using SSH keys instead of passwords</a>
+      <ul>
+        <li><a href="#generating-an-ssh-key">Generating an SSH key</a></li>
+        <li><a href="#installing-the-public-key">Installing the public key</a></li>
+        <li><a href="#disabling-password-authentication">Disabling password authentication</a></li>
+      </ul>
+    </li>
+    <li><a href="#restricting-accounts-to-sftp-access">Restricting accounts to SFTP access</a>
+      <ul>
+        <li><a href="#creating-an-sftp-group">Creating an SFTP group</a></li>
+        <li><a href="#preparing-the-users-directory">Preparing the user&rsquo;s directory</a></li>
+        <li><a href="#configuring-openssh">Configuring OpenSSH</a></li>
+      </ul>
+    </li>
+    <li><a href="#using-a-non-standard-ssh-port">Using a non-standard SSH port</a></li>
+    <li><a href="#troubleshooting">Troubleshooting</a>
+      <ul>
+        <li><a href="#connection-refused">Connection refused</a></li>
+        <li><a href="#permission-denied">Permission denied</a></li>
+        <li><a href="#sftp-connection-fails-after-enabling-chroot">SFTP connection fails after enabling chroot</a></li>
+        <li><a href="#inspecting-ssh-logs">Inspecting SSH logs</a></li>
+      </ul>
+    </li>
+    <li><a href="#further-reading">Further reading</a></li>
   </ul>
 </nav></div>
 
@@ -428,14 +450,14 @@
     <a href="https://www.mocaccino.org/docs/desktop/file-sharing/">File sharing</a>
   </li>
   <li class="breadcrumb-item active" aria-current="page">
-    <a href="https://www.mocaccino.org/docs/desktop/file-sharing/sftp/">SFTP configuration</a>
+    <a href="https://www.mocaccino.org/docs/desktop/file-sharing/sftp/">SFTP</a>
   </li>
   </ol>
 </nav>
             
 <div class="td-content">
 	<h1>Secure File Transfer (SFTP)</h1>
-	<div class="lead">Learn how to transfer files securely with SFTP using the built-in OpenSSH service in MocaccinoOS</div>
+	<div class="lead">Transfer files securely between computers using SFTP and the built-in OpenSSH service in MocaccinoOS.</div>
 	<header class="article-meta">
 		
 		
@@ -451,95 +473,330 @@
 		
 		
 	</header>    
-	<p><strong>SFTP</strong> (SSH File Transfer Protocol) enables secure, encrypted file transfers and remote file management using the same protocol as SSH.<br>
-It is included <strong>by default</strong> in MocaccinoOS through the built-in <strong>OpenSSH</strong> service — no installation required.</p>
-<p>SFTP is compatible with most file managers (such as Dolphin, Nautilus, or Thunar), command-line tools (<code>sftp</code>, <code>scp</code>), and third-party clients like <a href="https://winscp.net">WinSCP</a> or FileZilla.</p>
-<hr>
-<h2 id="connecting-to-your-mocaccinoos-system">Connecting to Your MocaccinoOS System</h2>
-<p>You can connect to your MocaccinoOS system from another machine using SFTP in several ways:</p>
-<h3 id="command-line">Command Line</h3>
+	<p>SFTP (SSH File Transfer Protocol) provides secure file transfers and remote file management over an encrypted SSH connection.</p>
+<p>Unlike traditional FTP, SFTP does not require a separate file transfer service. It uses the OpenSSH server, which is included in MocaccinoOS.</p>
+<p>You can connect to a MocaccinoOS system from another Linux, Windows or macOS computer using command-line tools or a graphical file manager.</p>
+<h2 id="how-sftp-works">How SFTP works</h2>
+<p>SFTP uses the SSH protocol for authentication, encryption and data transfer. The SSH server handles incoming connections, while the SFTP subsystem provides file transfer functionality.</p>
+<p>The main advantages are:</p>
+<ul>
+<li><strong>Encryption:</strong> Files, passwords and other data are transferred through an encrypted connection.</li>
+<li><strong>Authentication:</strong> Supports password authentication and SSH keys.</li>
+<li><strong>No separate server:</strong> SFTP is provided by the existing OpenSSH service.</li>
+<li><strong>Remote file management:</strong> Browse directories, upload and download files, and manage remote files.</li>
+<li><strong>Cross-platform support:</strong> Compatible with Linux, Windows and macOS clients.</li>
+</ul>
+<p>By default, SSH and SFTP use TCP port 22.</p>
+<h2 id="enabling-the-ssh-service">Enabling the SSH service</h2>
+<p>To accept incoming SFTP connections, the OpenSSH server must be running on the MocaccinoOS system.</p>
+<p>Check its status:</p>
 <div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
 <table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
 <pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sftp username@hostname
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ systemctl status sshd
 </code></pre></td></tr></table>
 </div>
-</div><h3 id="graphical-file-manager">Graphical File Manager</h3>
-<p>In your file manager’s address bar:</p>
-<pre tabindex="0"><code>sftp://username@hostname
-</code></pre><h3 id="windows-client">Windows Client</h3>
-<p>Use a graphical SFTP client like <a href="https://winscp.net">WinSCP</a>, or use PowerShell’s built-in support:</p>
+</div><p>If the service is not running, start it and enable it to start automatically at boot:</p>
 <div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
 <table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
 <pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-powershell" data-lang="powershell">sftp username<span style="color:#40ffff">@hostname</span>
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo systemctl <span style="color:#24909d">enable</span> --now sshd
 </code></pre></td></tr></table>
 </div>
-</div><hr>
-<h2 id="checking-service-status">Checking Service Status</h2>
-<p>To verify that the SSH (and SFTP) service is active:</p>
+</div><p>Once the service is running, the system can accept SSH and SFTP connections.</p>
+<h3 id="finding-your-ip-address">Finding your IP address</h3>
+<p>To find the IP addresses assigned to your system:</p>
 <div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
 <table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
 <pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">systemctl status sshd
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ hostname -I
 </code></pre></td></tr></table>
 </div>
-</div><p>If it’s not running, enable it to start automatically at boot:</p>
+</div><p>You can also use the system hostname if it is resolvable by the client computer.</p>
+<p>For reliable access between computers on the same network, using a stable IP address or a hostname that can be resolved consistently is recommended.</p>
+<h3 id="firewall-configuration">Firewall configuration</h3>
+<p>If a firewall is enabled, allow incoming TCP connections on the SSH port.</p>
+<p>The default SSH port is <code>22</code>. If you have configured SSH to use a different port, allow that port instead.</p>
+<p>Only expose SSH to networks that require access. Avoid exposing the service directly to the public internet unless you understand and have configured the necessary security measures.</p>
+<h2 id="connecting-to-your-mocaccinoos-system">Connecting to your MocaccinoOS system</h2>
+<p>You can connect to your system using a command-line client or a graphical file manager.</p>
+<h3 id="command-line">Command line</h3>
+<p>Linux and macOS generally provide an SFTP client through OpenSSH. Windows also supports the OpenSSH client when it is installed.</p>
+<p>Connect using:</p>
 <div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
 <table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
 <pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo systemctl <span style="color:#24909d">enable</span> --now sshd
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sftp username@hostname
 </code></pre></td></tr></table>
 </div>
-</div><hr>
-<h2 id="security-recommendations">Security Recommendations</h2>
-<p>SFTP uses the same authentication and encryption as SSH.<br>
-For stronger security, consider the following optional steps:</p>
-<blockquote>
-<p>💡 <strong>Tip:</strong> These adjustments apply system-wide. Edit <code>/etc/ssh/sshd_config</code> carefully and restart the SSH service afterward.</p>
-</blockquote>
-<h3 id="use-ssh-keys-instead-of-passwords">Use SSH Keys Instead of Passwords</h3>
-<ol>
-<li>
-<p>Generate a key on your client system:</p>
+</div><p>Replace <code>username</code> with the account name on the MocaccinoOS system and <code>hostname</code> with its hostname or IP address.</p>
+<p>For example:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sftp joost@192.168.1.10
+</code></pre></td></tr></table>
+</div>
+</div><p>When connecting for the first time, SSH asks you to verify the server&rsquo;s host key. Check that the fingerprint belongs to the system you intend to connect to before accepting it.</p>
+<p>You will then be prompted for the account password, unless SSH key authentication is configured.</p>
+<p>After connecting, you enter the interactive SFTP prompt.</p>
+<p>Some useful commands are:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pwd</code></td>
+<td>Show the current remote directory</td>
+</tr>
+<tr>
+<td><code>lpwd</code></td>
+<td>Show the current local directory</td>
+</tr>
+<tr>
+<td><code>ls</code></td>
+<td>List remote files</td>
+</tr>
+<tr>
+<td><code>lls</code></td>
+<td>List local files</td>
+</tr>
+<tr>
+<td><code>cd</code></td>
+<td>Change the remote directory</td>
+</tr>
+<tr>
+<td><code>lcd</code></td>
+<td>Change the local directory</td>
+</tr>
+<tr>
+<td><code>get file</code></td>
+<td>Download a file</td>
+</tr>
+<tr>
+<td><code>put file</code></td>
+<td>Upload a file</td>
+</tr>
+<tr>
+<td><code>mkdir directory</code></td>
+<td>Create a remote directory</td>
+</tr>
+<tr>
+<td><code>rm file</code></td>
+<td>Remove a remote file</td>
+</tr>
+<tr>
+<td><code>bye</code></td>
+<td>Close the connection</td>
+</tr>
+</tbody>
+</table>
+<p>For example, to upload a file:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">sftp&gt; put document.pdf
+</code></pre></td></tr></table>
+</div>
+</div><p>To download a file:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">sftp&gt; get document.pdf
+</code></pre></td></tr></table>
+</div>
+</div><p>To upload an entire directory and its contents:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">sftp&gt; put -r Documents
+</code></pre></td></tr></table>
+</div>
+</div><h3 id="graphical-file-managers">Graphical file managers</h3>
+<p>Most modern Linux file managers support SFTP directly.</p>
+<p>Enter the following address in the location bar:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">sftp://username@hostname
+</code></pre></td></tr></table>
+</div>
+</div><p>For example:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">sftp://joost@192.168.1.10
+</code></pre></td></tr></table>
+</div>
+</div><p>You will be prompted to authenticate. Once connected, you can browse remote directories and transfer files using the normal file manager interface.</p>
+<p>This works with file managers such as:</p>
+<ul>
+<li><strong>Dolphin:</strong> KDE Plasma</li>
+<li><strong>Nautilus:</strong> GNOME</li>
+<li><strong>Thunar:</strong> XFCE</li>
+<li><strong>Caja:</strong> MATE</li>
+</ul>
+<p>The required SFTP integration must be available in the desktop environment.</p>
+<h3 id="windows-clients">Windows clients</h3>
+<p>Windows supports OpenSSH SFTP through its optional OpenSSH Client feature. You can use the <code>sftp</code> command from PowerShell or Windows Terminal.</p>
+<p>Alternatively, graphical applications provide a convenient way to manage remote files.</p>
+<p>Popular clients include:</p>
+<ul>
+<li><a href="https://winscp.net/">WinSCP</a></li>
+<li><a href="https://filezilla-project.org/">FileZilla</a></li>
+</ul>
+<p>When configuring a graphical client, select <strong>SFTP</strong> as the protocol and enter the hostname, username and SSH port.</p>
+<h2 id="using-ssh-keys-instead-of-passwords">Using SSH keys instead of passwords</h2>
+<p>SSH key authentication provides a convenient and secure way to connect without entering your account password for every connection.</p>
+<p>It uses a key pair consisting of:</p>
+<ul>
+<li>A <strong>private key</strong>, which stays on your client computer.</li>
+<li>A <strong>public key</strong>, which is installed on the MocaccinoOS system.</li>
+</ul>
+<p>Never share your private key with other users or copy it to the remote server.</p>
+<h3 id="generating-an-ssh-key">Generating an SSH key</h3>
+<p>On the client computer, generate an Ed25519 key pair:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ ssh-keygen -t ed25519
+</code></pre></td></tr></table>
+</div>
+</div><p>You can accept the default file location or specify another one. It is recommended to protect the private key with a passphrase.</p>
+<h3 id="installing-the-public-key">Installing the public key</h3>
+<p>Copy the public key to your MocaccinoOS system:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ ssh-copy-id username@hostname
+</code></pre></td></tr></table>
+</div>
+</div><p>After installation, you should be able to connect using your SSH key:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sftp username@hostname
+</code></pre></td></tr></table>
+</div>
+</div><p>The private key remains on the client computer. If you configured a passphrase, you may be prompted for it.</p>
+<h3 id="disabling-password-authentication">Disabling password authentication</h3>
+<p>For systems that only need key-based access, you can disable password authentication.</p>
+<p>Before doing so, verify that key-based login works correctly. Keep an existing administrative session open while testing the new configuration to avoid locking yourself out.</p>
+<p>Edit <code>/etc/ssh/sshd_config</code> and set:</p>
 <div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
 <table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
 <pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
 </span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">ssh-keygen
-ssh-copy-id username@hostname
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">PasswordAuthentication no
+PubkeyAuthentication yes
 </code></pre></td></tr></table>
 </div>
-</div></li>
-<li>
-<p>Disable password authentication in <code>/etc/ssh/sshd_config</code>:</p>
-<pre tabindex="0"><code>PasswordAuthentication no
-</code></pre></li>
-<li>
-<p>Apply the change:</p>
+</div><p>Check the configuration before restarting the service:</p>
 <div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
 <table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
 <pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo systemctl restart sshd
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo sshd -t
 </code></pre></td></tr></table>
 </div>
-</div></li>
-</ol>
-<hr>
-<h3 id="restrict-sftp-only-accounts-optional">Restrict SFTP-Only Accounts (Optional)</h3>
-<p>To create accounts limited to SFTP (no shell access), append this block to <code>/etc/ssh/sshd_config</code>:</p>
+</div><p>If the configuration test succeeds, restart SSH:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo systemctl restart sshd
+</code></pre></td></tr></table>
+</div>
+</div><p>Make sure you can still connect using your SSH key before closing your existing session.</p>
+<p><strong>Note:</strong> These settings affect SSH access system-wide, not just SFTP. Disabling password authentication also prevents password-based SSH logins.</p>
+<h2 id="restricting-accounts-to-sftp-access">Restricting accounts to SFTP access</h2>
+<p>In some situations, you may want to provide file transfer access without allowing users to obtain a regular shell on the system.</p>
+<p>OpenSSH supports this through <code>internal-sftp</code> and the <code>ChrootDirectory</code> option.</p>
+<p>This is an advanced configuration intended for dedicated SFTP accounts. It is not necessary for normal file transfers between trusted computers.</p>
+<h3 id="creating-an-sftp-group">Creating an SFTP group</h3>
+<p>Create a group for accounts that should be restricted to SFTP:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo groupadd sftpusers
+</code></pre></td></tr></table>
+</div>
+</div><p>Add an existing user to the group:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo usermod -aG sftpusers username
+</code></pre></td></tr></table>
+</div>
+</div><p>The user must establish a new login session for the group membership to take effect.</p>
+<h3 id="preparing-the-users-directory">Preparing the user&rsquo;s directory</h3>
+<p>For this example, the user&rsquo;s home directory is <code>/home/username</code>.</p>
+<p>OpenSSH requires the chroot directory and its parent directories to be owned by root and not writable by the restricted user.</p>
+<p>Set the ownership and permissions:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo chown root:root /home/username
+$ sudo chmod <span style="color:#3677a9">755</span> /home/username
+</code></pre></td></tr></table>
+</div>
+</div><p>Create a separate directory where the user can upload and modify files:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">3
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo mkdir /home/username/upload
+$ sudo chown username:sftpusers /home/username/upload
+$ sudo chmod <span style="color:#3677a9">755</span> /home/username/upload
+</code></pre></td></tr></table>
+</div>
+</div><p>The user will be confined to their home directory and can write files inside the <code>upload</code> directory.</p>
+<h3 id="configuring-openssh">Configuring OpenSSH</h3>
+<p>Edit <code>/etc/ssh/sshd_config</code> and add the following block at the end of the file:</p>
 <div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
 <table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
 <pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
@@ -549,77 +806,127 @@ ssh-copy-id username@hostname
 </span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">5
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">Match Group sftpusers
-     ChrootDirectory %h
-     ForceCommand internal-sftp
-     AllowTcpForwarding no
-     X11Forwarding no
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">Match Group sftpusers
+    ChrootDirectory %h
+    ForceCommand internal-sftp
+    AllowTcpForwarding no
+    X11Forwarding no
 </code></pre></td></tr></table>
 </div>
-</div><p>Then configure the user environment:</p>
-<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
-<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
-</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
-</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">3
-</span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sudo groupadd sftpusers
-sudo usermod -aG sftpusers username
-sudo chmod <span style="color:#3677a9">755</span> /home/username
-</code></pre></td></tr></table>
-</div>
-</div><blockquote>
-<p><strong>Note:</strong> Users confined via <code>ChrootDirectory</code> cannot access directories outside their home folder.</p>
-</blockquote>
-<hr>
-<h2 id="useful-tips">Useful Tips</h2>
+</div><p>The configuration means:</p>
 <ul>
-<li>
-<p>Connect to a non-standard SSH port:</p>
-<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
-<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
-</span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sftp -P <span style="color:#3677a9">2222</span> username@hostname
-</code></pre></td></tr></table>
-</div>
-</div></li>
-<li>
-<p>Enable compression for faster transfers:</p>
-<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
-<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
-</span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">sftp -C username@hostname
-</code></pre></td></tr></table>
-</div>
-</div></li>
-<li>
-<p>Copy entire directories recursively:</p>
-<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
-<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
-</span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">scp -r folder username@hostname:/path/to/destination
-</code></pre></td></tr></table>
-</div>
-</div></li>
+<li><code>Match Group sftpusers</code>: Applies these settings to members of the specified group.</li>
+<li><code>ChrootDirectory %h</code>: Restricts the user to their home directory.</li>
+<li><code>ForceCommand internal-sftp</code>: Provides SFTP access without a regular shell.</li>
+<li><code>AllowTcpForwarding no</code>: Disables SSH TCP forwarding.</li>
+<li><code>X11Forwarding no</code>: Disables X11 forwarding.</li>
 </ul>
-<hr>
-<h2 id="summary">Summary</h2>
-<p>SFTP offers a secure, encrypted, and easy-to-use way to transfer files to and from your MocaccinoOS system.<br>
-Since <strong>OpenSSH</strong> is already installed and configured by default, SFTP works immediately — no additional setup or packages are required.</p>
-<p>Use it for quick file transfers, remote editing, or as a secure alternative to traditional FTP or Samba.</p>
-<hr>
+<p>Check the configuration before restarting SSH:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo sshd -t
+</code></pre></td></tr></table>
+</div>
+</div><p>If the test succeeds, restart the service:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo systemctl restart sshd
+</code></pre></td></tr></table>
+</div>
+</div><p>The restricted user can now connect using an SFTP client but cannot obtain a regular SSH shell.</p>
+<p><strong>Important:</strong> Chroot restrictions require careful directory ownership and permissions. If the chroot directory is writable by the restricted user, OpenSSH will refuse the connection. Always test the configuration with a dedicated account before using it in a production environment.</p>
+<h2 id="using-a-non-standard-ssh-port">Using a non-standard SSH port</h2>
+<p>If the SSH server listens on a port other than the default port 22, specify that port when connecting.</p>
+<p>For the command-line client, use the uppercase <code>-P</code> option:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sftp -P <span style="color:#3677a9">2222</span> username@hostname
+</code></pre></td></tr></table>
+</div>
+</div><p>For a graphical client, enter the configured port in its connection settings.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="connection-refused">Connection refused</h3>
+<p>If the client reports that the connection was refused:</p>
+<ol>
+<li>Check that the SSH service is running.</li>
+<li>Verify that you are connecting to the correct IP address or hostname.</li>
+<li>Check that the server is listening on the expected port.</li>
+<li>Verify that the firewall allows incoming connections.</li>
+</ol>
+<p>Check the service:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ systemctl status sshd
+</code></pre></td></tr></table>
+</div>
+</div><p>Inspect the listening sockets:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo ss -tlnp | grep sshd
+</code></pre></td></tr></table>
+</div>
+</div><h3 id="permission-denied">Permission denied</h3>
+<p>If authentication fails:</p>
+<ul>
+<li>Verify that the username and password are correct.</li>
+<li>Make sure the public key is installed in the correct user&rsquo;s <code>~/.ssh/authorized_keys</code> file.</li>
+<li>Check the permissions of the user&rsquo;s home directory and <code>.ssh</code> directory.</li>
+<li>Make sure the private key is available on the client.</li>
+<li>If using an SFTP-only account, verify its group membership and chroot permissions.</li>
+</ul>
+<h3 id="sftp-connection-fails-after-enabling-chroot">SFTP connection fails after enabling chroot</h3>
+<p>If a restricted SFTP account cannot connect, check the ownership and permissions of the chroot directory and all its parent directories.</p>
+<p>The chroot directory must be owned by root and must not be writable by the restricted user.</p>
+<p>The user should have write access only to a subdirectory inside the chroot.</p>
+<h3 id="inspecting-ssh-logs">Inspecting SSH logs</h3>
+<p>The SSH service writes diagnostic information to the system journal.</p>
+<p>Inspect the current boot&rsquo;s SSH logs:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo journalctl -u sshd -b
+</code></pre></td></tr></table>
+</div>
+</div><p>To follow new log messages while troubleshooting:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo journalctl -u sshd -f
+</code></pre></td></tr></table>
+</div>
+</div><p>These logs can help identify authentication failures, configuration errors and connection problems.</p>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li><a href="https://www.openssh.com/">OpenSSH</a></li>
+<li><a href="https://www.openssh.com/manual.html">OpenSSH Manual Pages</a></li>
+<li><a href="https://www.openssh.com/specs.html">SFTP Protocol</a></li>
+<li><a href="https://winscp.net/">WinSCP</a></li>
+<li><a href="https://filezilla-project.org/">FileZilla</a></li>
+</ul>
 
 	
 	
 	<div class="text-muted mt-5 pt-3 border-top">
-  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/5b9c54fb4ecce63a815846288e675d06f8b8d3df">Update Flatpak (5b9c54f)</a>
+  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/07eb91cfd1554a1c6e04ce8e7a736a6aa94e4864">Update SFTP (07eb91c)</a>
 </div>
 
 </div>
