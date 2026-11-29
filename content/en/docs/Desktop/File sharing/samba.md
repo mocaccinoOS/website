@@ -1,7 +1,7 @@
 ---
 title: "Samba"
 linkTitle: "Samba"
-weight: 2
+weight: 1
 description: >-
      Configure Samba on MocaccinoOS to share files with Windows, macOS and
      Linux computers over a local network.
