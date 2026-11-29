@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="generator" content="Hugo 0.89.4" />
+<meta name="robots" content="index, follow">
+
+
+<link rel="shortcut icon" href="/favicons/favicon.ico" >
+<link rel="apple-touch-icon" href="/favicons/apple-touch-icon-180x180.png" sizes="180x180">
+<link rel="icon" type="image/png" href="/favicons/favicon-16x16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="/favicons/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicons/android-36x36.png" sizes="36x36">
+<link rel="icon" type="image/png" href="/favicons/android-48x48.png" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicons/android-72x72.png" sizes="72x72">
+<link rel="icon" type="image/png" href="/favicons/android-96x96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="/favicons/android-144x144.png" sizes="144x144">
+<link rel="icon" type="image/png" href="/favicons/android-192x192.png" sizes="192x192">
+
+<title>Internationalization | MocaccinoOS</title>
+<meta name="description" content="Configure language support, regional settings, fonts, spell-checking dictionaries and input methods in MocaccinoOS.">
+<meta property="og:title" content="Internationalization" />
+<meta property="og:description" content="Configure language support, regional settings, fonts, spell-checking dictionaries and input methods in MocaccinoOS." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://www.mocaccino.org/docs/desktop/system_configuration/internationalization/" /><meta property="article:section" content="docs" />
+
+<meta property="article:modified_time" content="2026-11-29T13:18:44+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
+
+<meta itemprop="name" content="Internationalization">
+<meta itemprop="description" content="Configure language support, regional settings, fonts, spell-checking dictionaries and input methods in MocaccinoOS.">
+<meta itemprop="dateModified" content="2026-11-29T13:18:44+01:00" />
+<meta itemprop="wordCount" content="1515">
+<meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Internationalization"/>
+<meta name="twitter:description" content="Configure language support, regional settings, fonts, spell-checking dictionaries and input methods in MocaccinoOS."/>
+
+
+
+
+<link rel="preload" href="/scss/main.min.f69faaccfb8969da7306ba16ccc83e6ce7f07f709d5e0f080d6caacf821d65fa.css" as="style">
+<link href="/scss/main.min.f69faaccfb8969da7306ba16ccc83e6ce7f07f709d5e0f080d6caacf821d65fa.css" rel="stylesheet" integrity="">
+
+<script
+  src="https://code.jquery.com/jquery-3.5.1.min.js"
+  integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0="
+  crossorigin="anonymous"></script>
+<script
+  src="https://unpkg.com/lunr@2.3.8/lunr.min.js"
+  integrity="sha384-vRQ9bDyE0Wnu+lMfm57BlYLO0/XauFuKpVsZPs7KEDwYKktWi5+Kz3MP8++DFlRY"
+  crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/termynal.css">
+<script src="/termynal.js"></script>
+  </head>
+  <body class="td-page">
+    <header>
+      
+<nav class="js-navbar-scroll navbar navbar-expand navbar-dark flex-column flex-md-row td-navbar">
+        <a class="navbar-brand" href="/">
+		<span class="navbar-logo"></span><span class="text-uppercase font-weight-bold">MocaccinoOS</span>
+	</a>
+	<div class="td-navbar-nav-scroll ml-md-auto" id="main_navbar">
+		<ul class="navbar-nav mt-2 mt-lg-0">
+			
+			
+			<li class="nav-item mr-4 mb-2 mb-lg-0">
+				
+				
+				
+				
+				
+				
+				<a class="nav-link" href="https://github.com/mocaccinoOS/mocaccino/issues" target="_blank" ><span>Issue tracker</span></a>
+			</li>
+			
+			<li class="nav-item mr-4 mb-2 mb-lg-0">
+				
+				
+				
+				
+				
+				
+				
+				
+				<a class="nav-link active" href="/docs/" ><span class="active">Documentation</span></a>
+			</li>
+			
+			<li class="nav-item mr-4 mb-2 mb-lg-0">
+				
+				
+				
+				
+				
+				
+				
+				
+				<a class="nav-link" href="/blog/" ><span>Blog</span></a>
+			</li>
+			
+			<li class="nav-item mr-4 mb-2 mb-lg-0">
+				
+				
+				
+				
+				
+				
+				
+				
+				<a class="nav-link" href="/community/" ><span>Community</span></a>
+			</li>
+			
+			<li class="nav-item mr-4 mb-2 mb-lg-0">
+				
+				
+				
+				
+				
+				
+				<a class="nav-link" href="https://packages.mocaccino.org" target="_blank" ><span>Packages</span></a>
+			</li>
+			
+			<li class="nav-item mr-4 mb-2 mb-lg-0">
+				
+				
+				
+				
+				
+				
+				
+				
+				<a class="nav-link" href="/docs/contribution-guidelines/" ><span>Contribution guidelines</span></a>
+			</li>
+			
+			<li class="nav-item mr-4 mb-2 mb-lg-0">
+				
+				
+				
+				
+				
+				
+				
+				
+				<a class="nav-link" href="/docs/donate/" ><span>Support us</span></a>
+			</li>
+			
+			
+			
+		</ul>
+	</div>
+	<div class="navbar-nav d-none d-lg-block"><input
+  type="search"
+  class="form-control td-search-input"
+  placeholder="&#xf002; Search this site…"
+  aria-label="Search this site…"
+  autocomplete="off"
+  
+  data-offline-search-index-json-src="/offline-search-index.10f177c66f090fcb8dccf79f8f09b999.json"
+  data-offline-search-base-href="/"
+  data-offline-search-max-results="10"
+>
+</div>
+</nav>
+
+    </header>
+    <div class="container-fluid td-outer">
+      <div class="td-main">
+        <div class="row flex-xl-nowrap">
+          <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
+            
+<div id="td-sidebar-menu" class="td-sidebar__inner">
+  <div id="content-mobile">
+  <form class="td-sidebar__search d-flex align-items-center">
+    <input
+  type="search"
+  class="form-control td-search-input"
+  placeholder="&#xf002; Search this site…"
+  aria-label="Search this site…"
+  autocomplete="off"
+  
+  data-offline-search-index-json-src="/offline-search-index.10f177c66f090fcb8dccf79f8f09b999.json"
+  data-offline-search-base-href="/"
+  data-offline-search-max-results="10"
+>
+
+    <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type="button" data-toggle="collapse" data-target="#td-section-nav" aria-controls="td-docs-nav" aria-expanded="false" aria-label="Toggle section navigation">
+    </button>
+  </form>
+  </div>
+  <div id="content-desktop"></div>
+  <nav class="collapse td-sidebar-nav" id="td-section-nav">
+    <ul class="td-sidebar-nav__section pr-md-3 ul-0">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id="m-docs-li">
+  <a href="/docs/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section tree-root" id="m-docs"><span class="">Documentation</span></a>
+  <ul class="ul-1">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id="m-docsdesktop-li">
+  <a href="/docs/desktop/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktop"><span class="">Mocaccino Desktop</span></a>
+  <ul class="ul-2 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsdesktopinstall-li">
+  <a href="/docs/desktop/install/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopinstall"><span class="">Download and install</span></a>
+  <ul class="ul-3 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopinstalldownload-li">
+  <a href="/docs/desktop/install/download/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopinstalldownload"><span class="">Download</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopinstallprepare-li">
+  <a href="/docs/desktop/install/prepare/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopinstallprepare"><span class="">Preparing Boot Media</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopinstallinstallation-li">
+  <a href="/docs/desktop/install/installation/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopinstallinstallation"><span class="">Installation</span></a>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id="m-docsdesktopsystem_configuration-li">
+  <a href="/docs/desktop/system_configuration/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopsystem_configuration"><span class="">System configuration</span></a>
+  <ul class="ul-3 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsystem_configurationdatetime-li">
+  <a href="/docs/desktop/system_configuration/datetime/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsystem_configurationdatetime"><span class="">Date and Time</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsystem_configurationhostname-li">
+  <a href="/docs/desktop/system_configuration/hostname/" title="Hostname and Computer Identity" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsystem_configurationhostname"><span class="">Hostname</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child active-path" id="m-docsdesktopsystem_configurationinternationalization-li">
+  <a href="/docs/desktop/system_configuration/internationalization/" class="align-left pl-0 active td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsystem_configurationinternationalization"><span class="td-sidebar-nav-active-item">Internationalization</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsystem_configurationusers_and_groups-li">
+  <a href="/docs/desktop/system_configuration/users_and_groups/" title="User and Group Management" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsystem_configurationusers_and_groups"><span class="">Users and Groups</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsystem_configurationsystem_services-li">
+  <a href="/docs/desktop/system_configuration/system_services/" title="Managing System Services" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsystem_configurationsystem_services"><span class="">System Services</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsystem_configurationsystem_logs-li">
+  <a href="/docs/desktop/system_configuration/system_logs/" title="System Logs and Troubleshooting" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsystem_configurationsystem_logs"><span class="">System Logs</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsystem_configurationnetwork-li">
+  <a href="/docs/desktop/system_configuration/network/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsystem_configurationnetwork"><span class="">Network Configuration</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsystem_configurationdisplay_and_monitors-li">
+  <a href="/docs/desktop/system_configuration/display_and_monitors/" title="Display and Monitor Configuration" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsystem_configurationdisplay_and_monitors"><span class="">Display and Monitors</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsystem_configurationpower_management-li">
+  <a href="/docs/desktop/system_configuration/power_management/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsystem_configurationpower_management"><span class="">Power Management</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsystem_configurationstorage_and_filesystems-li">
+  <a href="/docs/desktop/system_configuration/storage_and_filesystems/" title="Storage and Filesystem Management" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsystem_configurationstorage_and_filesystems"><span class="">Storage and Filesystems</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsystem_configurationhardware_and_drivers-li">
+  <a href="/docs/desktop/system_configuration/hardware_and_drivers/" title="Hardware Information and Drivers" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsystem_configurationhardware_and_drivers"><span class="">Hardware and Drivers</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsystem_configurationprinting-li">
+  <a href="/docs/desktop/system_configuration/printing/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsystem_configurationprinting"><span class="">Printing</span></a>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopdesktop_environments-li">
+  <a href="/docs/desktop/desktop_environments/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopdesktop_environments"><span class="">Desktop environments</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsdesktopluet-li">
+  <a href="/docs/desktop/luet/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopluet"><span class="">Package Management</span></a>
+  <ul class="ul-3 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopluetluet_cli_commands-li">
+  <a href="/docs/desktop/luet/luet_cli_commands/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopluetluet_cli_commands"><span class="">Using the command shell</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopluetvajo-li">
+  <a href="/docs/desktop/luet/vajo/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopluetvajo"><span class="">Vajo</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopluetrepositories-li">
+  <a href="/docs/desktop/luet/repositories/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopluetrepositories"><span class="">Repositories</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopluetbuilding_packages-li">
+  <a href="/docs/desktop/luet/building_packages/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopluetbuilding_packages"><span class="">Building packages locally</span></a>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsdesktopsoftware-li">
+  <a href="/docs/desktop/software/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopsoftware"><span class="">Software installation</span></a>
+  <ul class="ul-3 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsdesktopsoftwaredocker-li">
+  <a href="/docs/desktop/software/docker/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopsoftwaredocker"><span class="">Docker</span></a>
+  <ul class="ul-4 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsoftwaredockerapache_with_docker-li">
+  <a href="/docs/desktop/software/docker/apache_with_docker/" title="Install Apache webserver" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsoftwaredockerapache_with_docker"><span class="">Apache webserver</span></a>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsoftwareflatpak-li">
+  <a href="/docs/desktop/software/flatpak/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsoftwareflatpak"><span class="">Flatpak</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsoftwaresnap-li">
+  <a href="/docs/desktop/software/snap/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsoftwaresnap"><span class="">Snap</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsoftwareappimage-li">
+  <a href="/docs/desktop/software/appimage/" title="AppImages" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsoftwareappimage"><span class="">AppImage</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsoftwarewhalebrew-li">
+  <a href="/docs/desktop/software/whalebrew/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsoftwarewhalebrew"><span class="">Whalebrew</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsoftwarewine-li">
+  <a href="/docs/desktop/software/wine/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsoftwarewine"><span class="">Wine</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsoftwarewaydroid-li">
+  <a href="/docs/desktop/software/waydroid/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsoftwarewaydroid"><span class="">Waydroid</span></a>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopgaming-li">
+  <a href="/docs/desktop/gaming/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopgaming"><span class="">Gaming</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsdesktopfile-sharing-li">
+  <a href="/docs/desktop/file-sharing/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopfile-sharing"><span class="">File sharing</span></a>
+  <ul class="ul-3 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopfile-sharingsamba-li">
+  <a href="/docs/desktop/file-sharing/samba/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopfile-sharingsamba"><span class="">Samba</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopfile-sharingnfs-li">
+  <a href="/docs/desktop/file-sharing/nfs/" title="NFS Configuration" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopfile-sharingnfs"><span class="">NFS</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopfile-sharingsftp-li">
+  <a href="/docs/desktop/file-sharing/sftp/" title="Secure File Transfer (SFTP)" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopfile-sharingsftp"><span class="">SFTP configuration</span></a>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsdesktopvirtualization-li">
+  <a href="/docs/desktop/virtualization/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopvirtualization"><span class="">Virtualization</span></a>
+  <ul class="ul-3 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopvirtualizationvirt-manager-li">
+  <a href="/docs/desktop/virtualization/virt-manager/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopvirtualizationvirt-manager"><span class="">Virt-manager</span></a>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopperformance-li">
+  <a href="/docs/desktop/performance/" title="Performance Optimizations" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopperformance"><span class="">Performance</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsdesktopdevelopment-li">
+  <a href="/docs/desktop/development/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopdevelopment"><span class="">Development guidelines</span></a>
+  <ul class="ul-3 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopdevelopmenthowdoi-li">
+  <a href="/docs/desktop/development/howdoi/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopdevelopmenthowdoi"><span class="">Frequent questions</span></a>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsdesktopmigration-li">
+  <a href="/docs/desktop/migration/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopmigration"><span class="">Migration</span></a>
+  <ul class="ul-3 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopmigrationgentoo-li">
+  <a href="/docs/desktop/migration/gentoo/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopmigrationgentoo"><span class="">Migrating from Gentoo</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopmigrationsabayon-li">
+  <a href="/docs/desktop/migration/sabayon/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopmigrationsabayon"><span class="">Migrating from Sabayon</span></a>
+</li>
+  </ul>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsgeneral-li">
+  <a href="/docs/general/" title="General section" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsgeneral"><span class="">General</span></a>
+  <ul class="ul-2 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsgeneraliso-building-li">
+  <a href="/docs/general/iso-building/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsgeneraliso-building"><span class="">ISO building</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsgeneralkernels-li">
+  <a href="/docs/general/kernels/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsgeneralkernels"><span class="">Switching kernels</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsgeneralsystem-config-li">
+  <a href="/docs/general/system-config/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsgeneralsystem-config"><span class="">System config files</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsgeneralsystem-profiles-li">
+  <a href="/docs/general/system-profiles/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsgeneralsystem-profiles"><span class="">System profiles</span></a>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsmicro-li">
+  <a href="/docs/micro/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsmicro"><span class="">Mocaccino Micro</span></a>
+  <ul class="ul-2 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsmicroservice-management-li">
+  <a href="/docs/micro/service-management/" title="Service Management and Init" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsmicroservice-management"><span class="">Init and Services</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsmicroinstallation-li">
+  <a href="/docs/micro/installation/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsmicroinstallation"><span class="">Installation notes</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsmicrobuilding-packages-li">
+  <a href="/docs/micro/building-packages/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsmicrobuilding-packages"><span class="">Building packages with Micro and k3s</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsmicrodocker-li">
+  <a href="/docs/micro/docker/" title="Running docker" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsmicrodocker"><span class="">Docker</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsmicrowireguard-li">
+  <a href="/docs/micro/wireguard/" title="Running wireguard" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsmicrowireguard"><span class="">Wireguard</span></a>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docscontribution-guidelines-li">
+  <a href="/docs/contribution-guidelines/" title="Contributing to MocaccinoOS" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docscontribution-guidelines"><span class="">Contribution guidelines</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdonate-li">
+  <a href="/docs/donate/" title="Donate" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdonate"><span class="">Support us</span></a>
+</li>
+  </ul>
+</li>
+    </ul>
+  </nav>
+</div>
+
+          </aside>
+          <aside class="d-none d-xl-block col-xl-2 td-sidebar-toc d-print-none">
+            
+<div class="td-page-meta ml-2 pb-1 pt-2 mb-0">
+<a href="https://github.com/MocaccinoOS/website/tree/master/content/en/docs/Desktop/System_configuration/internationalization.md" class="td-page-meta--view" target="_blank" rel="noopener"><i class="fa fa-file-alt fa-fw"></i> View page source</a>
+  <a href="https://github.com/MocaccinoOS/website/edit/master/content/en/docs/Desktop/System_configuration/internationalization.md" class="td-page-meta--edit" target="_blank" rel="noopener"><i class="fa fa-edit fa-fw"></i> Edit this page</a>
+  <a href="https://github.com/MocaccinoOS/website/new/master/content/en/docs/Desktop/System_configuration/internationalization.md?filename=change-me.md&amp;value=---%0Atitle%3A&#43;%22Long&#43;Page&#43;Title%22%0AlinkTitle%3A&#43;%22Short&#43;Nav&#43;Title%22%0Aweight%3A&#43;100%0Adescription%3A&#43;%3E-%0A&#43;&#43;&#43;&#43;&#43;Page&#43;description&#43;for&#43;heading&#43;and&#43;indexes.%0A---%0A%0A%23%23&#43;Heading%0A%0AEdit&#43;this&#43;template&#43;to&#43;create&#43;your&#43;new&#43;page.%0A%0A%2A&#43;Give&#43;it&#43;a&#43;good&#43;name%2C&#43;ending&#43;in&#43;%60.md%60&#43;-&#43;e.g.&#43;%60getting-started.md%60%0A%2A&#43;Edit&#43;the&#43;%22front&#43;matter%22&#43;section&#43;at&#43;the&#43;top&#43;of&#43;the&#43;page&#43;%28weight&#43;controls&#43;how&#43;its&#43;ordered&#43;amongst&#43;other&#43;pages&#43;in&#43;the&#43;same&#43;directory%3B&#43;lowest&#43;number&#43;first%29.%0A%2A&#43;Add&#43;a&#43;good&#43;commit&#43;message&#43;at&#43;the&#43;bottom&#43;of&#43;the&#43;page&#43;%28%3C80&#43;characters%3B&#43;use&#43;the&#43;extended&#43;description&#43;field&#43;for&#43;more&#43;detail%29.%0A%2A&#43;Create&#43;a&#43;new&#43;branch&#43;so&#43;you&#43;can&#43;preview&#43;your&#43;new&#43;file&#43;and&#43;request&#43;a&#43;review&#43;via&#43;Pull&#43;Request.%0A" class="td-page-meta--child" target="_blank" rel="noopener"><i class="fa fa-edit fa-fw"></i> Create child page</a>
+  <a href="https://github.com/MocaccinoOS/website/issues/new?title=Internationalization" class="td-page-meta--issue" target="_blank" rel="noopener"><i class="fab fa-github fa-fw"></i> Create documentation issue</a>
+  <a href="https://github.com/MocaccinoOS/issues/new" class="td-page-meta--project-issue" target="_blank" rel="noopener"><i class="fas fa-tasks fa-fw"></i> Create project issue</a>
+  
+</div>
+
+            
+
+
+<div class="td-toc"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#locale-and-regional-settings">Locale and Regional Settings</a>
+      <ul>
+        <li><a href="#check-the-current-locale">Check the Current Locale</a></li>
+        <li><a href="#configure-the-system-locale">Configure the System Locale</a></li>
+        <li><a href="#desktop-language-and-regional-formats">Desktop Language and Regional Formats</a></li>
+      </ul>
+    </li>
+    <li><a href="#keyboard-layouts">Keyboard Layouts</a></li>
+    <li><a href="#fonts-and-language-support">Fonts and Language Support</a></li>
+    <li><a href="#spell-checking-dictionaries">Spell-Checking Dictionaries</a>
+      <ul>
+        <li><a href="#install-dictionaries">Install Dictionaries</a></li>
+        <li><a href="#select-a-dictionary-in-applications">Select a Dictionary in Applications</a></li>
+      </ul>
+    </li>
+    <li><a href="#input-methods">Input Methods</a>
+      <ul>
+        <li><a href="#install-input-method-support">Install Input Method Support</a></li>
+        <li><a href="#choose-an-input-method-framework">Choose an Input Method Framework</a></li>
+        <li><a href="#kde-plasma">KDE Plasma</a></li>
+        <li><a href="#configure-fcitx">Configure Fcitx</a></li>
+        <li><a href="#configure-ibus">Configure IBus</a></li>
+      </ul>
+    </li>
+    <li><a href="#troubleshooting">Troubleshooting</a>
+      <ul>
+        <li><a href="#characters-are-missing-or-display-incorrectly">Characters Are Missing or Display Incorrectly</a></li>
+        <li><a href="#a-spell-checking-language-is-not-available">A Spell-Checking Language Is Not Available</a></li>
+        <li><a href="#input-methods-are-not-available">Input Methods Are Not Available</a></li>
+        <li><a href="#input-methods-do-not-work-in-applications">Input Methods Do Not Work in Applications</a></li>
+      </ul>
+    </li>
+    <li><a href="#further-reading">Further Reading</a></li>
+  </ul>
+</nav></div>
+
+
+
+            
+
+	
+		
+
+
+
+  
+  
+
+	
+		
+
+
+
+  
+  
+
+	
+
+          </aside>
+          <main class="col-12 col-md-9 col-xl-8 pl-md-5" role="main">
+            
+  
+
+            <nav aria-label="breadcrumb" class="td-breadcrumbs">
+  <ol class="breadcrumb">
+  <li class="breadcrumb-item">
+    <a href="https://www.mocaccino.org/docs/">Documentation</a>
+  </li>
+  <li class="breadcrumb-item">
+    <a href="https://www.mocaccino.org/docs/desktop/">Mocaccino Desktop</a>
+  </li>
+  <li class="breadcrumb-item">
+    <a href="https://www.mocaccino.org/docs/desktop/system_configuration/">System configuration</a>
+  </li>
+  <li class="breadcrumb-item active" aria-current="page">
+    <a href="https://www.mocaccino.org/docs/desktop/system_configuration/internationalization/">Internationalization</a>
+  </li>
+  </ol>
+</nav>
+            
+<div class="td-content">
+	<h1>Internationalization</h1>
+	<div class="lead">Configure language support, regional settings, fonts, spell-checking dictionaries and input methods in MocaccinoOS.</div>
+	<header class="article-meta">
+		
+		
+			
+				
+
+
+			
+				
+
+
+			
+		
+		
+	</header>    
+	<h1 id="internationalization">Internationalization</h1>
+<p>MocaccinoOS provides internationalization features through modular
+packages and layers. These allow users to configure their preferred
+language, regional settings, fonts, spell-checking dictionaries and
+input methods.</p>
+<p>Many language components are optional and can be installed when needed,
+keeping the base system lightweight.</p>
+<p>This guide covers the following areas:</p>
+<ul>
+<li>Locale and regional settings.</li>
+<li>Keyboard layouts.</li>
+<li>Fonts and support for additional writing systems.</li>
+<li>Spell-checking dictionaries.</li>
+<li>Input methods for Chinese, Japanese, Korean and other languages.</li>
+</ul>
+<h2 id="locale-and-regional-settings">Locale and Regional Settings</h2>
+<p>A locale defines language and regional conventions used by applications.
+It controls settings such as:</p>
+<ul>
+<li>Language used by applications.</li>
+<li>Date and time formats.</li>
+<li>Number formatting and decimal separators.</li>
+<li>Currency formats.</li>
+<li>Sorting and character classification.</li>
+</ul>
+<p>The system locale is separate from the language settings of individual
+desktop applications.</p>
+<h3 id="check-the-current-locale">Check the Current Locale</h3>
+<p>To display the current locale configuration:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ locale
+</code></pre></td></tr></table>
+</div>
+</div><p>To list the locales available on the system:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ locale -a
+</code></pre></td></tr></table>
+</div>
+</div><h3 id="configure-the-system-locale">Configure the System Locale</h3>
+<p>MocaccinoOS uses systemd for system configuration. The <code>localectl</code>
+command can be used to inspect and configure the system locale.</p>
+<p>Display the current locale configuration:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ localectl status
+</code></pre></td></tr></table>
+</div>
+</div><p>List available locales:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ localectl list-locales
+</code></pre></td></tr></table>
+</div>
+</div><p>Set the system locale, for example, to English (United States):</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo localectl set-locale <span style="color:#40ffff">LANG</span>=en_US.UTF-8
+</code></pre></td></tr></table>
+</div>
+</div><p>Replace <code>en_US.UTF-8</code> with a locale available on your system.</p>
+<p>You can verify the configuration with:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ localectl status
+</code></pre></td></tr></table>
+</div>
+</div><p>The locale is normally applied to new login sessions. Log out and back
+in if applications continue using the previous settings.</p>
+<p><strong>Note:</strong> A locale must be available on the system before it can be
+selected. If the required locale is missing from <code>locale -a</code>, the
+corresponding locale data must be generated or installed first.</p>
+<h3 id="desktop-language-and-regional-formats">Desktop Language and Regional Formats</h3>
+<p>Desktop environments may provide their own language and regional
+settings.</p>
+<p>These settings can control the language and formats used by the desktop
+session and applications, independently of the system-wide locale.</p>
+<p>For example:</p>
+<ul>
+<li><strong>KDE Plasma:</strong> Configure language and regional formats in System
+Settings under the regional settings sections.</li>
+<li><strong>GNOME:</strong> Configure language and regional formats through Settings.</li>
+<li><strong>XFCE and MATE:</strong> Language and regional settings may depend on the
+installed desktop utilities and application configuration.</li>
+<li><strong>COSMIC:</strong> Use the available language and regional settings in
+COSMIC Settings. Options depend on the installed version.</li>
+</ul>
+<p>Changing the desktop language does not necessarily change the system
+locale or keyboard layout.</p>
+<h2 id="keyboard-layouts">Keyboard Layouts</h2>
+<p>A keyboard layout determines how physical keyboard keys are interpreted.
+It is independent of the language used by applications and of input
+methods such as Fcitx or IBus.</p>
+<p>Desktop environments generally provide their own keyboard configuration
+interfaces.</p>
+<p>For example, KDE Plasma provides keyboard layout configuration under
+<strong>System Settings → Keyboard → Layouts</strong>.</p>
+<p>To inspect available console keyboard layouts:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ localectl list-keymaps
+</code></pre></td></tr></table>
+</div>
+</div><p>To configure the console keyboard layout, use:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo localectl set-keymap us
+</code></pre></td></tr></table>
+</div>
+</div><p>Replace <code>us</code> with the appropriate keymap.</p>
+<p>The console keymap and the keyboard layout used by a graphical desktop
+session are separate settings. Configure the latter through the desktop
+environment when necessary.</p>
+<h2 id="fonts-and-language-support">Fonts and Language Support</h2>
+<p>Some writing systems require additional fonts that may not be included
+in a minimal installation.</p>
+<p>This is particularly relevant for:</p>
+<ul>
+<li>Chinese, Japanese and Korean (CJK).</li>
+<li>Arabic and other right-to-left scripts.</li>
+<li>Indic writing systems.</li>
+<li>Additional Unicode symbols and emoji.</li>
+</ul>
+<p>If characters appear as empty boxes or are missing from applications,
+the required font may not be installed.</p>
+<p>MocaccinoOS provides additional language and font components through
+its package repositories. Install the font packages appropriate for
+the writing systems you need.</p>
+<p>After installing additional fonts, applications may need to be
+restarted before they detect them.</p>
+<h2 id="spell-checking-dictionaries">Spell-Checking Dictionaries</h2>
+<p>MocaccinoOS provides multilingual spell-checking dictionaries through
+the <code>app/myspell-dicts</code> package group.</p>
+<p>These dictionaries can be used by applications such as:</p>
+<ul>
+<li>LibreOffice.</li>
+<li>Firefox and Chromium.</li>
+<li>Text editors such as Kate and KWrite.</li>
+<li>Other GTK and Qt applications that support spell checking.</li>
+</ul>
+<h3 id="install-dictionaries">Install Dictionaries</h3>
+<p>To install the available MySpell dictionaries:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo luet install app/myspell-dicts
+</code></pre></td></tr></table>
+</div>
+</div><p>The package group provides dictionaries for many languages, including:</p>
+<ul>
+<li>Afrikaans, Bulgarian, Catalan, Czech and Danish.</li>
+<li>German, Greek, English, Esperanto and Spanish.</li>
+<li>Estonian, French, Irish and Galician.</li>
+<li>Hebrew, Croatian, Hungarian and Icelandic.</li>
+<li>Italian, Kazakh, Khmer, Lithuanian and Latvian.</li>
+<li>Macedonian, Malay, Norwegian (Bokmål and Nynorsk).</li>
+<li>Dutch, Polish, Portuguese (European and Brazilian).</li>
+<li>Romanian, Russian, Slovak, Slovenian, Swedish and Ukrainian.</li>
+</ul>
+<p>The dictionaries are installed system-wide and can be used by
+applications that support the MySpell dictionary format.</p>
+<h3 id="select-a-dictionary-in-applications">Select a Dictionary in Applications</h3>
+<p>After installation, supported applications should detect the available
+dictionaries.</p>
+<p>The language can usually be selected through the application&rsquo;s
+spell-checking settings.</p>
+<p>For example:</p>
+<ul>
+<li><strong>LibreOffice:</strong> Select the language in the document or paragraph
+language settings.</li>
+<li><strong>Kate and KWrite:</strong> Select the spell-checking language in the
+application settings or document tools.</li>
+<li><strong>Firefox and Chromium:</strong> Select the appropriate language in the
+spell-checking settings.</li>
+</ul>
+<p>Multiple dictionaries can be installed and used simultaneously.</p>
+<p>The dictionary package group contains runtime dictionary data and does
+not include development files.</p>
+<h2 id="input-methods">Input Methods</h2>
+<p>Input methods allow users to enter text using languages and writing
+systems that cannot be conveniently typed using a standard keyboard
+layout.</p>
+<p>They are particularly useful for Chinese, Japanese and Korean, where
+text is commonly entered using phonetic input, conversion engines or
+character tables.</p>
+<p>MocaccinoOS provides input method support through the <code>layers/input</code>
+layer.</p>
+<h3 id="install-input-method-support">Install Input Method Support</h3>
+<p>Install the input layer:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo luet install layers/input
+</code></pre></td></tr></table>
+</div>
+</div><p>This layer includes both Fcitx and IBus, together with their input
+engines and integration components.</p>
+<p>The layer includes:</p>
+<p><strong>Fcitx:</strong></p>
+<ul>
+<li>Fcitx5 core and configuration tool.</li>
+<li>Chinese input engines and tables.</li>
+<li>Anthy engine for Japanese input.</li>
+<li>GTK and Qt integration modules.</li>
+<li>libime and OpenCC support for Simplified and Traditional Chinese
+conversion.</li>
+</ul>
+<p><strong>IBus:</strong></p>
+<ul>
+<li>IBus framework.</li>
+<li>Hangul input support.</li>
+<li>Pinyin input.</li>
+<li>Anthy engine for Japanese input.</li>
+<li>Table-based input methods.</li>
+</ul>
+<p>Both frameworks share several underlying libraries and runtime
+components.</p>
+<p>The <code>layers/input</code> layer depends on <code>layers/kde-common</code>.</p>
+<h3 id="choose-an-input-method-framework">Choose an Input Method Framework</h3>
+<p>Both Fcitx and IBus are installed by the same layer. You only need to
+activate one framework in your desktop session.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Fcitx</th>
+<th>IBus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KDE Plasma integration</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>GNOME integration</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>X11 support</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Wayland support</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>GTK integration</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Qt integration</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>Fcitx is commonly used with KDE Plasma, while IBus is commonly used
+with GNOME. Both frameworks can be used in other desktop environments
+as well.</p>
+<h3 id="kde-plasma">KDE Plasma</h3>
+<p>KDE Plasma provides input method selection through its virtual
+keyboard settings.</p>
+<p>Open <strong>System Settings → Input Devices → Virtual Keyboard</strong>.</p>
+<p>Select either <strong>Fcitx</strong> or <strong>IBus</strong> as the virtual keyboard framework.</p>
+<p>Log out and log back in after changing the selection.</p>
+<p>On Plasma Wayland sessions, Fcitx is usually detected automatically
+after installation.</p>
+<h3 id="configure-fcitx">Configure Fcitx</h3>
+<p>Fcitx provides a graphical configuration tool for managing input
+methods and engines.</p>
+<p>Start the configuration tool:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ fcitx-configtool
+</code></pre></td></tr></table>
+</div>
+</div><p>Use it to add and configure the input methods you need, such as:</p>
+<ul>
+<li>Pinyin for Chinese.</li>
+<li>Anthy for Japanese.</li>
+<li>Hangul for Korean.</li>
+<li>Table-based input methods.</li>
+</ul>
+<p>The available engines depend on the components installed with
+<code>layers/input</code>.</p>
+<h4 id="environment-variables">Environment Variables</h4>
+<p>For some X11 sessions and desktop environments, input method
+environment variables may need to be configured manually.</p>
+<p>For example, when using a login manager that reads <code>~/.xprofile</code>,
+the following settings can be used for Fcitx:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">3
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#24909d">export</span> <span style="color:#40ffff">XMODIFIERS</span>=<span style="color:#ed9d13">&#34;@im=fcitx&#34;</span>
+<span style="color:#24909d">export</span> <span style="color:#40ffff">GTK_IM_MODULE</span>=fcitx
+<span style="color:#24909d">export</span> <span style="color:#40ffff">QT_IM_MODULE</span>=fcitx
+</code></pre></td></tr></table>
+</div>
+</div><p>These settings are intended for X11 sessions. Do not apply them
+indiscriminately to Wayland sessions, where input method integration
+is handled differently.</p>
+<p>Log out and back in after changing session environment variables.</p>
+<h3 id="configure-ibus">Configure IBus</h3>
+<p>IBus provides its own configuration tool for managing input methods.</p>
+<p>Start the configuration tool:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ ibus-setup
+</code></pre></td></tr></table>
+</div>
+</div><p>Use the interface to add and configure the required input methods,
+such as Pinyin, Anthy or Hangul.</p>
+<h4 id="environment-variables-1">Environment Variables</h4>
+<p>For some X11 sessions and desktop environments, the following
+environment variables may be required:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">3
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#24909d">export</span> <span style="color:#40ffff">XMODIFIERS</span>=<span style="color:#ed9d13">&#34;@im=ibus&#34;</span>
+<span style="color:#24909d">export</span> <span style="color:#40ffff">GTK_IM_MODULE</span>=ibus
+<span style="color:#24909d">export</span> <span style="color:#40ffff">QT_IM_MODULE</span>=ibus
+</code></pre></td></tr></table>
+</div>
+</div><p>These settings are intended for X11 sessions. Wayland sessions use
+their own input method integration.</p>
+<p>Log out and back in after changing session environment variables.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="characters-are-missing-or-display-incorrectly">Characters Are Missing or Display Incorrectly</h3>
+<p>If applications display empty boxes or missing characters, the
+required font may not be installed.</p>
+<p>Install suitable fonts for the writing system and restart the
+affected applications.</p>
+<h3 id="a-spell-checking-language-is-not-available">A Spell-Checking Language Is Not Available</h3>
+<p>Check that the dictionary package group is installed:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo luet search app/myspell-dicts -q --installed
+</code></pre></td></tr></table>
+</div>
+</div><p>If it is not installed, install it:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo luet install app/myspell-dicts
+</code></pre></td></tr></table>
+</div>
+</div><p>Restart the application and check its spell-checking language
+settings.</p>
+<h3 id="input-methods-are-not-available">Input Methods Are Not Available</h3>
+<p>Check that the input layer is installed:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo luet search layers/input -q --installed
+</code></pre></td></tr></table>
+</div>
+</div><p>Make sure that the correct framework is selected in the desktop
+environment.</p>
+<p>After installing or changing input method configuration, log out
+and back in.</p>
+<h3 id="input-methods-do-not-work-in-applications">Input Methods Do Not Work in Applications</h3>
+<p>Input method integration can differ between GTK and Qt applications
+and between X11 and Wayland sessions.</p>
+<p>Check that:</p>
+<ul>
+<li>The intended framework (Fcitx or IBus) is selected.</li>
+<li>The required input engine is available.</li>
+<li>The relevant GTK or Qt integration components are installed.</li>
+<li>X11 environment variables are configured when required.</li>
+<li>The desktop session has been restarted after configuration changes.</li>
+</ul>
+<p>Avoid enabling Fcitx and IBus simultaneously as the active input
+method frameworks.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://wiki.gentoo.org/wiki/Localization">Gentoo Wiki: Localization</a></li>
+<li><a href="https://wiki.gentoo.org/wiki/Fcitx">Gentoo Wiki: Fcitx</a></li>
+<li><a href="https://wiki.gentoo.org/wiki/IBus">Gentoo Wiki: IBus</a></li>
+<li><a href="https://www.freedesktop.org/software/systemd/man/latest/localectl.html">systemd localectl</a></li>
+<li><a href="https://www.unicode.org/">Unicode Consortium</a></li>
+</ul>
+
+	
+	
+	<div class="text-muted mt-5 pt-3 border-top">
+  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/031e04ac77e7ea8a346a6486c77fbb75f8119858">Move Internationalization to System configuration (031e04a)</a>
+</div>
+
+</div>
+
+
+          </main>
+        </div>
+      </div>
+      
+<footer class="bg-dark py-5 row d-print-none">
+  <div class="container-fluid mx-sm-5">
+    <div class="row">
+      <div class="col-6 col-sm-4 text-xs-center order-sm-2">
+        
+        
+        
+<ul class="list-inline mb-0">
+  
+  <li class="list-inline-item mx-2 h3" data-toggle="tooltip" data-placement="top" title="Forum" aria-label="Forum">
+    <a class="text-white" target="_blank" rel="noopener" href="https://github.com/mocaccinoOS/mocaccino/discussions" aria-label="Forum">
+      <i class="fab fa-discourse"></i>
+    </a>
+  </li>
+  
+  <li class="list-inline-item mx-2 h3" data-toggle="tooltip" data-placement="top" title="Discord" aria-label="Discord">
+    <a class="text-white" target="_blank" rel="noopener" href="https://discord.gg/4nrpXkS" aria-label="Discord">
+      <i class="fab fa-discord"></i>
+    </a>
+  </li>
+  
+  <li class="list-inline-item mx-2 h3" data-toggle="tooltip" data-placement="top" title="IRC chat" aria-label="IRC chat">
+    <a class="text-white" target="_blank" rel="noopener" href="https://web.libera.chat/#mocaccinoos" aria-label="IRC chat">
+      <i class="fas fa-hashtag"></i>
+    </a>
+  </li>
+  
+  <li class="list-inline-item mx-2 h3" data-toggle="tooltip" data-placement="top" title="Signal" aria-label="Signal">
+    <a class="text-white" target="_blank" rel="noopener" href="https://signal.group/#CjQKIJ7Faj4or6bTZtRDJEzqTPC-DFEtEjhnStePhXS-LPETEhBlAPIS7UPGRK-8SUSMMrm6" aria-label="Signal">
+      <i class="fas fa-comments"></i>
+    </a>
+  </li>
+  
+  <li class="list-inline-item mx-2 h3" data-toggle="tooltip" data-placement="top" title="Telegram" aria-label="Telegram">
+    <a class="text-white" target="_blank" rel="noopener" href="https://t.me/mocaccinoOS" aria-label="Telegram">
+      <i class="fab fa-telegram"></i>
+    </a>
+  </li>
+  
+  <li class="list-inline-item mx-2 h3" data-toggle="tooltip" data-placement="top" title="Twitter" aria-label="Twitter">
+    <a class="text-white" target="_blank" rel="noopener" href="https://twitter.com/MocaccinoOs" aria-label="Twitter">
+      <i class="fab fa-twitter"></i>
+    </a>
+  </li>
+  
+  <li class="list-inline-item mx-2 h3" data-toggle="tooltip" data-placement="top" title="Matrix chat" aria-label="Matrix chat">
+    <a class="text-white" target="_blank" rel="noopener" href="https://matrix.to/#/#mocaccinoOS:matrix.org" aria-label="Matrix chat">
+      <i class="fas fa-comments"></i>
+    </a>
+  </li>
+  
+  <li class="list-inline-item mx-2 h3" data-toggle="tooltip" data-placement="top" title="SourceForge" aria-label="SourceForge">
+    <a class="text-white" target="_blank" rel="noopener" href="https://sourceforge.net/projects/mocaccino/" aria-label="SourceForge">
+      <i class="fas fa-cloud-download-alt"></i>
+    </a>
+  </li>
+  
+</ul>
+
+        
+        
+      </div>
+      <div class="col-6 col-sm-4 text-right text-xs-center order-sm-3">
+        
+        
+        
+<ul class="list-inline mb-0">
+  
+  <li class="list-inline-item mx-2 h3" data-toggle="tooltip" data-placement="top" title="GitHub" aria-label="GitHub">
+    <a class="text-white" target="_blank" rel="noopener" href="https://github.com/MocaccinoOS" aria-label="GitHub">
+      <i class="fab fa-github"></i>
+    </a>
+  </li>
+  
+</ul>
+
+        
+        
+      </div>
+      <div class="col-12 col-sm-4 text-center py-2 order-sm-2">
+        <small class="text-white">&copy; 2026 MocaccinoOS org. All Rights Reserved</small>
+        
+	
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
+    integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.min.js"
+    integrity="sha512-UR25UO94eTnCVwjbXozyeVd6ZqpaAE9naiEUBK/A+QDbfSTQFhPGj5lOR6d8tsgbBk84Ggb5A3EkjsOgPRPcKA=="
+    crossorigin="anonymous"></script>
+
+
+
+
+
+<script src='/js/tabpane-persist.js'></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="/js/main.min.8ab8f81ff7e1454d30024cd6f956d4d341c3a97e2a673f988065f2ee4e147922.js" integrity="sha256-irj4H/fhRU0wAkzW&#43;VbU00HDqX4qZz&#43;YgGXy7k4UeSI=" crossorigin="anonymous"></script>
+
+
+
+
+  </body>
+</html>

@@ -1702,6 +1702,456 @@ $ hostnamectl --pretty
     </item>
     
     <item>
+      <title>Docs: Internationalization</title>
+      <link>https://www.mocaccino.org/docs/desktop/system_configuration/internationalization/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.mocaccino.org/docs/desktop/system_configuration/internationalization/</guid>
+      <description>
+        
+        
+        &lt;h1 id=&#34;internationalization&#34;&gt;Internationalization&lt;/h1&gt;
+&lt;p&gt;MocaccinoOS provides internationalization features through modular
+packages and layers. These allow users to configure their preferred
+language, regional settings, fonts, spell-checking dictionaries and
+input methods.&lt;/p&gt;
+&lt;p&gt;Many language components are optional and can be installed when needed,
+keeping the base system lightweight.&lt;/p&gt;
+&lt;p&gt;This guide covers the following areas:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Locale and regional settings.&lt;/li&gt;
+&lt;li&gt;Keyboard layouts.&lt;/li&gt;
+&lt;li&gt;Fonts and support for additional writing systems.&lt;/li&gt;
+&lt;li&gt;Spell-checking dictionaries.&lt;/li&gt;
+&lt;li&gt;Input methods for Chinese, Japanese, Korean and other languages.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;locale-and-regional-settings&#34;&gt;Locale and Regional Settings&lt;/h2&gt;
+&lt;p&gt;A locale defines language and regional conventions used by applications.
+It controls settings such as:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Language used by applications.&lt;/li&gt;
+&lt;li&gt;Date and time formats.&lt;/li&gt;
+&lt;li&gt;Number formatting and decimal separators.&lt;/li&gt;
+&lt;li&gt;Currency formats.&lt;/li&gt;
+&lt;li&gt;Sorting and character classification.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The system locale is separate from the language settings of individual
+desktop applications.&lt;/p&gt;
+&lt;h3 id=&#34;check-the-current-locale&#34;&gt;Check the Current Locale&lt;/h3&gt;
+&lt;p&gt;To display the current locale configuration:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ locale
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;To list the locales available on the system:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ locale -a
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id=&#34;configure-the-system-locale&#34;&gt;Configure the System Locale&lt;/h3&gt;
+&lt;p&gt;MocaccinoOS uses systemd for system configuration. The &lt;code&gt;localectl&lt;/code&gt;
+command can be used to inspect and configure the system locale.&lt;/p&gt;
+&lt;p&gt;Display the current locale configuration:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ localectl status
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;List available locales:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ localectl list-locales
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Set the system locale, for example, to English (United States):&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ sudo localectl set-locale &lt;span style=&#34;color:#40ffff&#34;&gt;LANG&lt;/span&gt;=en_US.UTF-8
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Replace &lt;code&gt;en_US.UTF-8&lt;/code&gt; with a locale available on your system.&lt;/p&gt;
+&lt;p&gt;You can verify the configuration with:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ localectl status
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The locale is normally applied to new login sessions. Log out and back
+in if applications continue using the previous settings.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Note:&lt;/strong&gt; A locale must be available on the system before it can be
+selected. If the required locale is missing from &lt;code&gt;locale -a&lt;/code&gt;, the
+corresponding locale data must be generated or installed first.&lt;/p&gt;
+&lt;h3 id=&#34;desktop-language-and-regional-formats&#34;&gt;Desktop Language and Regional Formats&lt;/h3&gt;
+&lt;p&gt;Desktop environments may provide their own language and regional
+settings.&lt;/p&gt;
+&lt;p&gt;These settings can control the language and formats used by the desktop
+session and applications, independently of the system-wide locale.&lt;/p&gt;
+&lt;p&gt;For example:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;KDE Plasma:&lt;/strong&gt; Configure language and regional formats in System
+Settings under the regional settings sections.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GNOME:&lt;/strong&gt; Configure language and regional formats through Settings.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;XFCE and MATE:&lt;/strong&gt; Language and regional settings may depend on the
+installed desktop utilities and application configuration.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;COSMIC:&lt;/strong&gt; Use the available language and regional settings in
+COSMIC Settings. Options depend on the installed version.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Changing the desktop language does not necessarily change the system
+locale or keyboard layout.&lt;/p&gt;
+&lt;h2 id=&#34;keyboard-layouts&#34;&gt;Keyboard Layouts&lt;/h2&gt;
+&lt;p&gt;A keyboard layout determines how physical keyboard keys are interpreted.
+It is independent of the language used by applications and of input
+methods such as Fcitx or IBus.&lt;/p&gt;
+&lt;p&gt;Desktop environments generally provide their own keyboard configuration
+interfaces.&lt;/p&gt;
+&lt;p&gt;For example, KDE Plasma provides keyboard layout configuration under
+&lt;strong&gt;System Settings → Keyboard → Layouts&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;To inspect available console keyboard layouts:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ localectl list-keymaps
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;To configure the console keyboard layout, use:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ sudo localectl set-keymap us
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Replace &lt;code&gt;us&lt;/code&gt; with the appropriate keymap.&lt;/p&gt;
+&lt;p&gt;The console keymap and the keyboard layout used by a graphical desktop
+session are separate settings. Configure the latter through the desktop
+environment when necessary.&lt;/p&gt;
+&lt;h2 id=&#34;fonts-and-language-support&#34;&gt;Fonts and Language Support&lt;/h2&gt;
+&lt;p&gt;Some writing systems require additional fonts that may not be included
+in a minimal installation.&lt;/p&gt;
+&lt;p&gt;This is particularly relevant for:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Chinese, Japanese and Korean (CJK).&lt;/li&gt;
+&lt;li&gt;Arabic and other right-to-left scripts.&lt;/li&gt;
+&lt;li&gt;Indic writing systems.&lt;/li&gt;
+&lt;li&gt;Additional Unicode symbols and emoji.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;If characters appear as empty boxes or are missing from applications,
+the required font may not be installed.&lt;/p&gt;
+&lt;p&gt;MocaccinoOS provides additional language and font components through
+its package repositories. Install the font packages appropriate for
+the writing systems you need.&lt;/p&gt;
+&lt;p&gt;After installing additional fonts, applications may need to be
+restarted before they detect them.&lt;/p&gt;
+&lt;h2 id=&#34;spell-checking-dictionaries&#34;&gt;Spell-Checking Dictionaries&lt;/h2&gt;
+&lt;p&gt;MocaccinoOS provides multilingual spell-checking dictionaries through
+the &lt;code&gt;app/myspell-dicts&lt;/code&gt; package group.&lt;/p&gt;
+&lt;p&gt;These dictionaries can be used by applications such as:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;LibreOffice.&lt;/li&gt;
+&lt;li&gt;Firefox and Chromium.&lt;/li&gt;
+&lt;li&gt;Text editors such as Kate and KWrite.&lt;/li&gt;
+&lt;li&gt;Other GTK and Qt applications that support spell checking.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;install-dictionaries&#34;&gt;Install Dictionaries&lt;/h3&gt;
+&lt;p&gt;To install the available MySpell dictionaries:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ sudo luet install app/myspell-dicts
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The package group provides dictionaries for many languages, including:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Afrikaans, Bulgarian, Catalan, Czech and Danish.&lt;/li&gt;
+&lt;li&gt;German, Greek, English, Esperanto and Spanish.&lt;/li&gt;
+&lt;li&gt;Estonian, French, Irish and Galician.&lt;/li&gt;
+&lt;li&gt;Hebrew, Croatian, Hungarian and Icelandic.&lt;/li&gt;
+&lt;li&gt;Italian, Kazakh, Khmer, Lithuanian and Latvian.&lt;/li&gt;
+&lt;li&gt;Macedonian, Malay, Norwegian (Bokmål and Nynorsk).&lt;/li&gt;
+&lt;li&gt;Dutch, Polish, Portuguese (European and Brazilian).&lt;/li&gt;
+&lt;li&gt;Romanian, Russian, Slovak, Slovenian, Swedish and Ukrainian.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The dictionaries are installed system-wide and can be used by
+applications that support the MySpell dictionary format.&lt;/p&gt;
+&lt;h3 id=&#34;select-a-dictionary-in-applications&#34;&gt;Select a Dictionary in Applications&lt;/h3&gt;
+&lt;p&gt;After installation, supported applications should detect the available
+dictionaries.&lt;/p&gt;
+&lt;p&gt;The language can usually be selected through the application&amp;rsquo;s
+spell-checking settings.&lt;/p&gt;
+&lt;p&gt;For example:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;LibreOffice:&lt;/strong&gt; Select the language in the document or paragraph
+language settings.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kate and KWrite:&lt;/strong&gt; Select the spell-checking language in the
+application settings or document tools.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Firefox and Chromium:&lt;/strong&gt; Select the appropriate language in the
+spell-checking settings.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Multiple dictionaries can be installed and used simultaneously.&lt;/p&gt;
+&lt;p&gt;The dictionary package group contains runtime dictionary data and does
+not include development files.&lt;/p&gt;
+&lt;h2 id=&#34;input-methods&#34;&gt;Input Methods&lt;/h2&gt;
+&lt;p&gt;Input methods allow users to enter text using languages and writing
+systems that cannot be conveniently typed using a standard keyboard
+layout.&lt;/p&gt;
+&lt;p&gt;They are particularly useful for Chinese, Japanese and Korean, where
+text is commonly entered using phonetic input, conversion engines or
+character tables.&lt;/p&gt;
+&lt;p&gt;MocaccinoOS provides input method support through the &lt;code&gt;layers/input&lt;/code&gt;
+layer.&lt;/p&gt;
+&lt;h3 id=&#34;install-input-method-support&#34;&gt;Install Input Method Support&lt;/h3&gt;
+&lt;p&gt;Install the input layer:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ sudo luet install layers/input
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;This layer includes both Fcitx and IBus, together with their input
+engines and integration components.&lt;/p&gt;
+&lt;p&gt;The layer includes:&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Fcitx:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Fcitx5 core and configuration tool.&lt;/li&gt;
+&lt;li&gt;Chinese input engines and tables.&lt;/li&gt;
+&lt;li&gt;Anthy engine for Japanese input.&lt;/li&gt;
+&lt;li&gt;GTK and Qt integration modules.&lt;/li&gt;
+&lt;li&gt;libime and OpenCC support for Simplified and Traditional Chinese
+conversion.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;IBus:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;IBus framework.&lt;/li&gt;
+&lt;li&gt;Hangul input support.&lt;/li&gt;
+&lt;li&gt;Pinyin input.&lt;/li&gt;
+&lt;li&gt;Anthy engine for Japanese input.&lt;/li&gt;
+&lt;li&gt;Table-based input methods.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Both frameworks share several underlying libraries and runtime
+components.&lt;/p&gt;
+&lt;p&gt;The &lt;code&gt;layers/input&lt;/code&gt; layer depends on &lt;code&gt;layers/kde-common&lt;/code&gt;.&lt;/p&gt;
+&lt;h3 id=&#34;choose-an-input-method-framework&#34;&gt;Choose an Input Method Framework&lt;/h3&gt;
+&lt;p&gt;Both Fcitx and IBus are installed by the same layer. You only need to
+activate one framework in your desktop session.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Feature&lt;/th&gt;
+&lt;th&gt;Fcitx&lt;/th&gt;
+&lt;th&gt;IBus&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;KDE Plasma integration&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;GNOME integration&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;X11 support&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Wayland support&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;GTK integration&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Qt integration&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Fcitx is commonly used with KDE Plasma, while IBus is commonly used
+with GNOME. Both frameworks can be used in other desktop environments
+as well.&lt;/p&gt;
+&lt;h3 id=&#34;kde-plasma&#34;&gt;KDE Plasma&lt;/h3&gt;
+&lt;p&gt;KDE Plasma provides input method selection through its virtual
+keyboard settings.&lt;/p&gt;
+&lt;p&gt;Open &lt;strong&gt;System Settings → Input Devices → Virtual Keyboard&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Select either &lt;strong&gt;Fcitx&lt;/strong&gt; or &lt;strong&gt;IBus&lt;/strong&gt; as the virtual keyboard framework.&lt;/p&gt;
+&lt;p&gt;Log out and log back in after changing the selection.&lt;/p&gt;
+&lt;p&gt;On Plasma Wayland sessions, Fcitx is usually detected automatically
+after installation.&lt;/p&gt;
+&lt;h3 id=&#34;configure-fcitx&#34;&gt;Configure Fcitx&lt;/h3&gt;
+&lt;p&gt;Fcitx provides a graphical configuration tool for managing input
+methods and engines.&lt;/p&gt;
+&lt;p&gt;Start the configuration tool:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ fcitx-configtool
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Use it to add and configure the input methods you need, such as:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Pinyin for Chinese.&lt;/li&gt;
+&lt;li&gt;Anthy for Japanese.&lt;/li&gt;
+&lt;li&gt;Hangul for Korean.&lt;/li&gt;
+&lt;li&gt;Table-based input methods.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The available engines depend on the components installed with
+&lt;code&gt;layers/input&lt;/code&gt;.&lt;/p&gt;
+&lt;h4 id=&#34;environment-variables&#34;&gt;Environment Variables&lt;/h4&gt;
+&lt;p&gt;For some X11 sessions and desktop environments, input method
+environment variables may need to be configured manually.&lt;/p&gt;
+&lt;p&gt;For example, when using a login manager that reads &lt;code&gt;~/.xprofile&lt;/code&gt;,
+the following settings can be used for Fcitx:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;2
+&lt;/span&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;color:#24909d&#34;&gt;export&lt;/span&gt; &lt;span style=&#34;color:#40ffff&#34;&gt;XMODIFIERS&lt;/span&gt;=&lt;span style=&#34;color:#ed9d13&#34;&gt;&amp;#34;@im=fcitx&amp;#34;&lt;/span&gt;
+&lt;span style=&#34;color:#24909d&#34;&gt;export&lt;/span&gt; &lt;span style=&#34;color:#40ffff&#34;&gt;GTK_IM_MODULE&lt;/span&gt;=fcitx
+&lt;span style=&#34;color:#24909d&#34;&gt;export&lt;/span&gt; &lt;span style=&#34;color:#40ffff&#34;&gt;QT_IM_MODULE&lt;/span&gt;=fcitx
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;These settings are intended for X11 sessions. Do not apply them
+indiscriminately to Wayland sessions, where input method integration
+is handled differently.&lt;/p&gt;
+&lt;p&gt;Log out and back in after changing session environment variables.&lt;/p&gt;
+&lt;h3 id=&#34;configure-ibus&#34;&gt;Configure IBus&lt;/h3&gt;
+&lt;p&gt;IBus provides its own configuration tool for managing input methods.&lt;/p&gt;
+&lt;p&gt;Start the configuration tool:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ ibus-setup
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Use the interface to add and configure the required input methods,
+such as Pinyin, Anthy or Hangul.&lt;/p&gt;
+&lt;h4 id=&#34;environment-variables-1&#34;&gt;Environment Variables&lt;/h4&gt;
+&lt;p&gt;For some X11 sessions and desktop environments, the following
+environment variables may be required:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;2
+&lt;/span&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;color:#24909d&#34;&gt;export&lt;/span&gt; &lt;span style=&#34;color:#40ffff&#34;&gt;XMODIFIERS&lt;/span&gt;=&lt;span style=&#34;color:#ed9d13&#34;&gt;&amp;#34;@im=ibus&amp;#34;&lt;/span&gt;
+&lt;span style=&#34;color:#24909d&#34;&gt;export&lt;/span&gt; &lt;span style=&#34;color:#40ffff&#34;&gt;GTK_IM_MODULE&lt;/span&gt;=ibus
+&lt;span style=&#34;color:#24909d&#34;&gt;export&lt;/span&gt; &lt;span style=&#34;color:#40ffff&#34;&gt;QT_IM_MODULE&lt;/span&gt;=ibus
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;These settings are intended for X11 sessions. Wayland sessions use
+their own input method integration.&lt;/p&gt;
+&lt;p&gt;Log out and back in after changing session environment variables.&lt;/p&gt;
+&lt;h2 id=&#34;troubleshooting&#34;&gt;Troubleshooting&lt;/h2&gt;
+&lt;h3 id=&#34;characters-are-missing-or-display-incorrectly&#34;&gt;Characters Are Missing or Display Incorrectly&lt;/h3&gt;
+&lt;p&gt;If applications display empty boxes or missing characters, the
+required font may not be installed.&lt;/p&gt;
+&lt;p&gt;Install suitable fonts for the writing system and restart the
+affected applications.&lt;/p&gt;
+&lt;h3 id=&#34;a-spell-checking-language-is-not-available&#34;&gt;A Spell-Checking Language Is Not Available&lt;/h3&gt;
+&lt;p&gt;Check that the dictionary package group is installed:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ sudo luet search app/myspell-dicts -q --installed
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;If it is not installed, install it:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ sudo luet install app/myspell-dicts
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Restart the application and check its spell-checking language
+settings.&lt;/p&gt;
+&lt;h3 id=&#34;input-methods-are-not-available&#34;&gt;Input Methods Are Not Available&lt;/h3&gt;
+&lt;p&gt;Check that the input layer is installed:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ sudo luet search layers/input -q --installed
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Make sure that the correct framework is selected in the desktop
+environment.&lt;/p&gt;
+&lt;p&gt;After installing or changing input method configuration, log out
+and back in.&lt;/p&gt;
+&lt;h3 id=&#34;input-methods-do-not-work-in-applications&#34;&gt;Input Methods Do Not Work in Applications&lt;/h3&gt;
+&lt;p&gt;Input method integration can differ between GTK and Qt applications
+and between X11 and Wayland sessions.&lt;/p&gt;
+&lt;p&gt;Check that:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The intended framework (Fcitx or IBus) is selected.&lt;/li&gt;
+&lt;li&gt;The required input engine is available.&lt;/li&gt;
+&lt;li&gt;The relevant GTK or Qt integration components are installed.&lt;/li&gt;
+&lt;li&gt;X11 environment variables are configured when required.&lt;/li&gt;
+&lt;li&gt;The desktop session has been restarted after configuration changes.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Avoid enabling Fcitx and IBus simultaneously as the active input
+method frameworks.&lt;/p&gt;
+&lt;h2 id=&#34;further-reading&#34;&gt;Further Reading&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;https://wiki.gentoo.org/wiki/Localization&#34;&gt;Gentoo Wiki: Localization&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://wiki.gentoo.org/wiki/Fcitx&#34;&gt;Gentoo Wiki: Fcitx&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://wiki.gentoo.org/wiki/IBus&#34;&gt;Gentoo Wiki: IBus&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://www.freedesktop.org/software/systemd/man/latest/localectl.html&#34;&gt;systemd localectl&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://www.unicode.org/&#34;&gt;Unicode Consortium&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+      </description>
+    </item>
+    
+    <item>
       <title>Docs: NFS Configuration</title>
       <link>https://www.mocaccino.org/docs/desktop/file-sharing/nfs/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -7616,57 +8066,6 @@ Duplicate found &lt;span style=&#34;color:#6ab825;font-weight:bold&#34;&gt;for&l
     </item>
     
     <item>
-      <title>Docs: Spell Checking Dictionaries</title>
-      <link>https://www.mocaccino.org/docs/desktop/internationalization/spellcheck/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://www.mocaccino.org/docs/desktop/internationalization/spellcheck/</guid>
-      <description>
-        
-        
-        &lt;p&gt;MocaccinoOS provides multilingual spell-checking dictionaries via the
-&lt;code&gt;myspell-dicts&lt;/code&gt; package group.&lt;/p&gt;
-&lt;p&gt;These dictionaries are used by applications such as:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;LibreOffice&lt;/li&gt;
-&lt;li&gt;Firefox and Chromium&lt;/li&gt;
-&lt;li&gt;Text editors (Kate, KWrite, etc.)&lt;/li&gt;
-&lt;li&gt;Other GTK and Qt applications with spell checking&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id=&#34;install-all-dictionaries&#34;&gt;Install all dictionaries&lt;/h2&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
-&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
-&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
-&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;luet install app/myspell-dicts
-&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;This installs MySpell dictionaries for many languages, including:&lt;/p&gt;
-&lt;p&gt;Afrikaans, Bulgarian, Catalan, Czech, Danish, German, Greek, English,
-Esperanto, Spanish, Estonian, French, Irish, Galician, Hebrew, Croatian,
-Hungarian, Icelandic, Italian, Kazakh, Khmer, Lithuanian, Latvian,
-Macedonian, Malay, Norwegian (Bokmål/Nynorsk), Dutch, Polish,
-Portuguese (EU/BR), Romanian, Russian, Slovak, Slovenian, Swedish, Ukrainian.&lt;/p&gt;
-&lt;h2 id=&#34;usage&#34;&gt;Usage&lt;/h2&gt;
-&lt;p&gt;After installation, supported applications automatically detect available
-dictionaries.&lt;/p&gt;
-&lt;p&gt;In most applications you can select the language via:&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Tools → Spell Checking Language&lt;/strong&gt;&lt;br&gt;
-or&lt;br&gt;
-&lt;strong&gt;Right-click → Language&lt;/strong&gt;&lt;/p&gt;
-&lt;h2 id=&#34;notes&#34;&gt;Notes&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;Dictionaries are provided system-wide&lt;/li&gt;
-&lt;li&gt;No configuration is required&lt;/li&gt;
-&lt;li&gt;Multiple languages can be installed simultaneously&lt;/li&gt;
-&lt;li&gt;The package group contains runtime data only (no development files)&lt;/li&gt;
-&lt;/ul&gt;
-
-      </description>
-    </item>
-    
-    <item>
       <title>Docs: Waydroid</title>
       <link>https://www.mocaccino.org/docs/desktop/software/waydroid/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -7779,158 +8178,6 @@ Since it is installed as a dependency of lxc, you might as well enable it.&lt;/p
 &lt;ul&gt;
 &lt;li&gt;&lt;a href=&#34;https://wiki.gentoo.org/wiki/Waydroid&#34;&gt;Gentoo Wiki&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href=&#34;https://waydro.id/#gpus1&#34;&gt;Waydroid homepage&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-
-      </description>
-    </item>
-    
-    <item>
-      <title>Docs: Input Methods (Fcitx &amp; IBus)</title>
-      <link>https://www.mocaccino.org/docs/desktop/internationalization/input_method/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://www.mocaccino.org/docs/desktop/internationalization/input_method/</guid>
-      <description>
-        
-        
-        &lt;p&gt;MocaccinoOS supports complex text input for Chinese, Japanese, Korean, and other
-languages via the unified &lt;code&gt;layers/input&lt;/code&gt; layer, which bundles both the &lt;strong&gt;Fcitx&lt;/strong&gt; and
-&lt;strong&gt;IBus&lt;/strong&gt; input method frameworks along with their engines and integration modules.&lt;/p&gt;
-&lt;h2 id=&#34;install&#34;&gt;Install&lt;/h2&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
-&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
-&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
-&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;luet install layers/input
-&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;This single layer installs both frameworks and all their engines:
-&lt;strong&gt;Fcitx:&lt;/strong&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Fcitx5 core and configuration tool&lt;/li&gt;
-&lt;li&gt;Chinese input engines and tables (&lt;code&gt;fcitx-chinese-addons&lt;/code&gt;, &lt;code&gt;fcitx-table-extra&lt;/code&gt;)&lt;/li&gt;
-&lt;li&gt;Anthy engine for Japanese input&lt;/li&gt;
-&lt;li&gt;GTK and Qt integration modules&lt;/li&gt;
-&lt;li&gt;libime and OpenCC support (Simplified/Traditional Chinese conversion)
-&lt;strong&gt;IBus:&lt;/strong&gt;&lt;/li&gt;
-&lt;li&gt;IBus framework&lt;/li&gt;
-&lt;li&gt;Hangul input (&lt;code&gt;ibus-hangul&lt;/code&gt;, &lt;code&gt;libhangul&lt;/code&gt;)&lt;/li&gt;
-&lt;li&gt;Pinyin input (&lt;code&gt;ibus-pinyin&lt;/code&gt;)&lt;/li&gt;
-&lt;li&gt;Anthy engine for Japanese input (&lt;code&gt;ibus-anthy&lt;/code&gt;)&lt;/li&gt;
-&lt;li&gt;Table-based input methods (&lt;code&gt;ibus-table&lt;/code&gt;, &lt;code&gt;ibus-table-chinese&lt;/code&gt;, &lt;code&gt;ibus-table-others&lt;/code&gt;)
-Both frameworks share the same underlying libraries (&lt;code&gt;xcb-imdkit&lt;/code&gt;, &lt;code&gt;opencc&lt;/code&gt;, &lt;code&gt;marisa&lt;/code&gt;, &lt;code&gt;libime&lt;/code&gt;).&lt;/li&gt;
-&lt;/ul&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;choosing-a-framework&#34;&gt;Choosing a Framework&lt;/h2&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th&gt;&lt;/th&gt;
-&lt;th&gt;Fcitx&lt;/th&gt;
-&lt;th&gt;IBus&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;Best for&lt;/td&gt;
-&lt;td&gt;KDE Plasma, Wayland&lt;/td&gt;
-&lt;td&gt;GNOME, GTK-heavy environments&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Config tool&lt;/td&gt;
-&lt;td&gt;&lt;code&gt;fcitx-configtool&lt;/code&gt;&lt;/td&gt;
-&lt;td&gt;&lt;code&gt;ibus-setup&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;X11 &amp;amp; Wayland&lt;/td&gt;
-&lt;td&gt;✓&lt;/td&gt;
-&lt;td&gt;✓&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;GTK integration&lt;/td&gt;
-&lt;td&gt;✓&lt;/td&gt;
-&lt;td&gt;✓ (native)&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Qt integration&lt;/td&gt;
-&lt;td&gt;✓&lt;/td&gt;
-&lt;td&gt;✓ (via modules)&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;h2 id=&#34;at-a-time-in-your-desktop-settings&#34;&gt;Both Fcitx and IBus are installed by the same layer. You only need to activate one
-at a time in your desktop settings.&lt;/h2&gt;
-&lt;h2 id=&#34;enabling-in-kde-plasma&#34;&gt;Enabling in KDE Plasma&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;Open &lt;strong&gt;System Settings → Input Devices → Virtual Keyboard&lt;/strong&gt;&lt;/li&gt;
-&lt;li&gt;Select &lt;strong&gt;Fcitx&lt;/strong&gt; or &lt;strong&gt;IBus&lt;/strong&gt;&lt;/li&gt;
-&lt;li&gt;Log out and log back in
-On Plasma Wayland sessions, Fcitx is usually detected automatically after installation.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;configuring-fcitx&#34;&gt;Configuring Fcitx&lt;/h2&gt;
-&lt;p&gt;Run the Fcitx configuration tool to add input methods (e.g. Pinyin, Anthy, Hangul, Table):&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
-&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
-&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
-&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;fcitx-configtool
-&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;h3 id=&#34;environment-variables-non-plasma-or-x11&#34;&gt;Environment variables (non-Plasma or X11)&lt;/h3&gt;
-&lt;p&gt;When using a login manager such as LightDM to start the X server, add the following
-to &lt;code&gt;~/.xprofile&lt;/code&gt;:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
-&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
-&lt;/span&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;2
-&lt;/span&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;3
-&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
-&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;color:#24909d&#34;&gt;export&lt;/span&gt; &lt;span style=&#34;color:#40ffff&#34;&gt;XMODIFIERS&lt;/span&gt;=&lt;span style=&#34;color:#ed9d13&#34;&gt;&amp;#34;@im=fcitx&amp;#34;&lt;/span&gt;
-&lt;span style=&#34;color:#24909d&#34;&gt;export&lt;/span&gt; &lt;span style=&#34;color:#40ffff&#34;&gt;GTK_IM_MODULE&lt;/span&gt;=fcitx
-&lt;span style=&#34;color:#24909d&#34;&gt;export&lt;/span&gt; &lt;span style=&#34;color:#40ffff&#34;&gt;QT_IM_MODULE&lt;/span&gt;=fcitx
-&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;h2 id=&#34;log-out-and-back-in-after-making-changes&#34;&gt;Log out and back in after making changes.&lt;/h2&gt;
-&lt;h2 id=&#34;configuring-ibus&#34;&gt;Configuring IBus&lt;/h2&gt;
-&lt;p&gt;Run the IBus setup tool to add input methods (e.g. Hangul, Pinyin, Table):&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
-&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
-&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
-&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;ibus-setup
-&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;h3 id=&#34;environment-variables-non-plasma-or-x11-1&#34;&gt;Environment variables (non-Plasma or X11)&lt;/h3&gt;
-&lt;p&gt;When using a login manager such as LightDM to start the X server, add the following
-to &lt;code&gt;~/.xprofile&lt;/code&gt;:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
-&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
-&lt;/span&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;2
-&lt;/span&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;3
-&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
-&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;color:#24909d&#34;&gt;export&lt;/span&gt; &lt;span style=&#34;color:#40ffff&#34;&gt;XMODIFIERS&lt;/span&gt;=&lt;span style=&#34;color:#ed9d13&#34;&gt;&amp;#34;@im=ibus&amp;#34;&lt;/span&gt;
-&lt;span style=&#34;color:#24909d&#34;&gt;export&lt;/span&gt; &lt;span style=&#34;color:#40ffff&#34;&gt;GTK_IM_MODULE&lt;/span&gt;=ibus
-&lt;span style=&#34;color:#24909d&#34;&gt;export&lt;/span&gt; &lt;span style=&#34;color:#40ffff&#34;&gt;QT_IM_MODULE&lt;/span&gt;=ibus
-&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;h2 id=&#34;log-out-and-back-in-after-making-changes-1&#34;&gt;Log out and back in after making changes.&lt;/h2&gt;
-&lt;h2 id=&#34;notes&#34;&gt;Notes&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;Both frameworks work in X11 and Wayland sessions&lt;/li&gt;
-&lt;li&gt;OpenCC enables Simplified/Traditional Chinese conversion (Fcitx)&lt;/li&gt;
-&lt;li&gt;The layer contains runtime components only, consistent with MocaccinoOS design&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;layers/input&lt;/code&gt; requires &lt;code&gt;layers/kde-common&lt;/code&gt; as a dependency&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id=&#34;references&#34;&gt;References&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;https://wiki.gentoo.org/wiki/Fcitx&#34;&gt;https://wiki.gentoo.org/wiki/Fcitx&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 
       </description>
