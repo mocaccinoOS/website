@@ -1,9 +1,10 @@
 ---
-title: "Download"
-linkTitle: "Download"
+title: "Date and Time"
+linkTitle: "Date and Time"
 weight: 1
 description: >-
-     Setting date and time in MocaccinoOS.
+     Configure the system date, time zone and automatic time synchronization
+     in MocaccinoOS using timedatectl.
 ---
 
 # Date and Time Configuration
