@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="generator" content="Hugo 0.89.4" />
+<meta name="robots" content="index, follow">
+
+
+<link rel="shortcut icon" href="/favicons/favicon.ico" >
+<link rel="apple-touch-icon" href="/favicons/apple-touch-icon-180x180.png" sizes="180x180">
+<link rel="icon" type="image/png" href="/favicons/favicon-16x16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="/favicons/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicons/android-36x36.png" sizes="36x36">
+<link rel="icon" type="image/png" href="/favicons/android-48x48.png" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicons/android-72x72.png" sizes="72x72">
+<link rel="icon" type="image/png" href="/favicons/android-96x96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="/favicons/android-144x144.png" sizes="144x144">
+<link rel="icon" type="image/png" href="/favicons/android-192x192.png" sizes="192x192">
+
+<title>Power Management | MocaccinoOS</title>
+<meta name="description" content="Configure power management, battery behaviour, suspend and hibernation in MocaccinoOS.">
+<meta property="og:title" content="Power Management" />
+<meta property="og:description" content="Configure power management, battery behaviour, suspend and hibernation in MocaccinoOS." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://www.mocaccino.org/docs/desktop/system_configuration/power_management/" /><meta property="article:section" content="docs" />
+
+<meta property="article:modified_time" content="2026-11-29T11:44:36+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
+
+<meta itemprop="name" content="Power Management">
+<meta itemprop="description" content="Configure power management, battery behaviour, suspend and hibernation in MocaccinoOS.">
+<meta itemprop="dateModified" content="2026-11-29T11:44:36+01:00" />
+<meta itemprop="wordCount" content="994">
+<meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Power Management"/>
+<meta name="twitter:description" content="Configure power management, battery behaviour, suspend and hibernation in MocaccinoOS."/>
+
+
+
+
+<link rel="preload" href="/scss/main.min.f69faaccfb8969da7306ba16ccc83e6ce7f07f709d5e0f080d6caacf821d65fa.css" as="style">
+<link href="/scss/main.min.f69faaccfb8969da7306ba16ccc83e6ce7f07f709d5e0f080d6caacf821d65fa.css" rel="stylesheet" integrity="">
+
+<script
+  src="https://code.jquery.com/jquery-3.5.1.min.js"
+  integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0="
+  crossorigin="anonymous"></script>
+<script
+  src="https://unpkg.com/lunr@2.3.8/lunr.min.js"
+  integrity="sha384-vRQ9bDyE0Wnu+lMfm57BlYLO0/XauFuKpVsZPs7KEDwYKktWi5+Kz3MP8++DFlRY"
+  crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/termynal.css">
+<script src="/termynal.js"></script>
+  </head>
+  <body class="td-page">
+    <header>
+      
+<nav class="js-navbar-scroll navbar navbar-expand navbar-dark flex-column flex-md-row td-navbar">
+        <a class="navbar-brand" href="/">
+		<span class="navbar-logo"></span><span class="text-uppercase font-weight-bold">MocaccinoOS</span>
+	</a>
+	<div class="td-navbar-nav-scroll ml-md-auto" id="main_navbar">
+		<ul class="navbar-nav mt-2 mt-lg-0">
+			
+			
+			<li class="nav-item mr-4 mb-2 mb-lg-0">
+				
+				
+				
+				
+				
+				
+				<a class="nav-link" href="https://github.com/mocaccinoOS/mocaccino/issues" target="_blank" ><span>Issue tracker</span></a>
+			</li>
+			
+			<li class="nav-item mr-4 mb-2 mb-lg-0">
+				
+				
+				
+				
+				
+				
+				
+				
+				<a class="nav-link active" href="/docs/" ><span class="active">Documentation</span></a>
+			</li>
+			
+			<li class="nav-item mr-4 mb-2 mb-lg-0">
+				
+				
+				
+				
+				
+				
+				
+				
+				<a class="nav-link" href="/blog/" ><span>Blog</span></a>
+			</li>
+			
+			<li class="nav-item mr-4 mb-2 mb-lg-0">
+				
+				
+				
+				
+				
+				
+				
+				
+				<a class="nav-link" href="/community/" ><span>Community</span></a>
+			</li>
+			
+			<li class="nav-item mr-4 mb-2 mb-lg-0">
+				
+				
+				
+				
+				
+				
+				<a class="nav-link" href="https://packages.mocaccino.org" target="_blank" ><span>Packages</span></a>
+			</li>
+			
+			<li class="nav-item mr-4 mb-2 mb-lg-0">
+				
+				
+				
+				
+				
+				
+				
+				
+				<a class="nav-link" href="/docs/contribution-guidelines/" ><span>Contribution guidelines</span></a>
+			</li>
+			
+			<li class="nav-item mr-4 mb-2 mb-lg-0">
+				
+				
+				
+				
+				
+				
+				
+				
+				<a class="nav-link" href="/docs/donate/" ><span>Support us</span></a>
+			</li>
+			
+			
+			
+		</ul>
+	</div>
+	<div class="navbar-nav d-none d-lg-block"><input
+  type="search"
+  class="form-control td-search-input"
+  placeholder="&#xf002; Search this site…"
+  aria-label="Search this site…"
+  autocomplete="off"
+  
+  data-offline-search-index-json-src="/offline-search-index.6c80a00981a82b94caea857f5c2ea1f5.json"
+  data-offline-search-base-href="/"
+  data-offline-search-max-results="10"
+>
+</div>
+</nav>
+
+    </header>
+    <div class="container-fluid td-outer">
+      <div class="td-main">
+        <div class="row flex-xl-nowrap">
+          <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
+            
+<div id="td-sidebar-menu" class="td-sidebar__inner">
+  <div id="content-mobile">
+  <form class="td-sidebar__search d-flex align-items-center">
+    <input
+  type="search"
+  class="form-control td-search-input"
+  placeholder="&#xf002; Search this site…"
+  aria-label="Search this site…"
+  autocomplete="off"
+  
+  data-offline-search-index-json-src="/offline-search-index.6c80a00981a82b94caea857f5c2ea1f5.json"
+  data-offline-search-base-href="/"
+  data-offline-search-max-results="10"
+>
+
+    <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" type="button" data-toggle="collapse" data-target="#td-section-nav" aria-controls="td-docs-nav" aria-expanded="false" aria-label="Toggle section navigation">
+    </button>
+  </form>
+  </div>
+  <div id="content-desktop"></div>
+  <nav class="collapse td-sidebar-nav" id="td-section-nav">
+    <ul class="td-sidebar-nav__section pr-md-3 ul-0">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id="m-docs-li">
+  <a href="/docs/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section tree-root" id="m-docs"><span class="">Documentation</span></a>
+  <ul class="ul-1">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id="m-docsdesktop-li">
+  <a href="/docs/desktop/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktop"><span class="">Mocaccino Desktop</span></a>
+  <ul class="ul-2 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsdesktopinstall-li">
+  <a href="/docs/desktop/install/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopinstall"><span class="">Download and install</span></a>
+  <ul class="ul-3 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopinstalldownload-li">
+  <a href="/docs/desktop/install/download/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopinstalldownload"><span class="">Download</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopinstallprepare-li">
+  <a href="/docs/desktop/install/prepare/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopinstallprepare"><span class="">Preparing Boot Media</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopinstallinstallation-li">
+  <a href="/docs/desktop/install/installation/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopinstallinstallation"><span class="">Installation</span></a>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id="m-docsdesktopsystem_configuration-li">
+  <a href="/docs/desktop/system_configuration/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopsystem_configuration"><span class="">System configuration</span></a>
+  <ul class="ul-3 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsystem_configurationdatetime-li">
+  <a href="/docs/desktop/system_configuration/datetime/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsystem_configurationdatetime"><span class="">Date and Time</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsystem_configurationhostname-li">
+  <a href="/docs/desktop/system_configuration/hostname/" title="Hostname and Computer Identity" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsystem_configurationhostname"><span class="">Hostname</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsystem_configurationusers_and_groups-li">
+  <a href="/docs/desktop/system_configuration/users_and_groups/" title="User and Group Management" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsystem_configurationusers_and_groups"><span class="">Users and Groups</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsystem_configurationsystem_services-li">
+  <a href="/docs/desktop/system_configuration/system_services/" title="Managing System Services" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsystem_configurationsystem_services"><span class="">System Services</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsystem_configurationsystem_logs-li">
+  <a href="/docs/desktop/system_configuration/system_logs/" title="System Logs and Troubleshooting" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsystem_configurationsystem_logs"><span class="">System Logs</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsystem_configurationnetwork-li">
+  <a href="/docs/desktop/system_configuration/network/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsystem_configurationnetwork"><span class="">Network Configuration</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsystem_configurationdisplay_and_monitors-li">
+  <a href="/docs/desktop/system_configuration/display_and_monitors/" title="Display and Monitor Configuration" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsystem_configurationdisplay_and_monitors"><span class="">Display and Monitors</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child active-path" id="m-docsdesktopsystem_configurationpower_management-li">
+  <a href="/docs/desktop/system_configuration/power_management/" class="align-left pl-0 active td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsystem_configurationpower_management"><span class="td-sidebar-nav-active-item">Power Management</span></a>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopdesktop_environments-li">
+  <a href="/docs/desktop/desktop_environments/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopdesktop_environments"><span class="">Desktop environments</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsdesktopluet-li">
+  <a href="/docs/desktop/luet/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopluet"><span class="">Package Management</span></a>
+  <ul class="ul-3 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopluetluet_cli_commands-li">
+  <a href="/docs/desktop/luet/luet_cli_commands/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopluetluet_cli_commands"><span class="">Using the command shell</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopluetvajo-li">
+  <a href="/docs/desktop/luet/vajo/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopluetvajo"><span class="">Vajo</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopluetrepositories-li">
+  <a href="/docs/desktop/luet/repositories/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopluetrepositories"><span class="">Repositories</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopluetbuilding_packages-li">
+  <a href="/docs/desktop/luet/building_packages/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopluetbuilding_packages"><span class="">Building packages locally</span></a>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsdesktopsoftware-li">
+  <a href="/docs/desktop/software/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopsoftware"><span class="">Software installation</span></a>
+  <ul class="ul-3 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsdesktopsoftwaredocker-li">
+  <a href="/docs/desktop/software/docker/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopsoftwaredocker"><span class="">Docker</span></a>
+  <ul class="ul-4 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsoftwaredockerapache_with_docker-li">
+  <a href="/docs/desktop/software/docker/apache_with_docker/" title="Install Apache webserver" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsoftwaredockerapache_with_docker"><span class="">Apache webserver</span></a>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsoftwareflatpak-li">
+  <a href="/docs/desktop/software/flatpak/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsoftwareflatpak"><span class="">Flatpak</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsoftwaresnap-li">
+  <a href="/docs/desktop/software/snap/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsoftwaresnap"><span class="">Snap</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsoftwareappimage-li">
+  <a href="/docs/desktop/software/appimage/" title="AppImages" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsoftwareappimage"><span class="">AppImage</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsoftwarewhalebrew-li">
+  <a href="/docs/desktop/software/whalebrew/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsoftwarewhalebrew"><span class="">Whalebrew</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsoftwarewine-li">
+  <a href="/docs/desktop/software/wine/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsoftwarewine"><span class="">Wine</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopsoftwarewaydroid-li">
+  <a href="/docs/desktop/software/waydroid/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopsoftwarewaydroid"><span class="">Waydroid</span></a>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopgaming-li">
+  <a href="/docs/desktop/gaming/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopgaming"><span class="">Gaming</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopprinting-li">
+  <a href="/docs/desktop/printing/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopprinting"><span class="">Printing</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsdesktopfile-sharing-li">
+  <a href="/docs/desktop/file-sharing/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopfile-sharing"><span class="">File sharing</span></a>
+  <ul class="ul-3 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopfile-sharingsamba-li">
+  <a href="/docs/desktop/file-sharing/samba/" title="Samba" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopfile-sharingsamba"><span class="">Samba configuration</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopfile-sharingnfs-li">
+  <a href="/docs/desktop/file-sharing/nfs/" title="NFS" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopfile-sharingnfs"><span class="">NFS configuration</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopfile-sharingsftp-li">
+  <a href="/docs/desktop/file-sharing/sftp/" title="Secure File Transfer (SFTP)" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopfile-sharingsftp"><span class="">SFTP configuration</span></a>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsdesktopinternationalization-li">
+  <a href="/docs/desktop/internationalization/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopinternationalization"><span class="">Internationalization</span></a>
+  <ul class="ul-3 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopinternationalizationspellcheck-li">
+  <a href="/docs/desktop/internationalization/spellcheck/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopinternationalizationspellcheck"><span class="">Spell Checking Dictionaries</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopinternationalizationinput_method-li">
+  <a href="/docs/desktop/internationalization/input_method/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopinternationalizationinput_method"><span class="">Input Methods (Fcitx &amp; IBus)</span></a>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsdesktopvirtualization-li">
+  <a href="/docs/desktop/virtualization/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopvirtualization"><span class="">Virtualization</span></a>
+  <ul class="ul-3 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopvirtualizationvirt-manager-li">
+  <a href="/docs/desktop/virtualization/virt-manager/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopvirtualizationvirt-manager"><span class="">Virt-manager</span></a>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopperformance-li">
+  <a href="/docs/desktop/performance/" title="Performance Optimizations" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopperformance"><span class="">Performance</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsdesktopdevelopment-li">
+  <a href="/docs/desktop/development/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopdevelopment"><span class="">Development guidelines</span></a>
+  <ul class="ul-3 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopdevelopmenthowdoi-li">
+  <a href="/docs/desktop/development/howdoi/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopdevelopmenthowdoi"><span class="">Frequent questions</span></a>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsdesktopmigration-li">
+  <a href="/docs/desktop/migration/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsdesktopmigration"><span class="">Migration</span></a>
+  <ul class="ul-3 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopmigrationgentoo-li">
+  <a href="/docs/desktop/migration/gentoo/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopmigrationgentoo"><span class="">Migrating from Gentoo</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopmigrationsabayon-li">
+  <a href="/docs/desktop/migration/sabayon/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopmigrationsabayon"><span class="">Migrating from Sabayon</span></a>
+</li>
+  </ul>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsgeneral-li">
+  <a href="/docs/general/" title="General section" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsgeneral"><span class="">General</span></a>
+  <ul class="ul-2 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsgeneraliso-building-li">
+  <a href="/docs/general/iso-building/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsgeneraliso-building"><span class="">ISO building</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsgeneralkernels-li">
+  <a href="/docs/general/kernels/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsgeneralkernels"><span class="">Switching kernels</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsgeneralsystem-config-li">
+  <a href="/docs/general/system-config/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsgeneralsystem-config"><span class="">System config files</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsgeneralsystem-profiles-li">
+  <a href="/docs/general/system-profiles/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsgeneralsystem-profiles"><span class="">System profiles</span></a>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsmicro-li">
+  <a href="/docs/micro/" class="align-left pl-0 td-sidebar-link td-sidebar-link__section" id="m-docsmicro"><span class="">Mocaccino Micro</span></a>
+  <ul class="ul-2 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsmicroservice-management-li">
+  <a href="/docs/micro/service-management/" title="Service Management and Init" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsmicroservice-management"><span class="">Init and Services</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsmicroinstallation-li">
+  <a href="/docs/micro/installation/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsmicroinstallation"><span class="">Installation notes</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsmicrobuilding-packages-li">
+  <a href="/docs/micro/building-packages/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsmicrobuilding-packages"><span class="">Building packages with Micro and k3s</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsmicrodocker-li">
+  <a href="/docs/micro/docker/" title="Running docker" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsmicrodocker"><span class="">Docker</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsmicrowireguard-li">
+  <a href="/docs/micro/wireguard/" title="Running wireguard" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsmicrowireguard"><span class="">Wireguard</span></a>
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docscontribution-guidelines-li">
+  <a href="/docs/contribution-guidelines/" title="Contributing to MocaccinoOS" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docscontribution-guidelines"><span class="">Contribution guidelines</span></a>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdonate-li">
+  <a href="/docs/donate/" title="Donate" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdonate"><span class="">Support us</span></a>
+</li>
+  </ul>
+</li>
+    </ul>
+  </nav>
+</div>
+
+          </aside>
+          <aside class="d-none d-xl-block col-xl-2 td-sidebar-toc d-print-none">
+            
+<div class="td-page-meta ml-2 pb-1 pt-2 mb-0">
+<a href="https://github.com/MocaccinoOS/website/tree/master/content/en/docs/Desktop/System_configuration/power_management.md" class="td-page-meta--view" target="_blank" rel="noopener"><i class="fa fa-file-alt fa-fw"></i> View page source</a>
+  <a href="https://github.com/MocaccinoOS/website/edit/master/content/en/docs/Desktop/System_configuration/power_management.md" class="td-page-meta--edit" target="_blank" rel="noopener"><i class="fa fa-edit fa-fw"></i> Edit this page</a>
+  <a href="https://github.com/MocaccinoOS/website/new/master/content/en/docs/Desktop/System_configuration/power_management.md?filename=change-me.md&amp;value=---%0Atitle%3A&#43;%22Long&#43;Page&#43;Title%22%0AlinkTitle%3A&#43;%22Short&#43;Nav&#43;Title%22%0Aweight%3A&#43;100%0Adescription%3A&#43;%3E-%0A&#43;&#43;&#43;&#43;&#43;Page&#43;description&#43;for&#43;heading&#43;and&#43;indexes.%0A---%0A%0A%23%23&#43;Heading%0A%0AEdit&#43;this&#43;template&#43;to&#43;create&#43;your&#43;new&#43;page.%0A%0A%2A&#43;Give&#43;it&#43;a&#43;good&#43;name%2C&#43;ending&#43;in&#43;%60.md%60&#43;-&#43;e.g.&#43;%60getting-started.md%60%0A%2A&#43;Edit&#43;the&#43;%22front&#43;matter%22&#43;section&#43;at&#43;the&#43;top&#43;of&#43;the&#43;page&#43;%28weight&#43;controls&#43;how&#43;its&#43;ordered&#43;amongst&#43;other&#43;pages&#43;in&#43;the&#43;same&#43;directory%3B&#43;lowest&#43;number&#43;first%29.%0A%2A&#43;Add&#43;a&#43;good&#43;commit&#43;message&#43;at&#43;the&#43;bottom&#43;of&#43;the&#43;page&#43;%28%3C80&#43;characters%3B&#43;use&#43;the&#43;extended&#43;description&#43;field&#43;for&#43;more&#43;detail%29.%0A%2A&#43;Create&#43;a&#43;new&#43;branch&#43;so&#43;you&#43;can&#43;preview&#43;your&#43;new&#43;file&#43;and&#43;request&#43;a&#43;review&#43;via&#43;Pull&#43;Request.%0A" class="td-page-meta--child" target="_blank" rel="noopener"><i class="fa fa-edit fa-fw"></i> Create child page</a>
+  <a href="https://github.com/MocaccinoOS/website/issues/new?title=Power%20Management" class="td-page-meta--issue" target="_blank" rel="noopener"><i class="fab fa-github fa-fw"></i> Create documentation issue</a>
+  <a href="https://github.com/MocaccinoOS/issues/new" class="td-page-meta--project-issue" target="_blank" rel="noopener"><i class="fas fa-tasks fa-fw"></i> Create project issue</a>
+  
+</div>
+
+            
+
+
+<div class="td-toc"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#desktop-power-settings">Desktop Power Settings</a>
+      <ul>
+        <li><a href="#kde-plasma">KDE Plasma</a></li>
+        <li><a href="#gnome">GNOME</a></li>
+        <li><a href="#xfce">XFCE</a></li>
+        <li><a href="#mate">MATE</a></li>
+        <li><a href="#cosmic">COSMIC</a></li>
+      </ul>
+    </li>
+    <li><a href="#inspect-power-information">Inspect Power Information</a></li>
+    <li><a href="#suspend-and-hibernation"><strong>Suspend and Hibernation</strong></a>
+      <ul>
+        <li><a href="#suspend"><strong>Suspend</strong></a></li>
+        <li><a href="#hibernate"><strong>Hibernate</strong></a></li>
+        <li><a href="#hybrid-sleep"><strong>Hybrid Sleep</strong></a></li>
+        <li><a href="#suspend-then-hibernate"><strong>Suspend-then-Hibernate</strong></a></li>
+      </ul>
+    </li>
+    <li><a href="#check-available-sleep-states"><strong>Check Available Sleep States</strong></a></li>
+    <li><a href="#configure-systemd-sleep-behaviour"><strong>Configure systemd Sleep Behaviour</strong></a></li>
+    <li><a href="#power-button-behaviour"><strong>Power Button Behaviour</strong></a></li>
+    <li><a href="#troubleshooting"><strong>Troubleshooting</strong></a>
+      <ul>
+        <li><a href="#system-does-not-suspend"><strong>System Does Not Suspend</strong></a></li>
+        <li><a href="#system-does-not-resume-correctly"><strong>System Does Not Resume Correctly</strong></a></li>
+        <li><a href="#battery-drains-quickly-during-suspend"><strong>Battery Drains Quickly During Suspend</strong></a></li>
+        <li><a href="#hibernation-is-not-available"><strong>Hibernation Is Not Available</strong></a></li>
+      </ul>
+    </li>
+    <li><a href="#further-reading"><strong>Further Reading</strong></a></li>
+  </ul>
+</nav></div>
+
+
+
+            
+
+	
+		
+
+
+
+  
+  
+
+	
+		
+
+
+
+  
+  
+
+	
+
+          </aside>
+          <main class="col-12 col-md-9 col-xl-8 pl-md-5" role="main">
+            
+  
+
+            <nav aria-label="breadcrumb" class="td-breadcrumbs">
+  <ol class="breadcrumb">
+  <li class="breadcrumb-item">
+    <a href="https://www.mocaccino.org/docs/">Documentation</a>
+  </li>
+  <li class="breadcrumb-item">
+    <a href="https://www.mocaccino.org/docs/desktop/">Mocaccino Desktop</a>
+  </li>
+  <li class="breadcrumb-item">
+    <a href="https://www.mocaccino.org/docs/desktop/system_configuration/">System configuration</a>
+  </li>
+  <li class="breadcrumb-item active" aria-current="page">
+    <a href="https://www.mocaccino.org/docs/desktop/system_configuration/power_management/">Power Management</a>
+  </li>
+  </ol>
+</nav>
+            
+<div class="td-content">
+	<h1>Power Management</h1>
+	<div class="lead">Configure power management, battery behaviour, suspend and hibernation in MocaccinoOS.</div>
+	<header class="article-meta">
+		
+		
+			
+				
+
+
+			
+				
+
+
+			
+		
+		
+	</header>    
+	<p>MocaccinoOS uses systemd for system-level power management. Desktop environments
+also provide graphical settings for controlling power consumption, screen
+timeouts, battery behaviour and suspend actions.</p>
+<p>This page explains how to configure power management and use systemd to control
+the available sleep states.</p>
+<h2 id="desktop-power-settings">Desktop Power Settings</h2>
+<p>The recommended way to configure power management is through the settings
+application provided by your desktop environment.</p>
+<h3 id="kde-plasma">KDE Plasma</h3>
+<p>Open <strong>System Settings</strong> and navigate to <strong>Power Management</strong>.</p>
+<p>Depending on the hardware and Plasma version, you can configure:</p>
+<ul>
+<li>Screen brightness and dimming</li>
+<li>Screen inactivity timeout</li>
+<li>Automatic suspend</li>
+<li>Battery and AC power profiles</li>
+<li>Low battery notifications and actions</li>
+<li>Power button behaviour</li>
+</ul>
+<p>Plasma also provides battery and power controls through the system tray.</p>
+<h3 id="gnome">GNOME</h3>
+<p>Open <strong>Settings</strong> and select <strong>Power</strong>.</p>
+<p>Available settings include:</p>
+<ul>
+<li>Screen blanking timeout</li>
+<li>Automatic suspend</li>
+<li>Power mode</li>
+<li>Battery status and notifications</li>
+</ul>
+<p>The available options depend on whether the system is running on battery
+power or connected to AC power.</p>
+<h3 id="xfce">XFCE</h3>
+<p>Open <strong>Settings Manager</strong> and select <strong>Power Manager</strong>.</p>
+<p>You can configure display power management, system inactivity actions,
+button behaviour and battery notifications.</p>
+<h3 id="mate">MATE</h3>
+<p>Open <strong>Control Center</strong> and select <strong>Power Management</strong>.</p>
+<p>The available settings include display power management, suspend behaviour
+and power button actions.</p>
+<h3 id="cosmic">COSMIC</h3>
+<p>Open <strong>Settings</strong> and select <strong>Power</strong>.</p>
+<p>COSMIC provides power-related settings for managing display inactivity,
+suspend behaviour and battery operation. Available options depend on the
+COSMIC version and hardware.</p>
+<h2 id="inspect-power-information">Inspect Power Information</h2>
+<p>The <code>upower</code> utility can provide information about batteries and power
+devices, when supported by the hardware.</p>
+<p>List available power devices:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ upower -e
+</code></pre></td></tr></table>
+</div>
+</div><p>Inspect a battery:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ upower -i /org/freedesktop/UPower/devices/battery_BAT0
+</code></pre></td></tr></table>
+</div>
+</div><p>The device path may differ between systems. Use the output of <code>upower -e</code><br>
+to identify the correct path.</p>
+<p>Information can include:</p>
+<ul>
+<li>Battery charge level</li>
+<li>Battery capacity</li>
+<li>Charging or discharging state</li>
+<li>Estimated remaining time</li>
+<li>Battery health information, when available</li>
+</ul>
+<h2 id="suspend-and-hibernation"><strong>Suspend and Hibernation</strong></h2>
+<p>Linux supports several sleep states. Which states are available depends on<br>
+the kernel, hardware, firmware and system configuration.</p>
+<h3 id="suspend"><strong>Suspend</strong></h3>
+<p>Suspend, also known as suspend-to-RAM, pauses the system while keeping its<br>
+state in memory.</p>
+<p>It consumes a small amount of power and allows the system to resume quickly.<br>
+If power is completely lost while suspended, unsaved work may be lost.</p>
+<p>To suspend the system:</p>
+<p>bash</p>
+<pre tabindex="0"><code>$ sudo systemctl suspend
+</code></pre><h3 id="hibernate"><strong>Hibernate</strong></h3>
+<p>Hibernation saves the system state to persistent storage and powers off the<br>
+computer.</p>
+<p>Unlike suspend, hibernation does not require continuous power to preserve<br>
+the session.</p>
+<p>To hibernate:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo systemctl hibernate
+</code></pre></td></tr></table>
+</div>
+</div><p>Hibernation requires additional configuration, including suitable swap<br>
+space and a correctly configured initramfs resume mechanism. Having swap<br>
+enabled alone does not guarantee that hibernation will work.</p>
+<h3 id="hybrid-sleep"><strong>Hybrid Sleep</strong></h3>
+<p>Hybrid sleep combines suspend and hibernation. The system state is saved<br>
+to storage and the computer initially enters suspend.</p>
+<p>If power is lost, the saved state can be restored from storage.</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo systemctl hybrid-sleep
+</code></pre></td></tr></table>
+</div>
+</div><h3 id="suspend-then-hibernate"><strong>Suspend-then-Hibernate</strong></h3>
+<p>Suspend-then-hibernate initially suspends the system and subsequently<br>
+hibernates it after a configured delay or when the battery reaches a<br>
+critical level, where supported.</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo systemctl suspend-then-hibernate
+</code></pre></td></tr></table>
+</div>
+</div><p>This mode is particularly useful for laptops.</p>
+<h2 id="check-available-sleep-states"><strong>Check Available Sleep States</strong></h2>
+<p>To inspect the sleep states supported by the running kernel:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ cat /sys/power/state
+</code></pre></td></tr></table>
+</div>
+</div><p>Typical output:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">freeze mem disk
+</code></pre></td></tr></table>
+</div>
+</div><p>These entries represent available kernel sleep states:</p>
+<ul>
+<li><code>freeze</code>: suspend-to-idle</li>
+<li><code>mem</code>: suspend-to-RAM</li>
+<li><code>disk</code>: hibernation</li>
+</ul>
+<p>The presence of a state does not guarantee that it will work correctly<br>
+with every system&rsquo;s firmware and hardware.</p>
+<p>To inspect the available suspend-to-RAM modes:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ cat /sys/power/mem_sleep
+</code></pre></td></tr></table>
+</div>
+</div><p>For example:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">[s2idle] deep
+</code></pre></td></tr></table>
+</div>
+</div><p>The value in square brackets is the currently selected mode.</p>
+<h2 id="configure-systemd-sleep-behaviour"><strong>Configure systemd Sleep Behaviour</strong></h2>
+<p>Systemd provides configuration options for controlling suspend and<br>
+hibernation behaviour.</p>
+<p>The main configuration file is:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">/etc/systemd/sleep.conf
+</code></pre></td></tr></table>
+</div>
+</div><p>Local configuration overrides can also be created in:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">/etc/systemd/sleep.conf.d/
+</code></pre></td></tr></table>
+</div>
+</div><p>For example, to disable hibernation, create:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">/etc/systemd/sleep.conf.d/10-sleep.conf
+</code></pre></td></tr></table>
+</div>
+</div><p>With the following contents:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">[Sleep]
+<span style="color:#40ffff">AllowHibernation</span>=no
+</code></pre></td></tr></table>
+</div>
+</div><p>The available options include:</p>
+<ul>
+<li><code>AllowSuspend=</code></li>
+<li><code>AllowHibernation=</code></li>
+<li><code>AllowHybridSleep=</code></li>
+<li><code>AllowSuspendThenHibernate=</code></li>
+</ul>
+<p>Only change these settings when you have a specific reason to do so.<br>
+Systemd generally detects which sleep states are available and advertises<br>
+the supported options automatically.</p>
+<h2 id="power-button-behaviour"><strong>Power Button Behaviour</strong></h2>
+<p>Systemd-logind handles several system power events, including the power<br>
+button and laptop lid switch.</p>
+<p>The configuration file is:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">/etc/systemd/logind.conf
+</code></pre></td></tr></table>
+</div>
+</div><p>Local overrides can be placed in:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">/etc/systemd/logind.conf.d/
+</code></pre></td></tr></table>
+</div>
+</div><p>For example, the following configuration makes systemd-logind ignore the<br>
+power button:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">[Login]
+<span style="color:#40ffff">HandlePowerKey</span>=ignore
+</code></pre></td></tr></table>
+</div>
+</div><p>Other available actions include:</p>
+<ul>
+<li><code>poweroff</code></li>
+<li><code>reboot</code></li>
+<li><code>suspend</code></li>
+<li><code>hibernate</code></li>
+<li><code>ignore</code></li>
+<li><code>lock</code></li>
+</ul>
+<p>The available directives include <code>HandlePowerKey</code>, <code>HandleSuspendKey</code>,<br>
+<code>HandleHibernateKey</code> and <code>HandleLidSwitch</code>.</p>
+<p>Desktop environments may also manage some power events. Avoid configuring<br>
+conflicting actions in both the desktop environment and systemd-logind.</p>
+<h2 id="troubleshooting"><strong>Troubleshooting</strong></h2>
+<h3 id="system-does-not-suspend"><strong>System Does Not Suspend</strong></h3>
+<p>Check the available kernel sleep states:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ cat /sys/power/state
+</code></pre></td></tr></table>
+</div>
+</div><p>Inspect system logs for errors:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo journalctl -b -k
+</code></pre></td></tr></table>
+</div>
+</div><p>You can also inspect the systemd sleep service logs:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo journalctl -b -u systemd-suspend.service
+</code></pre></td></tr></table>
+</div>
+</div><p>Check whether an application or service is preventing the system from<br>
+suspending:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ systemd-inhibit --list
+</code></pre></td></tr></table>
+</div>
+</div><h3 id="system-does-not-resume-correctly"><strong>System Does Not Resume Correctly</strong></h3>
+<p>Resume problems are often related to firmware, kernel drivers or hardware<br>
+compatibility.</p>
+<p>Inspect the previous boot&rsquo;s kernel messages after restarting the computer:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo journalctl -b -1 -k
+</code></pre></td></tr></table>
+</div>
+</div><p>Look for errors involving ACPI, graphics drivers, USB devices or storage.</p>
+<h3 id="battery-drains-quickly-during-suspend"><strong>Battery Drains Quickly During Suspend</strong></h3>
+<p>Some systems use suspend-to-idle (<code>s2idle</code>) rather than deeper suspend<br>
+states. Depending on the hardware, this can result in higher power<br>
+consumption while suspended.</p>
+<p>Inspect the currently selected mode:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ cat /sys/power/mem_sleep
+</code></pre></td></tr></table>
+</div>
+</div><p>Do not force a different suspend mode without checking hardware and<br>
+firmware support. An unsupported mode can prevent the system from<br>
+suspending or resuming correctly.</p>
+<h3 id="hibernation-is-not-available"><strong>Hibernation Is Not Available</strong></h3>
+<p>Hibernation requires more than a swap partition or swap file.</p>
+<p>Check the following:</p>
+<ul>
+<li>The kernel supports hibernation.</li>
+<li>Sufficient persistent swap space is available.</li>
+<li>The initramfs contains the required resume support.</li>
+<li>The resume configuration points to the correct swap device or file.</li>
+<li>The storage and encryption configuration supports resume.</li>
+</ul>
+<p>Refer to the Gentoo documentation below for the complete configuration<br>
+requirements.</p>
+<h2 id="further-reading"><strong>Further Reading</strong></h2>
+<ul>
+<li><a href="https://wiki.gentoo.org/wiki/Power_management">Gentoo Wiki: Power Management</a></li>
+<li><a href="https://wiki.gentoo.org/wiki/Suspend_and_hibernate">Gentoo Wiki: Suspend and Hibernate</a></li>
+<li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd-sleep.conf.html">systemd-sleep.conf</a></li>
+<li><a href="https://www.freedesktop.org/software/systemd/man/latest/logind.conf.html">systemd-logind.conf</a></li>
+<li><code>man systemctl</code></li>
+<li><code>man systemd-sleep</code></li>
+<li><code>man logind.conf</code></li>
+</ul>
+
+	
+	
+	<div class="text-muted mt-5 pt-3 border-top">
+  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/a453b64cd6d9da70cbeb6f74d9751bb4313007e2">Add Power Management (a453b64)</a>
+</div>
+
+</div>
+
+
+          </main>
+        </div>
+      </div>
+      
+<footer class="bg-dark py-5 row d-print-none">
+  <div class="container-fluid mx-sm-5">
+    <div class="row">
+      <div class="col-6 col-sm-4 text-xs-center order-sm-2">
+        
+        
+        
+<ul class="list-inline mb-0">
+  
+  <li class="list-inline-item mx-2 h3" data-toggle="tooltip" data-placement="top" title="Forum" aria-label="Forum">
+    <a class="text-white" target="_blank" rel="noopener" href="https://github.com/mocaccinoOS/mocaccino/discussions" aria-label="Forum">
+      <i class="fab fa-discourse"></i>
+    </a>
+  </li>
+  
+  <li class="list-inline-item mx-2 h3" data-toggle="tooltip" data-placement="top" title="Discord" aria-label="Discord">
+    <a class="text-white" target="_blank" rel="noopener" href="https://discord.gg/4nrpXkS" aria-label="Discord">
+      <i class="fab fa-discord"></i>
+    </a>
+  </li>
+  
+  <li class="list-inline-item mx-2 h3" data-toggle="tooltip" data-placement="top" title="IRC chat" aria-label="IRC chat">
+    <a class="text-white" target="_blank" rel="noopener" href="https://web.libera.chat/#mocaccinoos" aria-label="IRC chat">
+      <i class="fas fa-hashtag"></i>
+    </a>
+  </li>
+  
+  <li class="list-inline-item mx-2 h3" data-toggle="tooltip" data-placement="top" title="Signal" aria-label="Signal">
+    <a class="text-white" target="_blank" rel="noopener" href="https://signal.group/#CjQKIJ7Faj4or6bTZtRDJEzqTPC-DFEtEjhnStePhXS-LPETEhBlAPIS7UPGRK-8SUSMMrm6" aria-label="Signal">
+      <i class="fas fa-comments"></i>
+    </a>
+  </li>
+  
+  <li class="list-inline-item mx-2 h3" data-toggle="tooltip" data-placement="top" title="Telegram" aria-label="Telegram">
+    <a class="text-white" target="_blank" rel="noopener" href="https://t.me/mocaccinoOS" aria-label="Telegram">
+      <i class="fab fa-telegram"></i>
+    </a>
+  </li>
+  
+  <li class="list-inline-item mx-2 h3" data-toggle="tooltip" data-placement="top" title="Twitter" aria-label="Twitter">
+    <a class="text-white" target="_blank" rel="noopener" href="https://twitter.com/MocaccinoOs" aria-label="Twitter">
+      <i class="fab fa-twitter"></i>
+    </a>
+  </li>
+  
+  <li class="list-inline-item mx-2 h3" data-toggle="tooltip" data-placement="top" title="Matrix chat" aria-label="Matrix chat">
+    <a class="text-white" target="_blank" rel="noopener" href="https://matrix.to/#/#mocaccinoOS:matrix.org" aria-label="Matrix chat">
+      <i class="fas fa-comments"></i>
+    </a>
+  </li>
+  
+  <li class="list-inline-item mx-2 h3" data-toggle="tooltip" data-placement="top" title="SourceForge" aria-label="SourceForge">
+    <a class="text-white" target="_blank" rel="noopener" href="https://sourceforge.net/projects/mocaccino/" aria-label="SourceForge">
+      <i class="fas fa-cloud-download-alt"></i>
+    </a>
+  </li>
+  
+</ul>
+
+        
+        
+      </div>
+      <div class="col-6 col-sm-4 text-right text-xs-center order-sm-3">
+        
+        
+        
+<ul class="list-inline mb-0">
+  
+  <li class="list-inline-item mx-2 h3" data-toggle="tooltip" data-placement="top" title="GitHub" aria-label="GitHub">
+    <a class="text-white" target="_blank" rel="noopener" href="https://github.com/MocaccinoOS" aria-label="GitHub">
+      <i class="fab fa-github"></i>
+    </a>
+  </li>
+  
+</ul>
+
+        
+        
+      </div>
+      <div class="col-12 col-sm-4 text-center py-2 order-sm-2">
+        <small class="text-white">&copy; 2026 MocaccinoOS org. All Rights Reserved</small>
+        
+	
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
+    integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.min.js"
+    integrity="sha512-UR25UO94eTnCVwjbXozyeVd6ZqpaAE9naiEUBK/A+QDbfSTQFhPGj5lOR6d8tsgbBk84Ggb5A3EkjsOgPRPcKA=="
+    crossorigin="anonymous"></script>
+
+
+
+
+
+<script src='/js/tabpane-persist.js'></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="/js/main.min.8ab8f81ff7e1454d30024cd6f956d4d341c3a97e2a673f988065f2ee4e147922.js" integrity="sha256-irj4H/fhRU0wAkzW&#43;VbU00HDqX4qZz&#43;YgGXy7k4UeSI=" crossorigin="anonymous"></script>
+
+
+
+
+  </body>
+</html>
