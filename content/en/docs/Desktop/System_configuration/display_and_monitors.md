@@ -122,20 +122,20 @@ On an X11 session, `xrandr` can change the active display mode.
 
 First, identify the output name and supported modes:
 
-```
-xrandr
+```bash
+$ xrandr
 ```
 
 Set a resolution:
 
-```
-xrandr --output DP-1 --mode 1920x1080
+```bash
+$ xrandr --output DP-1 --mode 1920x1080
 ```
 
 Set a refresh rate:
 
-```
-xrandr --output DP-1 --mode 1920x1080 --rate 60
+```bash
+$ xrandr --output DP-1 --mode 1920x1080 --rate 60
 ```
 
 Replace `DP-1`, the resolution and the refresh rate with values supported by\
@@ -161,32 +161,32 @@ On X11, `xrandr` can also be used to arrange displays.
 
 For example, place an external monitor to the right of the primary display:
 
-```
-xrandr --output HDMI-1 --auto --right-of DP-1
+```bash
+$ xrandr --output HDMI-1 --auto --right-of DP-1
 ```
 
 Place it to the left:
 
-```
-xrandr --output HDMI-1 --auto --left-of DP-1
+```bash
+$ xrandr --output HDMI-1 --auto --left-of DP-1
 ```
 
 Set a display as the primary output:
 
-```
-xrandr --output DP-1 --primary
+```bash
+$ xrandr --output DP-1 --primary
 ```
 
 Disable a display:
 
-```
-xrandr --output HDMI-1 --off
+```bash
+$ xrandr --output HDMI-1 --off
 ```
 
 Enable a connected display using its preferred mode:
 
-```
-xrandr --output HDMI-1 --auto
+```bash
+$ xrandr --output HDMI-1 --auto
 ```
 
 These examples assume an X11 session. For Wayland, use the display\
@@ -247,14 +247,14 @@ driver update, verify that the correct driver is installed and loaded.
 
 You can inspect kernel messages with:
 
-```
-sudo journalctl -k -b
+```bash
+$ sudo journalctl -k -b
 ```
 
 To look for graphics-related messages:
 
-```
-sudo journalctl -k -b | grep -iE 'drm|gpu|display'
+```bash
+$ sudo journalctl -k -b | grep -iE 'drm|gpu|display'
 ```
 
 The output may help identify driver initialization failures, connector\
