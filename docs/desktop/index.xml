@@ -14,6 +14,266 @@
     
     
     <item>
+      <title>Docs: Gaming</title>
+      <link>https://www.mocaccino.org/docs/desktop/gaming/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.mocaccino.org/docs/desktop/gaming/</guid>
+      <description>
+        
+        
+        &lt;p&gt;MocaccinoOS provides a number of tools and packages to help you enjoy gaming on Linux. Steam and Proton provide access to a large library of Windows and native Linux games, while additional launchers support platforms such as Epic Games Store and GOG.&lt;/p&gt;
+&lt;p&gt;This page covers the recommended gaming setup, graphics drivers, performance tools and some common issues you may encounter.&lt;/p&gt;
+&lt;h2 id=&#34;graphics-drivers&#34;&gt;Graphics drivers&lt;/h2&gt;
+&lt;p&gt;Having the correct graphics driver installed is essential for gaming performance and compatibility.&lt;/p&gt;
+&lt;h3 id=&#34;amd-and-intel-graphics&#34;&gt;AMD and Intel graphics&lt;/h3&gt;
+&lt;p&gt;AMD and Intel graphics are supported through the Linux kernel and Mesa graphics stack. The required components are included in MocaccinoOS, so in most cases no additional proprietary driver installation is necessary.&lt;/p&gt;
+&lt;p&gt;For best results, keep your system and graphics stack up to date.&lt;/p&gt;
+&lt;h3 id=&#34;nvidia-graphics&#34;&gt;NVIDIA graphics&lt;/h3&gt;
+&lt;p&gt;MocaccinoOS does not install the proprietary NVIDIA drivers by default. If you use an NVIDIA graphics card and want to use the proprietary driver, you can install the appropriate package for your kernel and GPU.&lt;/p&gt;
+&lt;p&gt;For systems using the LTS kernel, the standard NVIDIA driver package is:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ sudo luet install kernel-modules/nvidia-drivers-lts
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h4 id=&#34;legacy-nvidia-support-on-lts-kernels&#34;&gt;Legacy NVIDIA support on LTS kernels&lt;/h4&gt;
+&lt;p&gt;Recent NVIDIA driver releases have dropped support for several older GPU generations. To continue providing proprietary driver support for these cards, MocaccinoOS includes a dedicated legacy driver package.&lt;/p&gt;
+&lt;p&gt;The &lt;code&gt;nvidia-drivers-580-lts&lt;/code&gt; package provides NVIDIA 580 drivers for:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;GeForce GTX 750 series&lt;/li&gt;
+&lt;li&gt;GeForce GTX 900 series&lt;/li&gt;
+&lt;li&gt;GeForce GTX 10-series&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Install it with:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ sudo luet install kernel-modules/nvidia-drivers-580-lts
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;This package is intended for systems using the MocaccinoOS LTS kernel. It replaces the regular &lt;code&gt;nvidia-drivers-lts&lt;/code&gt; package, so both packages cannot be installed at the same time.&lt;/p&gt;
+&lt;p&gt;After installing or changing NVIDIA drivers, reboot your system before starting games.&lt;/p&gt;
+&lt;p&gt;You can verify that the proprietary driver is loaded with:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ nvidia-smi
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;If the command reports your GPU and driver version, the NVIDIA driver is available.&lt;/p&gt;
+&lt;h2 id=&#34;steam&#34;&gt;Steam&lt;/h2&gt;
+&lt;p&gt;We recommend installing Steam directly from the MocaccinoOS desktop repository rather than using the Flatpak version. The native package integrates with the system and avoids some of the filesystem and device-access limitations that can occur with sandboxed applications.&lt;/p&gt;
+&lt;p&gt;Install Steam using:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ sudo luet install apps/steam
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;After installation, start Steam from your application menu and sign in to your account.&lt;/p&gt;
+&lt;h3 id=&#34;proton&#34;&gt;Proton&lt;/h3&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/ValveSoftware/Proton&#34;&gt;Proton&lt;/a&gt; is a compatibility layer developed by Valve that allows many Windows games to run on Linux. It is integrated into Steam and can be selected individually for each game.&lt;/p&gt;
+&lt;p&gt;To enable Proton for a game:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Open your Steam Library.&lt;/li&gt;
+&lt;li&gt;Right-click the game and select &lt;strong&gt;Properties&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;Open &lt;strong&gt;Compatibility&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;Enable &lt;strong&gt;Force the use of a specific Steam Play compatibility tool&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;Select the Proton version you want to use.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;You can also enable Proton for all supported games through Steam&amp;rsquo;s Compatibility settings.&lt;/p&gt;
+&lt;p&gt;Not every Windows game works perfectly with Proton. Compatibility can vary depending on the game, its launcher and any anti-cheat technology it uses.&lt;/p&gt;
+&lt;h3 id=&#34;proton-ge&#34;&gt;Proton GE&lt;/h3&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/GloriousEggroll/proton-ge-custom&#34;&gt;Proton GE&lt;/a&gt; is a community-maintained version of Proton that includes additional patches and fixes not necessarily available in Valve&amp;rsquo;s standard releases.&lt;/p&gt;
+&lt;p&gt;It can be useful for games that have issues with the standard Proton versions.&lt;/p&gt;
+&lt;p&gt;Proton GE is available in the MocaccinoOS community repository. After enabling that repository, install it with:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ sudo luet install apps/proton-ge-custom-bin
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Restart Steam after installation. Proton GE should then appear in the game&amp;rsquo;s compatibility settings.&lt;/p&gt;
+&lt;h3 id=&#34;gamemode&#34;&gt;GameMode&lt;/h3&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/FeralInteractive/gamemode&#34;&gt;GameMode&lt;/a&gt; allows games to request temporary system optimizations while they are running.&lt;/p&gt;
+&lt;p&gt;GameMode is bundled with the &lt;code&gt;apps/steam&lt;/code&gt; package.&lt;/p&gt;
+&lt;p&gt;To launch a Steam game using GameMode:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Open your Steam Library.&lt;/li&gt;
+&lt;li&gt;Right-click the game and select &lt;strong&gt;Properties&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;Enter the following in the &lt;strong&gt;Launch Options&lt;/strong&gt; field:&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;gamemoderun %command%
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;GameMode applies its requested optimizations while the game is running and restores the previous settings when it exits.&lt;/p&gt;
+&lt;h3 id=&#34;vkbasalt&#34;&gt;VKBasalt&lt;/h3&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/DadSchoorse/vkBasalt&#34;&gt;VKBasalt&lt;/a&gt; is a Vulkan post-processing layer that can apply visual effects such as sharpening and color adjustments.&lt;/p&gt;
+&lt;p&gt;VKBasalt is bundled with the &lt;code&gt;apps/steam&lt;/code&gt; package and can be enabled individually for games.&lt;/p&gt;
+&lt;p&gt;To enable it for a Steam game, add the following to its launch options:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;ENABLE_VKBASALT=1 %command%
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;You can also enable VKBasalt when launching a non-Steam game from a terminal:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ &lt;span style=&#34;color:#40ffff&#34;&gt;ENABLE_VKBASALT&lt;/span&gt;=&lt;span style=&#34;color:#3677a9&#34;&gt;1&lt;/span&gt; mygame
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;VKBasalt works with Vulkan applications, including games running through Proton with Vulkan-based rendering.&lt;/p&gt;
+&lt;h2 id=&#34;other-game-launchers&#34;&gt;Other game launchers&lt;/h2&gt;
+&lt;p&gt;Steam is not the only way to play games on Linux. Several other launchers are available for accessing different game stores and libraries.&lt;/p&gt;
+&lt;h3 id=&#34;heroic-games-launcher&#34;&gt;Heroic Games Launcher&lt;/h3&gt;
+&lt;p&gt;&lt;a href=&#34;https://heroicgameslauncher.com/&#34;&gt;Heroic Games Launcher&lt;/a&gt; supports games from the Epic Games Store, GOG and Amazon Prime Gaming.&lt;/p&gt;
+&lt;p&gt;We recommend installing Heroic through Flatpak. See the &lt;a href=&#34;../software/flatpak/&#34;&gt;Flatpak documentation&lt;/a&gt; for instructions on enabling and using Flatpak applications.&lt;/p&gt;
+&lt;h3 id=&#34;lutris&#34;&gt;Lutris&lt;/h3&gt;
+&lt;p&gt;&lt;a href=&#34;https://lutris.net/&#34;&gt;Lutris&lt;/a&gt; is an open gaming platform that helps manage games from different sources, including standalone installers, emulators and other game launchers.&lt;/p&gt;
+&lt;p&gt;Lutris is available in the MocaccinoOS community repository. After enabling the repository, install it with:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ sudo luet install apps/lutris
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id=&#34;performance-monitoring&#34;&gt;Performance monitoring&lt;/h2&gt;
+&lt;h3 id=&#34;mangohud&#34;&gt;MangoHud&lt;/h3&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/flightlessmango/MangoHud&#34;&gt;MangoHud&lt;/a&gt; is a Vulkan and OpenGL overlay that displays performance information while a game is running.&lt;/p&gt;
+&lt;p&gt;It can show information such as:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Frames per second (FPS)&lt;/li&gt;
+&lt;li&gt;Frame time&lt;/li&gt;
+&lt;li&gt;CPU and GPU utilization&lt;/li&gt;
+&lt;li&gt;GPU temperature&lt;/li&gt;
+&lt;li&gt;RAM and VRAM usage&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;MangoHud is available in the MocaccinoOS community repository. After enabling the repository, install it with:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ sudo luet install apps/mangohud
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;To enable MangoHud for a Steam game, add the following to its launch options:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;mangohud %command%
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id=&#34;using-an-ntfs-steam-library-shared-with-windows&#34;&gt;Using an NTFS Steam library shared with Windows&lt;/h2&gt;
+&lt;p&gt;If you share a Steam library between Windows and MocaccinoOS using an NTFS partition, you may encounter problems when launching some games.&lt;/p&gt;
+&lt;p&gt;Proton creates compatibility data, including Windows prefixes, inside the Steam library. NTFS does not support all the filesystem features and filename conventions expected by Linux applications. This can lead to problems with game prefixes and files created by Proton.&lt;/p&gt;
+&lt;p&gt;The recommended approach is to keep Proton&amp;rsquo;s &lt;code&gt;compatdata&lt;/code&gt; directory on a Linux filesystem, even if the game files themselves are stored on NTFS.&lt;/p&gt;
+&lt;p&gt;For example, if your NTFS Steam library is mounted at &lt;code&gt;/media/gamedisk/Steam&lt;/code&gt;, you can create a directory for compatibility data on your Linux filesystem:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ mkdir -p ~/.steam/steam/steamapps/compatdata
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;If the &lt;code&gt;compatdata&lt;/code&gt; directory already exists in your NTFS Steam library, make sure Steam is closed and remove or move that directory after checking that you no longer need its contents.&lt;/p&gt;
+&lt;p&gt;Then create a symbolic link from the NTFS library to the directory on your Linux filesystem:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ ln -s ~/.steam/steam/steamapps/compatdata /media/gamedisk/Steam/steamapps/compatdata
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Adjust the paths to match your actual Steam library location.&lt;/p&gt;
+&lt;p&gt;This keeps the game files on the shared NTFS partition while Proton stores its compatibility data on a Linux filesystem.&lt;/p&gt;
+&lt;p&gt;For the best compatibility, we recommend storing both your Steam library and Proton compatibility data on a Linux filesystem whenever possible.&lt;/p&gt;
+&lt;h2 id=&#34;troubleshooting&#34;&gt;Troubleshooting&lt;/h2&gt;
+&lt;h3 id=&#34;a-game-does-not-start&#34;&gt;A game does not start&lt;/h3&gt;
+&lt;p&gt;Not all Windows games are fully compatible with Proton. If a game does not start:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Try another Proton version in the game&amp;rsquo;s Compatibility settings.&lt;/li&gt;
+&lt;li&gt;Check whether the game has known issues with Proton.&lt;/li&gt;
+&lt;li&gt;Check whether the game uses anti-cheat software that is unsupported on Linux.&lt;/li&gt;
+&lt;li&gt;If you use Proton GE, try the standard Proton version as well.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;The &lt;a href=&#34;https://www.protondb.com/&#34;&gt;ProtonDB&lt;/a&gt; community database is a useful resource for checking compatibility reports and suggested workarounds.&lt;/p&gt;
+&lt;h3 id=&#34;nvidia-driver-problems&#34;&gt;NVIDIA driver problems&lt;/h3&gt;
+&lt;p&gt;If you use an NVIDIA GPU and experience poor performance or rendering problems, first check whether the proprietary driver is loaded:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ nvidia-smi
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;You can also inspect kernel messages related to NVIDIA:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ sudo journalctl -k -b | grep -i nvidia
+&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Make sure that the installed NVIDIA driver package matches the kernel you are running. In particular, older GTX 750, 900 and 10-series cards should use the dedicated &lt;code&gt;nvidia-drivers-580-lts&lt;/code&gt; package when running the LTS kernel.&lt;/p&gt;
+&lt;h3 id=&#34;game-performance-problems&#34;&gt;Game performance problems&lt;/h3&gt;
+&lt;p&gt;If a game performs worse than expected:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Check that the correct graphics driver is loaded.&lt;/li&gt;
+&lt;li&gt;Make sure the game is using the intended GPU, especially on systems with hybrid graphics.&lt;/li&gt;
+&lt;li&gt;Check CPU and GPU utilization with MangoHud.&lt;/li&gt;
+&lt;li&gt;Try enabling GameMode.&lt;/li&gt;
+&lt;li&gt;Check whether the game is running with Vulkan or another supported rendering backend.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;further-reading&#34;&gt;Further reading&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;https://store.steampowered.com/&#34;&gt;Steam&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://github.com/ValveSoftware/Proton&#34;&gt;Proton&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://www.protondb.com/&#34;&gt;ProtonDB&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://github.com/GloriousEggroll/proton-ge-custom&#34;&gt;Proton GE&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://heroicgameslauncher.com/&#34;&gt;Heroic Games Launcher&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://lutris.net/&#34;&gt;Lutris&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://github.com/FeralInteractive/gamemode&#34;&gt;GameMode&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://github.com/DadSchoorse/vkBasalt&#34;&gt;VKBasalt&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://github.com/flightlessmango/MangoHud&#34;&gt;MangoHud&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://github.com/ValveSoftware/Proton/wiki/Using-a-NTFS-disk-with-Linux-and-Windows&#34;&gt;Using an NTFS disk with Linux and Windows&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+      </description>
+    </item>
+    
+    <item>
       <title>Docs: Download and install</title>
       <link>https://www.mocaccino.org/docs/desktop/install/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -309,218 +569,6 @@ $ curl -sL https://github.com/noctalia-dev/noctalia/releases/latest/download/noc
         
         
         
-      </description>
-    </item>
-    
-    <item>
-      <title>Docs: Gaming</title>
-      <link>https://www.mocaccino.org/docs/desktop/gaming/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://www.mocaccino.org/docs/desktop/gaming/</guid>
-      <description>
-        
-        
-        &lt;p&gt;This page covers the main ways to play games on MocaccinoOS Desktop, from the Steam client to GOG and Epic games, and the tools that go with them.&lt;/p&gt;
-&lt;h2 id=&#34;quick-reference&#34;&gt;Quick reference&lt;/h2&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th&gt;Tool&lt;/th&gt;
-&lt;th&gt;Used for&lt;/th&gt;
-&lt;th&gt;Where it comes from&lt;/th&gt;
-&lt;th&gt;Install&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;Steam&lt;/td&gt;
-&lt;td&gt;Steam library, includes Gamemode and VKBasalt&lt;/td&gt;
-&lt;td&gt;Desktop repository&lt;/td&gt;
-&lt;td&gt;&lt;code&gt;sudo luet install apps/steam&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Epic Games Launcher&lt;/td&gt;
-&lt;td&gt;Official Epic launcher for Linux (preview)&lt;/td&gt;
-&lt;td&gt;Desktop repository&lt;/td&gt;
-&lt;td&gt;&lt;code&gt;sudo luet install apps/epic-games-launcher&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Proton GE&lt;/td&gt;
-&lt;td&gt;Custom Proton with extra patches&lt;/td&gt;
-&lt;td&gt;Community repository&lt;/td&gt;
-&lt;td&gt;&lt;code&gt;sudo luet install apps/proton-ge-custom-bin&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Heroic Games Launcher&lt;/td&gt;
-&lt;td&gt;Epic Games Store and GOG&lt;/td&gt;
-&lt;td&gt;Flatpak&lt;/td&gt;
-&lt;td&gt;&lt;code&gt;flatpak install flathub com.heroicgameslauncher.hgl&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Lutris&lt;/td&gt;
-&lt;td&gt;Game platform for non-Steam games&lt;/td&gt;
-&lt;td&gt;Community repository&lt;/td&gt;
-&lt;td&gt;&lt;code&gt;sudo luet install apps/lutris&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Nvidia drivers&lt;/td&gt;
-&lt;td&gt;Proprietary Nvidia GPU drivers&lt;/td&gt;
-&lt;td&gt;Desktop repository&lt;/td&gt;
-&lt;td&gt;&lt;code&gt;sudo luet install kernel-modules/nvidia-drivers-lts&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;MangoHud&lt;/td&gt;
-&lt;td&gt;FPS and hardware overlay&lt;/td&gt;
-&lt;td&gt;Community repository&lt;/td&gt;
-&lt;td&gt;&lt;code&gt;sudo luet install apps/mangohud&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;Proton GE, Lutris and MangoHud are in the &lt;a href=&#34;https://www.mocaccino.org/docs/desktop/luet/repositories/#community-repository&#34;&gt;community repository&lt;/a&gt;. Enable it first if you have not done so already.&lt;/p&gt;
-&lt;h2 id=&#34;steam&#34;&gt;Steam&lt;/h2&gt;
-&lt;p&gt;We recommend installing Steam directly from the desktop repository:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
-&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
-&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
-&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ sudo luet install apps/steam
-&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;You can also use the &lt;a href=&#34;https://www.mocaccino.org/docs/desktop/software/flatpak/&#34;&gt;Flatpak&lt;/a&gt; version, but it runs in a sandbox, which can cause problems with some games.&lt;/p&gt;
-&lt;h3 id=&#34;gamemode&#34;&gt;Gamemode&lt;/h3&gt;
-&lt;p&gt;Gamemode temporarily applies optimizations while a game is running. It is bundled in the &lt;code&gt;apps/steam&lt;/code&gt; package, so it is installed together with Steam.&lt;/p&gt;
-&lt;p&gt;To start a game with Gamemode, right-click the game in your Library, select &lt;strong&gt;Properties&amp;hellip;&lt;/strong&gt; and enter this in the &lt;strong&gt;Launch Options&lt;/strong&gt; box:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
-&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
-&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
-&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;gamemoderun %command%
-&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;h3 id=&#34;vkbasalt&#34;&gt;VKBasalt&lt;/h3&gt;
-&lt;p&gt;VKBasalt is a post-processing layer for Vulkan that lets you enhance graphics further. It only works with Vulkan, which includes all Proton games. It is bundled in the &lt;code&gt;apps/steam&lt;/code&gt; package, so it is installed together with Steam.&lt;/p&gt;
-&lt;p&gt;To use VKBasalt for a Steam game, enter this as a launch option:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
-&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
-&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
-&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;&lt;span style=&#34;color:#40ffff&#34;&gt;ENABLE_VKBASALT&lt;/span&gt;=&lt;span style=&#34;color:#3677a9&#34;&gt;1&lt;/span&gt; %command%
-&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;For non-Steam games, start the game from a terminal like this:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
-&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
-&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
-&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;$ &lt;span style=&#34;color:#40ffff&#34;&gt;ENABLE_VKBASALT&lt;/span&gt;=&lt;span style=&#34;color:#3677a9&#34;&gt;1&lt;/span&gt; mygame
-&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;h3 id=&#34;steam-library-on-an-ntfs-partition&#34;&gt;Steam library on an NTFS partition&lt;/h3&gt;
-&lt;p&gt;If you share a partition with Windows that holds a Steam library, games can fail to launch. Proton creates files and folders with names that are not valid on Windows, most commonly with a &lt;code&gt;:&lt;/code&gt; (colon) in the name. NTFS cannot store these, which leads to disk errors.&lt;/p&gt;
-&lt;p&gt;The fix is to make the &lt;code&gt;compatdata&lt;/code&gt; folder on the NTFS disk a symlink to a folder on a Linux partition.&lt;/p&gt;
-&lt;p&gt;First, if a &lt;code&gt;compatdata&lt;/code&gt; folder already exists on the NTFS disk, remove it. The symlink cannot be created while it is there. It holds Proton prefixes (per-game Wine environments), so back up any game saves you need from it first.&lt;/p&gt;
-&lt;p&gt;Then create the folder on the Linux side and link to it from the NTFS disk (adjust the path to your mounted disk):&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
-&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
-&lt;/span&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;2
-&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
-&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ mkdir -p ~/.steam/steam/steamapps/compatdata
-$ ln -s ~/.steam/steam/steamapps/compatdata /media/gamedisk/Steam/steamapps/
-&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;h3 id=&#34;proton-ge&#34;&gt;Proton GE&lt;/h3&gt;
-&lt;p&gt;&lt;a href=&#34;https://github.com/GloriousEggroll/proton-ge-custom?tab=readme-ov-file#proton-ge-custom&#34;&gt;Proton GE&lt;/a&gt; is a fork of Valve&amp;rsquo;s Proton, made by GloriousEggroll (GE). This custom Proton version has several patches and bleeding-edge technology that can help increase performance.&lt;/p&gt;
-&lt;p&gt;Proton GE is in the &lt;a href=&#34;https://www.mocaccino.org/docs/desktop/luet/repositories/#community-repository&#34;&gt;community repository&lt;/a&gt;. With that repository enabled, install it with:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
-&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
-&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
-&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ sudo luet install apps/proton-ge-custom-bin
-&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;Restart Steam afterwards. Proton GE then shows up in the compatibility settings.&lt;/p&gt;
-&lt;h2 id=&#34;epic-games-launcher&#34;&gt;Epic Games Launcher&lt;/h2&gt;
-&lt;p&gt;The Epic Games Launcher for Linux is available on MocaccinoOS. It is currently in preview, so expect it to change. Install it with:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
-&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
-&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
-&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ sudo luet install apps/epic-games-launcher
-&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;Heroic Games Launcher (below) remains an alternative for Epic Games Store and GOG games.&lt;/p&gt;
-&lt;h2 id=&#34;heroic-games-launcher&#34;&gt;Heroic Games Launcher&lt;/h2&gt;
-&lt;p&gt;For games from the Epic Games Store or GOG, we recommend Heroic Games Launcher. Install it using &lt;a href=&#34;https://www.mocaccino.org/docs/desktop/software/flatpak/&#34;&gt;Flatpak&lt;/a&gt;:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
-&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
-&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
-&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ flatpak install flathub com.heroicgameslauncher.hgl
-&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;h2 id=&#34;lutris&#34;&gt;Lutris&lt;/h2&gt;
-&lt;p&gt;Lutris is an alternative game platform. It is in the &lt;a href=&#34;https://www.mocaccino.org/docs/desktop/luet/repositories/#community-repository&#34;&gt;community repository&lt;/a&gt;. With that repository enabled, install it with:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
-&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
-&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
-&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ sudo luet install apps/lutris
-&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;h2 id=&#34;nvidia-drivers&#34;&gt;Nvidia drivers&lt;/h2&gt;
-&lt;p&gt;MocaccinoOS does not come with the proprietary Nvidia drivers pre-installed. If you need them, run:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
-&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
-&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
-&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ sudo luet install kernel-modules/nvidia-drivers-lts
-&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;h2 id=&#34;mangohud&#34;&gt;MangoHud&lt;/h2&gt;
-&lt;p&gt;MangoHud is an overlay that shows FPS, temperatures, CPU/GPU load and more. It is in the &lt;a href=&#34;https://www.mocaccino.org/docs/desktop/luet/repositories/#community-repository&#34;&gt;community repository&lt;/a&gt;. With that repository enabled, install it with:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
-&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
-&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
-&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ sudo luet install apps/mangohud
-&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;To show it in a Steam game, enter this as a launch option:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
-&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
-&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
-&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;mangohud %command%
-&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;h2 id=&#34;tuning-your-system-for-games&#34;&gt;Tuning your system for games&lt;/h2&gt;
-&lt;p&gt;The &lt;a href=&#34;https://www.mocaccino.org/docs/desktop/performance/&#34;&gt;Performance&lt;/a&gt; page covers settings that matter for gaming:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;a low-latency TCP profile for online games and voice chat&lt;/li&gt;
-&lt;li&gt;a higher &lt;code&gt;vm.max_map_count&lt;/code&gt;, which some games need (DayZ requires &lt;code&gt;1048576&lt;/code&gt;)&lt;/li&gt;
-&lt;li&gt;optional &lt;code&gt;sched_ext&lt;/code&gt; schedulers, such as &lt;code&gt;scx_lavd&lt;/code&gt;, which is aimed at gaming and interactive use&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id=&#34;references&#34;&gt;References&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;https://github.com/ValveSoftware/Proton/wiki/Using-a-NTFS-disk-with-Linux-and-Windows#preventing-ntfs-read-errors&#34;&gt;https://github.com/ValveSoftware/Proton/wiki/Using-a-NTFS-disk-with-Linux-and-Windows#preventing-ntfs-read-errors&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;https://wiki.archlinux.org/title/Gamemode#Run_Steam_with_gamemode&#34;&gt;https://wiki.archlinux.org/title/Gamemode#Run_Steam_with_gamemode&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;https://steamcommunity.com/sharedfiles/filedetails/?id=1787799592&#34;&gt;https://steamcommunity.com/sharedfiles/filedetails/?id=1787799592&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-
       </description>
     </item>
     
