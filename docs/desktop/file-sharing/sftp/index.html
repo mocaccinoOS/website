@@ -25,12 +25,12 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://www.mocaccino.org/docs/desktop/file-sharing/sftp/" /><meta property="article:section" content="docs" />
 
-<meta property="article:modified_time" content="2026-11-29T18:45:34+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
+<meta property="article:modified_time" content="2026-11-29T18:50:12+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
 
 <meta itemprop="name" content="Secure File Transfer (SFTP)">
 <meta itemprop="description" content="Transfer files securely between computers using SFTP and the built-in OpenSSH service in MocaccinoOS.">
-<meta itemprop="dateModified" content="2026-11-29T18:45:34+01:00" />
-<meta itemprop="wordCount" content="1606">
+<meta itemprop="dateModified" content="2026-11-29T18:50:12+01:00" />
+<meta itemprop="wordCount" content="1609">
 <meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="Secure File Transfer (SFTP)"/>
 <meta name="twitter:description" content="Transfer files securely between computers using SFTP and the built-in OpenSSH service in MocaccinoOS."/>
@@ -154,7 +154,7 @@
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="/offline-search-index.3c8a02a7ec63b11eb4de464caf50fb03.json"
+  data-offline-search-index-json-src="/offline-search-index.819dcaf0fcc1b35f594308279cf39659.json"
   data-offline-search-base-href="/"
   data-offline-search-max-results="10"
 >
@@ -177,7 +177,7 @@
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="/offline-search-index.3c8a02a7ec63b11eb4de464caf50fb03.json"
+  data-offline-search-index-json-src="/offline-search-index.819dcaf0fcc1b35f594308279cf39659.json"
   data-offline-search-base-href="/"
   data-offline-search-max-results="10"
 >
@@ -509,17 +509,17 @@
 </div>
 </div><p>Once the service is running, the system can accept SSH and SFTP connections.</p>
 <h3 id="finding-your-ip-address">Finding your IP address</h3>
-<p>To find the IP addresses assigned to your system:</p>
+<p>To display the IP addresses assigned to your network interfaces, run:</p>
 <div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
 <table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
 <pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ hostname -I
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ ip -brief address
 </code></pre></td></tr></table>
 </div>
-</div><p>You can also use the system hostname if it is resolvable by the client computer.</p>
-<p>For reliable access between computers on the same network, using a stable IP address or a hostname that can be resolved consistently is recommended.</p>
+</div><p>Look for the <code>UP</code> network interface and its <code>inet</code> (IPv4) or <code>inet6</code> (IPv6) address. Use the address reachable from the client computer.</p>
+<p>You can also use the system hostname instead, provided it can be resolved by the client computer.</p>
 <h3 id="firewall-configuration">Firewall configuration</h3>
 <p>If a firewall is enabled, allow incoming TCP connections on the SSH port.</p>
 <p>The default SSH port is <code>22</code>. If you have configured SSH to use a different port, allow that port instead.</p>
@@ -926,7 +926,7 @@ $ sudo chmod <span style="color:#3677a9">755</span> /home/username/upload
 	
 	
 	<div class="text-muted mt-5 pt-3 border-top">
-  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/07eb91cfd1554a1c6e04ce8e7a736a6aa94e4864">Update SFTP (07eb91c)</a>
+  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/f553589c3946a536bdeece6e256f491735d20022">Update SFTP (f553589)</a>
 </div>
 
 </div>

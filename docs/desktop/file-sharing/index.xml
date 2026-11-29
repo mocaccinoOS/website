@@ -880,17 +880,17 @@ and can create a significant security risk.&lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;Once the service is running, the system can accept SSH and SFTP connections.&lt;/p&gt;
 &lt;h3 id=&#34;finding-your-ip-address&#34;&gt;Finding your IP address&lt;/h3&gt;
-&lt;p&gt;To find the IP addresses assigned to your system:&lt;/p&gt;
+&lt;p&gt;To display the IP addresses assigned to your network interfaces, run:&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;
 &lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code&gt;&lt;span style=&#34;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ hostname -I
+&lt;pre tabindex=&#34;0&#34; style=&#34;color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;$ ip -brief address
 &lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;You can also use the system hostname if it is resolvable by the client computer.&lt;/p&gt;
-&lt;p&gt;For reliable access between computers on the same network, using a stable IP address or a hostname that can be resolved consistently is recommended.&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;Look for the &lt;code&gt;UP&lt;/code&gt; network interface and its &lt;code&gt;inet&lt;/code&gt; (IPv4) or &lt;code&gt;inet6&lt;/code&gt; (IPv6) address. Use the address reachable from the client computer.&lt;/p&gt;
+&lt;p&gt;You can also use the system hostname instead, provided it can be resolved by the client computer.&lt;/p&gt;
 &lt;h3 id=&#34;firewall-configuration&#34;&gt;Firewall configuration&lt;/h3&gt;
 &lt;p&gt;If a firewall is enabled, allow incoming TCP connections on the SSH port.&lt;/p&gt;
 &lt;p&gt;The default SSH port is &lt;code&gt;22&lt;/code&gt;. If you have configured SSH to use a different port, allow that port instead.&lt;/p&gt;
