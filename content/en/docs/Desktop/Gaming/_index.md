@@ -25,7 +25,7 @@ Proton GE, Lutris and MangoHud are in the [community repository](/docs/desktop/l
 
 We recommend installing Steam directly from the desktop repository:
 
-```
+```bash
 $ sudo luet install apps/steam
 ```
 
@@ -37,7 +37,7 @@ Gamemode temporarily applies optimizations while a game is running. It is bundle
 
 To start a game with Gamemode, right-click the game in your Library, select **Properties...** and enter this in the **Launch Options** box:
 
-```
+```bash
 gamemoderun %command%
 ```
 
@@ -47,13 +47,13 @@ VKBasalt is a post-processing layer for Vulkan that lets you enhance graphics fu
 
 To use VKBasalt for a Steam game, enter this as a launch option:
 
-```
+```shell
 ENABLE_VKBASALT=1 %command%
 ```
 
 For non-Steam games, start the game from a terminal like this:
 
-```
+```shell
 $ ENABLE_VKBASALT=1 mygame
 ```
 
@@ -67,7 +67,7 @@ First, if a `compatdata` folder already exists on the NTFS disk, remove it. The 
 
 Then create the folder on the Linux side and link to it from the NTFS disk (adjust the path to your mounted disk):
 
-```
+```bash
 $ mkdir -p ~/.steam/steam/steamapps/compatdata
 $ ln -s ~/.steam/steam/steamapps/compatdata /media/gamedisk/Steam/steamapps/
 ```
@@ -78,7 +78,7 @@ $ ln -s ~/.steam/steam/steamapps/compatdata /media/gamedisk/Steam/steamapps/
 
 Proton GE is in the [community repository](/docs/desktop/luet/repositories/#community-repository). With that repository enabled, install it with:
 
-```
+```bash
 $ sudo luet install apps/proton-ge-custom-bin
 ```
 
@@ -88,7 +88,7 @@ Restart Steam afterwards. Proton GE then shows up in the compatibility settings.
 
 The Epic Games Launcher for Linux is available on MocaccinoOS. It is currently in preview, so expect it to change. Install it with:
 
-```
+```bash
 $ sudo luet install apps/epic-games-launcher
 ```
 
@@ -98,7 +98,7 @@ Heroic Games Launcher (below) remains an alternative for Epic Games Store and GO
 
 For games from the Epic Games Store or GOG, we recommend Heroic Games Launcher. Install it using [Flatpak](/docs/desktop/software/flatpak/):
 
-```
+```bash
 $ flatpak install flathub com.heroicgameslauncher.hgl
 ```
 
@@ -106,7 +106,7 @@ $ flatpak install flathub com.heroicgameslauncher.hgl
 
 Lutris is an alternative game platform. It is in the [community repository](/docs/desktop/luet/repositories/#community-repository). With that repository enabled, install it with:
 
-```
+```bash
 $ sudo luet install apps/lutris
 ```
 
@@ -114,7 +114,7 @@ $ sudo luet install apps/lutris
 
 MocaccinoOS does not come with the proprietary Nvidia drivers pre-installed. If you need them, run:
 
-```
+```bash
 $ sudo luet install kernel-modules/nvidia-drivers-lts
 ```
 
@@ -122,13 +122,13 @@ $ sudo luet install kernel-modules/nvidia-drivers-lts
 
 MangoHud is an overlay that shows FPS, temperatures, CPU/GPU load and more. It is in the [community repository](/docs/desktop/luet/repositories/#community-repository). With that repository enabled, install it with:
 
-```
+```bash
 $ sudo luet install apps/mangohud
 ```
 
 To show it in a Steam game, enter this as a launch option:
 
-```
+```bash
 mangohud %command%
 ```
 
