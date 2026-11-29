@@ -27,19 +27,19 @@ nmcli general status
 
 List available network interfaces and their current state:
 
-```
+```bash
 nmcli device status
 ```
 
 List configured network connections:
 
-```
+```bash
 nmcli connection show
 ```
 
 To inspect a particular connection:
 
-```
+```bash
 nmcli connection show "Wired connection 1"
 ```
 
@@ -49,13 +49,13 @@ The connection name may differ depending on your installation.
 
 List available wireless networks:
 
-```
+```bash
 nmcli device wifi list
 ```
 
 Connect to a wireless network:
 
-```
+```bash
 nmcli device wifi connect "SSID" password "password"
 ```
 
@@ -63,7 +63,7 @@ Replace `SSID` and `password` with the network name and its password.
 
 To disconnect a wireless interface:
 
-```
+```bash
 nmcli device disconnect wlan0
 ```
 
@@ -71,7 +71,7 @@ Replace `wlan0` with the name of your wireless interface. You can find it using 
 
 Enable or disable Wi-Fi:
 
-```
+```bash
 nmcli radio wifi on
 nmcli radio wifi off
 ```
@@ -82,7 +82,7 @@ Ethernet connections are normally configured automatically using DHCP when a net
 
 To activate or deactivate an existing connection:
 
-```
+```bash
 nmcli connection up "Wired connection 1"
 nmcli connection down "Wired connection 1"
 ```
@@ -95,13 +95,13 @@ NetworkManager normally obtains an IP address automatically through DHCP. If you
 
 First, identify the connection:
 
-```
+```bash
 nmcli connection show
 ```
 
 Configure the connection with a static IPv4 address:
 
-```
+```bash
 sudo nmcli connection modify "Wired connection 1" \
     ipv4.method manual \
     ipv4.addresses 192.168.1.50/24 \
@@ -113,13 +113,13 @@ Replace the example address, gateway and DNS server with values appropriate for 
 
 Activate the connection again to apply the changes:
 
-```
+```bash
 sudo nmcli connection up "Wired connection 1"
 ```
 
 To return to automatic DHCP configuration:
 
-```
+```bash
 sudo nmcli connection modify "Wired connection 1" \
     ipv4.method auto \
     ipv4.addresses "" \
@@ -129,7 +129,7 @@ sudo nmcli connection modify "Wired connection 1" \
 
 Then reactivate the connection:
 
-```
+```bash
 sudo nmcli connection up "Wired connection 1"
 ```
 
@@ -139,7 +139,7 @@ If you prefer a menu-driven interface, NetworkManager includes `nmtui`.
 
 Start it from a terminal:
 
-```
+```bash
 nmtui
 ```
 
@@ -162,25 +162,25 @@ This can be a convenient alternative to using `nmcli` directly.
 
 Stop and disable NetworkManager:
 
-```
+```bash
 sudo systemctl disable --now NetworkManager
 ```
 
 Enable `systemd-networkd`:
 
-```
+```bash
 sudo systemctl enable --now systemd-networkd
 ```
 
 Enable systemd-resolved for DNS resolution:
 
-```
+```bash
 sudo systemctl enable --now systemd-resolved
 ```
 
 If your system does not already use the systemd-resolved stub resolver, configure `/etc/resolv.conf` to point to it:
 
-```
+```bash
 sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
 ```
 
@@ -190,19 +190,19 @@ This makes applications use systemd-resolved for DNS queries.
 
 List the available network interfaces:
 
-```
+```bash
 networkctl
 ```
 
 You can also use:
 
-```
+```bash
 ip link
 ```
 
 Example output:
 
-```
+```bash
 IDX LINK    TYPE     OPERATIONAL SETUP
   1 lo      loopback carrier     unmanaged
   2 enp3s0  ether    routable    configured
@@ -215,7 +215,7 @@ Note the name of the interface you want to configure, such as `enp3s0`.
 
 Create a network configuration file:
 
-```
+```bash
 sudo mkdir -p /etc/systemd/network
 sudo nano /etc/systemd/network/00-enp3s0.network
 ```
@@ -224,7 +224,7 @@ Replace `enp3s0` with your actual interface name.
 
 For automatic DHCP configuration, use:
 
-```
+```bash
 [Match]
 Name=enp3s0
 
@@ -234,7 +234,7 @@ DHCP=yes
 
 Save the file and restart `systemd-networkd`:
 
-```
+```bash
 sudo systemctl restart systemd-networkd
 ```
 
@@ -242,7 +242,7 @@ sudo systemctl restart systemd-networkd
 
 To configure a static IPv4 address, use the following configuration:
 
-```
+```bash
 [Match]
 Name=enp3s0
 
@@ -258,7 +258,7 @@ Replace the example addresses with values appropriate for your network.
 
 Restart `systemd-networkd` to apply the configuration:
 
-```
+```bash
 sudo systemctl restart systemd-networkd
 ```
 
@@ -266,25 +266,25 @@ sudo systemctl restart systemd-networkd
 
 Check the status of network interfaces:
 
-```
+```bash
 networkctl status
 ```
 
 Inspect a specific interface:
 
-```
+```bash
 networkctl status enp3s0
 ```
 
 Check the service status:
 
-```
+```bash
 systemctl status systemd-networkd
 ```
 
 For DNS troubleshooting, inspect systemd-resolved:
 
-```
+```bash
 resolvectl status
 ```
 
@@ -298,13 +298,13 @@ A firewall is not automatically configured simply because these components are i
 
 Check whether the nftables service is running:
 
-```
+```bash
 systemctl status nftables
 ```
 
 Display the currently active firewall rules:
 
-```
+```bash
 sudo nft list ruleset
 ```
 
@@ -312,19 +312,19 @@ sudo nft list ruleset
 
 The main configuration file is:
 
-```
+```bash
 /etc/nftables.conf
 ```
 
 You can edit it with:
 
-```
+```bash
 sudo nano /etc/nftables.conf
 ```
 
 The following example provides a basic incoming-traffic filtering policy for a typical desktop system using DHCP. It allows loopback traffic, established connections, ICMP traffic and DHCP replies. It also allows SSH connections on port 22.
 
-```
+```bash
 #!/usr/sbin/nft -f
 
 flush ruleset
@@ -377,19 +377,19 @@ Before applying a restrictive firewall policy, make sure you understand which se
 
 After saving the configuration, check it for syntax errors:
 
-```
+```bash
 sudo nft -c -f /etc/nftables.conf
 ```
 
 If the configuration is valid, enable the service:
 
-```
+```bash
 sudo systemctl enable --now nftables
 ```
 
 Display the active ruleset:
 
-```
+```bash
 sudo nft list ruleset
 ```
 
