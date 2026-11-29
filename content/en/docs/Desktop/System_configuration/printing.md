@@ -11,123 +11,388 @@ aliases:
 
 # Printing
 
-Set up and manage printers on MocaccinoOS using CUPS.
+MocaccinoOS uses CUPS (Common Unix Printing System) to manage local and
+network printers.
 
-CUPS (Common Unix Printing System) is pre-installed on MocaccinoOS, so you can start adding printers right away without any additional setup.
+CUPS provides a common printing infrastructure for Linux applications
+and desktop environments. It supports USB printers, network printers,
+and printers shared by other computers.
 
----
+CUPS is pre-installed in MocaccinoOS, so no additional package
+installation is required.
 
-## Adding a Printer via the CUPS Web Interface
+## CUPS Service
 
-CUPS includes a built-in web interface for managing printers.
+CUPS runs as a system service and handles printer discovery, print jobs
+and communication with printers.
 
-### Open the CUPS Web UI
+Check whether the CUPS service is running:
 
-Open your browser and navigate to:
-
+```bash
+$ systemctl status cups
 ```
-http://localhost:631
+
+If the service is not running, enable and start it:
+
+```bash
+$ sudo systemctl enable --now cups
 ```
 
-### Add a New Printer
+To restart the service after changing its configuration:
 
-Go to **Administration** → **Add Printer**. You may be prompted to authenticate — use your system username and password (your account must have administrator privileges).
+```bash
+$ sudo systemctl restart cups
+```
 
-CUPS will scan for available devices. Select your printer from the list, or choose the appropriate connection type manually if it is not detected automatically.
+## Adding a Printer
+
+There are several ways to configure a printer in MocaccinoOS. You can
+use the CUPS web interface or the printer-management tools provided by
+your desktop environment.
+
+### CUPS Web Interface
+
+CUPS includes a web interface for managing printers and print jobs.
+
+Open a browser and navigate to:
+
+`http://localhost:631`
+
+Select **Administration** and then **Add Printer**.
+
+You may be prompted to authenticate. Use an account with the necessary
+administrative privileges.
+
+CUPS will search for available printers. Select your printer from the
+list, or choose the appropriate connection type if it is not detected
+automatically.
 
 ### Configure the Printer
 
-Fill in the printer details:
+When adding a printer, configure the following details:
 
-- **Name**: a short identifier with no spaces (e.g. `HP_OfficeJet`)
-- **Description**: a human-friendly label (e.g. `HP OfficeJet Pro 9015`)
-- **Location**: optional, useful in shared environments (e.g. `Office Room 2`)
+- **Name:** A short identifier without spaces, such as `HP_OfficeJet`.
+- **Description:** A human-readable description of the printer.
+- **Location:** An optional description of where the printer is located.
 
-Click **Continue**.
+Select **Continue** to proceed with printer configuration.
 
 ### Select a Driver
 
-CUPS will suggest a driver based on the detected printer model. Accept the suggestion or browse the list to find the closest match. If your manufacturer provides a PPD file, you can upload it at this step for more accurate support.
+CUPS may automatically identify a suitable driver for your printer.
 
-Click **Add Printer** to confirm.
+Whenever possible, prefer driverless printing. Many modern network
+printers support IPP Everywhere or AirPrint and can be configured
+without installing a separate printer driver.
 
-### Set Default Options
+If driverless printing is not supported, select an appropriate driver
+for your printer model. Some printers require manufacturer-specific
+drivers or PPD files.
 
-Configure default printing options such as paper size, print quality, and duplex (double-sided) printing, then click **Set Default Options**.
+After selecting the driver, configure the default printing options,
+such as:
 
-Your printer is now ready to use.
+- Paper size.
+- Print quality.
+- Colour or monochrome printing.
+- Duplex (double-sided) printing.
 
----
+Confirm the configuration to finish adding the printer.
 
-## Network & Shared Printers
+## Network Printers
 
-MocaccinoOS supports printers connected directly to your network or shared by another computer.
+MocaccinoOS supports printers connected directly to your local network
+as well as printers shared by another computer.
 
-### Network Printer (IPP / AirPrint)
+### IPP and AirPrint
 
-Most modern network printers support **IPP** (Internet Printing Protocol). To add one:
+Most modern network printers support IPP (Internet Printing Protocol).
+Some also support driverless printing through IPP Everywhere or AirPrint.
 
-1. Open the CUPS Web UI at `http://localhost:631`.
-2. Go to **Administration** → **Add Printer**.
-3. Select **Internet Printing Protocol (IPP)** as the connection type.
-4. Enter the printer URI in the **Connection** field:
+To add a network printer, open the CUPS web interface and select
+**Administration → Add Printer**.
 
-```shell
-ipp://<printer-ip-address>/ipp/print
+Choose the IPP connection type and enter the printer URI.
+
+A common example is:
+
+```text
+ipp://192.168.1.50/ipp/print
 ```
 
-5. Complete the name, description, and driver selection as described above.
+The exact URI depends on the printer model. Consult the printer
+manufacturer's documentation if the example does not work.
 
-### Printer Shared by Another Linux Machine (CUPS-to-CUPS)
+Complete the printer configuration as described above.
 
-If a printer is shared by another machine running CUPS on your network, it may be discovered automatically. Check under **Discovered Network Printers** when adding a new printer.
+### Printers Shared by Another Linux Machine
 
-If it does not appear, add it manually using:
+A printer shared by another computer running CUPS can be accessed
+through the network.
 
-```shell
-ipp://<host-ip>:631/printers/<printer-name>
+If printer discovery is enabled and working on both systems, the
+shared printer may appear automatically.
+
+Otherwise, add it manually using the following URI format:
+
+```text
+ipp://192.168.1.10:631/printers/HP_OfficeJet
 ```
 
-### Printer Shared by a Windows Machine (Samba / SMB)
+Replace the address and printer name with those configured on the
+computer sharing the printer.
 
-To connect to a printer shared by a Windows PC:
+The remote CUPS server must allow printer sharing and accept connections
+from your client.
 
-1. Select **Windows Printer via SAMBA** as the connection type.
-2. Enter the SMB URI:
+### Printers Shared by a Windows Machine
 
-```shell
-smb://<host-ip>/<printer-name>
+CUPS can also connect to printers shared through Windows printer
+sharing (SMB).
+
+When adding a printer, select **Windows Printer via SAMBA** if this
+connection type is available.
+
+A typical SMB printer URI looks like this:
+
+```text
+smb://192.168.1.20/PrinterName
 ```
 
-3. If the shared printer requires authentication, enter the Windows username and password when prompted.
-4. Complete driver selection and configuration as usual.
+If the printer requires authentication, provide the appropriate
+Windows username and password.
 
----
+SMB printer support depends on the required Samba client components
+being available on the system.
 
 ## Managing Printers
 
-You can manage all installed printers from `http://localhost:631` under the **Printers** tab. From there you can pause or resume a printer, set a default printer, view and cancel print jobs, modify printer options, or remove a printer.
+You can manage installed printers through the CUPS web interface at
+`http://localhost:631`.
 
----
+Under the **Printers** section, you can:
 
-## Printing on KDE Plasma
+- View installed printers.
+- Pause or resume a printer.
+- Set a default printer.
+- View and cancel print jobs.
+- Change printer options.
+- Remove a printer.
 
-KDE Plasma integrates with CUPS through the **Print Manager** tool, available in System Settings.
+### Command-Line Management
 
-Open **System Settings** → **Printers**. You may be prompted to authenticate with your administrator password.
+CUPS also provides command-line tools for inspecting printers and
+managing print jobs.
 
-Click **Add Printer**. Plasma will scan for available printers on your system and network. Select your printer from the list and click **Next**. Plasma will suggest a driver — accept it or browse the list to find a better match. Give the printer a name and description, then click **Finish**.
+List configured printers:
 
-To manage existing printers, print jobs, or set a default printer, return to **System Settings** → **Printers** at any time.
+```bash
+$ lpstat -p
+```
 
----
+Display the default printer:
 
-## Printing on GNOME
+```bash
+$ lpstat -d
+```
 
-GNOME handles printer setup directly from the **Settings** application.
+Show the complete printing status:
 
-Open the **Activities** overview and search for **Printers**, or go to **Settings** → **Printers**. Click **Unlock** in the top-right corner and authenticate with your administrator password.
+```bash
+$ lpstat -t
+```
 
-Click the **+** button to add a printer. GNOME will display a list of detected printers — select yours and click **Add**. USB printers are often detected and added automatically as soon as they are connected.
+List available printer devices:
 
-To configure an existing printer, click the **settings (⚙)** button next to it. From there you can modify printer options, set it as the default, view active jobs, or remove it.
+```bash
+$ lpinfo -v
+```
+
+List pending print jobs:
+
+```bash
+$ lpstat -o
+```
+
+Cancel a print job using its job identifier:
+
+```bash
+$ cancel <job-id>
+```
+
+For additional information, consult the corresponding manual pages:
+
+```bash
+$ man lpstat
+$ man lpinfo
+$ man cancel
+```
+
+## Printing on Different Desktop Environments
+
+CUPS provides the underlying printing infrastructure, while desktop
+environments offer their own interfaces for adding and managing printers.
+
+### KDE Plasma
+
+KDE Plasma integrates printer management into System Settings.
+
+Open **System Settings → Printers**.
+
+Select **Add Printer** to search for available printers. Choose the
+printer you want to configure and follow the instructions.
+
+You may be asked to authenticate with your administrator password.
+
+Existing printers, print jobs and default printer settings can also
+be managed from this section.
+
+### GNOME
+
+GNOME provides printer management through its Settings application.
+
+Open **Settings → Printers**.
+
+Unlock the settings if required, then select **Add Printer**. GNOME
+will search for available local and network printers.
+
+Select your printer and follow the configuration instructions.
+
+Existing printers can be managed from the same section.
+
+### XFCE
+
+Depending on the installed applications, XFCE provides printer
+management through its settings tools or a dedicated printer
+configuration application.
+
+If no printer-management application is available, use the CUPS
+web interface at `http://localhost:631`.
+
+### MATE
+
+MATE installations may provide printer management through the
+Control Center or a dedicated printer configuration application.
+
+If the printer configuration tool is not available, use the CUPS
+web interface at `http://localhost:631`.
+
+### COSMIC
+
+COSMIC installations may not provide the same printer-management
+interface as KDE Plasma or GNOME.
+
+Use the CUPS web interface at `http://localhost:631` to add and
+manage printers.
+
+## Troubleshooting
+
+### CUPS Is Not Running
+
+Check the service status:
+
+```bash
+$ systemctl status cups
+```
+
+If necessary, start the service:
+
+```bash
+$ sudo systemctl start cups
+```
+
+To enable it automatically at boot:
+
+```bash
+$ sudo systemctl enable cups
+```
+
+### The Printer Is Not Detected
+
+For a USB printer, check whether the device is detected:
+
+```bash
+$ lsusb
+```
+
+For a network printer, verify that it is reachable:
+
+```bash
+$ ping 192.168.1.50
+```
+
+You can also inspect the devices known to CUPS:
+
+```bash
+$ lpinfo -v
+```
+
+Check the printer's connection, network configuration and power
+status.
+
+### Print Jobs Are Stuck
+
+Inspect the current print queue:
+
+```bash
+$ lpstat -o
+```
+
+Cancel a specific job:
+
+```bash
+$ cancel <job-id>
+```
+
+If necessary, restart CUPS:
+
+```bash
+$ sudo systemctl restart cups
+```
+
+### The Printer Is Detected but Does Not Print
+
+Check whether the correct driver or driverless printing method is
+selected.
+
+Also verify that:
+
+- The printer is online and ready.
+- The selected paper size and printing options are supported.
+- The printer has no paper or hardware errors.
+- The print queue does not contain failed jobs.
+
+### Inspect CUPS Logs
+
+Use the system journal to inspect CUPS-related messages:
+
+```bash
+$ sudo journalctl -u cups -b
+```
+
+For additional diagnostic information, you can temporarily enable
+CUPS debug logging:
+
+```bash
+$ sudo cupsctl --debug-logging
+```
+
+After reproducing the problem, inspect the CUPS error log:
+
+```bash
+$ sudo less /var/log/cups/error_log
+```
+
+Disable debug logging when finished:
+
+```bash
+$ sudo cupsctl --no-debug-logging
+```
+
+## Further Reading
+
+- [CUPS Documentation](https://openprinting.github.io/cups/)
+- [CUPS Administration Guide](https://openprinting.github.io/cups/doc/admin.html)
+- [CUPS Command-Line Printing](https://openprinting.github.io/cups/doc/options.html)
+- [IPP Everywhere](https://www.pwg.org/ipp/everywhere.html)
+- [Gentoo Wiki: CUPS](https://wiki.gentoo.org/wiki/CUPS)
