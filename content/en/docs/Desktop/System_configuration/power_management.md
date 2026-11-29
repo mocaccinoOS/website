@@ -79,7 +79,7 @@ List available power devices:
 
 ```bash
 $ upower -e
-````
+```
 
 Inspect a battery:
 
