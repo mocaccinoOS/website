@@ -18,22 +18,22 @@
 <link rel="icon" type="image/png" href="/favicons/android-144x144.png" sizes="144x144">
 <link rel="icon" type="image/png" href="/favicons/android-192x192.png" sizes="192x192">
 
-<title>NFS | MocaccinoOS</title>
-<meta name="description" content="Configure NFS in MocaccinoOS">
-<meta property="og:title" content="NFS" />
-<meta property="og:description" content="Configure NFS in MocaccinoOS" />
+<title>NFS Configuration | MocaccinoOS</title>
+<meta name="description" content="Configure Network File System (NFS) in MocaccinoOS to share directories between Linux and Unix-like systems.">
+<meta property="og:title" content="NFS Configuration" />
+<meta property="og:description" content="Configure Network File System (NFS) in MocaccinoOS to share directories between Linux and Unix-like systems." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://www.mocaccino.org/docs/desktop/file-sharing/nfs/" /><meta property="article:section" content="docs" />
 
-<meta property="article:modified_time" content="2026-11-29T12:21:39+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
+<meta property="article:modified_time" content="2026-11-29T12:31:33+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
 
-<meta itemprop="name" content="NFS">
-<meta itemprop="description" content="Configure NFS in MocaccinoOS">
-<meta itemprop="dateModified" content="2026-11-29T12:21:39+01:00" />
-<meta itemprop="wordCount" content="267">
+<meta itemprop="name" content="NFS Configuration">
+<meta itemprop="description" content="Configure Network File System (NFS) in MocaccinoOS to share directories between Linux and Unix-like systems.">
+<meta itemprop="dateModified" content="2026-11-29T12:31:33+01:00" />
+<meta itemprop="wordCount" content="1129">
 <meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="NFS"/>
-<meta name="twitter:description" content="Configure NFS in MocaccinoOS"/>
+<meta name="twitter:title" content="NFS Configuration"/>
+<meta name="twitter:description" content="Configure Network File System (NFS) in MocaccinoOS to share directories between Linux and Unix-like systems."/>
 
 
 
@@ -154,7 +154,7 @@
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="/offline-search-index.d5e23ed96bd6be3a8077afe9f79442cb.json"
+  data-offline-search-index-json-src="/offline-search-index.a33ea8053b98af96ef2d7f27fa220ca4.json"
   data-offline-search-base-href="/"
   data-offline-search-max-results="10"
 >
@@ -177,7 +177,7 @@
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="/offline-search-index.d5e23ed96bd6be3a8077afe9f79442cb.json"
+  data-offline-search-index-json-src="/offline-search-index.a33ea8053b98af96ef2d7f27fa220ca4.json"
   data-offline-search-base-href="/"
   data-offline-search-max-results="10"
 >
@@ -280,7 +280,7 @@
     <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopfile-sharingsamba-li">
   <a href="/docs/desktop/file-sharing/samba/" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopfile-sharingsamba"><span class="">Samba</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child active-path" id="m-docsdesktopfile-sharingnfs-li">
-  <a href="/docs/desktop/file-sharing/nfs/" title="NFS" class="align-left pl-0 active td-sidebar-link td-sidebar-link__page" id="m-docsdesktopfile-sharingnfs"><span class="td-sidebar-nav-active-item">NFS configuration</span></a>
+  <a href="/docs/desktop/file-sharing/nfs/" title="NFS Configuration" class="align-left pl-0 active td-sidebar-link td-sidebar-link__page" id="m-docsdesktopfile-sharingnfs"><span class="td-sidebar-nav-active-item">NFS</span></a>
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsdesktopfile-sharingsftp-li">
   <a href="/docs/desktop/file-sharing/sftp/" title="Secure File Transfer (SFTP)" class="align-left pl-0 td-sidebar-link td-sidebar-link__page" id="m-docsdesktopfile-sharingsftp"><span class="">SFTP configuration</span></a>
 </li>
@@ -367,7 +367,7 @@
 <a href="https://github.com/MocaccinoOS/website/tree/master/content/en/docs/Desktop/File%20sharing/nfs.md" class="td-page-meta--view" target="_blank" rel="noopener"><i class="fa fa-file-alt fa-fw"></i> View page source</a>
   <a href="https://github.com/MocaccinoOS/website/edit/master/content/en/docs/Desktop/File%20sharing/nfs.md" class="td-page-meta--edit" target="_blank" rel="noopener"><i class="fa fa-edit fa-fw"></i> Edit this page</a>
   <a href="https://github.com/MocaccinoOS/website/new/master/content/en/docs/Desktop/File%20sharing/nfs.md?filename=change-me.md&amp;value=---%0Atitle%3A&#43;%22Long&#43;Page&#43;Title%22%0AlinkTitle%3A&#43;%22Short&#43;Nav&#43;Title%22%0Aweight%3A&#43;100%0Adescription%3A&#43;%3E-%0A&#43;&#43;&#43;&#43;&#43;Page&#43;description&#43;for&#43;heading&#43;and&#43;indexes.%0A---%0A%0A%23%23&#43;Heading%0A%0AEdit&#43;this&#43;template&#43;to&#43;create&#43;your&#43;new&#43;page.%0A%0A%2A&#43;Give&#43;it&#43;a&#43;good&#43;name%2C&#43;ending&#43;in&#43;%60.md%60&#43;-&#43;e.g.&#43;%60getting-started.md%60%0A%2A&#43;Edit&#43;the&#43;%22front&#43;matter%22&#43;section&#43;at&#43;the&#43;top&#43;of&#43;the&#43;page&#43;%28weight&#43;controls&#43;how&#43;its&#43;ordered&#43;amongst&#43;other&#43;pages&#43;in&#43;the&#43;same&#43;directory%3B&#43;lowest&#43;number&#43;first%29.%0A%2A&#43;Add&#43;a&#43;good&#43;commit&#43;message&#43;at&#43;the&#43;bottom&#43;of&#43;the&#43;page&#43;%28%3C80&#43;characters%3B&#43;use&#43;the&#43;extended&#43;description&#43;field&#43;for&#43;more&#43;detail%29.%0A%2A&#43;Create&#43;a&#43;new&#43;branch&#43;so&#43;you&#43;can&#43;preview&#43;your&#43;new&#43;file&#43;and&#43;request&#43;a&#43;review&#43;via&#43;Pull&#43;Request.%0A" class="td-page-meta--child" target="_blank" rel="noopener"><i class="fa fa-edit fa-fw"></i> Create child page</a>
-  <a href="https://github.com/MocaccinoOS/website/issues/new?title=NFS" class="td-page-meta--issue" target="_blank" rel="noopener"><i class="fab fa-github fa-fw"></i> Create documentation issue</a>
+  <a href="https://github.com/MocaccinoOS/website/issues/new?title=NFS%20Configuration" class="td-page-meta--issue" target="_blank" rel="noopener"><i class="fab fa-github fa-fw"></i> Create documentation issue</a>
   <a href="https://github.com/MocaccinoOS/issues/new" class="td-page-meta--project-issue" target="_blank" rel="noopener"><i class="fas fa-tasks fa-fw"></i> Create project issue</a>
   
 </div>
@@ -377,10 +377,33 @@
 
 <div class="td-toc"><nav id="TableOfContents">
   <ul>
-    <li><a href="#define-exported-directories">Define Exported Directories</a></li>
-    <li><a href="#start-and-enable-the-nfs-service">Start and Enable the NFS Service</a></li>
-    <li><a href="#export-the-shares">Export the Shares</a></li>
-    <li><a href="#client-mounting-example">Client Mounting (Example)</a></li>
+    <li><a href="#requirements">Requirements</a></li>
+    <li><a href="#configure-the-nfs-server">Configure the NFS Server</a>
+      <ul>
+        <li><a href="#create-a-shared-directory">Create a Shared Directory</a></li>
+        <li><a href="#define-exported-directories"><strong>Define Exported Directories</strong></a></li>
+        <li><a href="#start-and-enable-the-nfs-service"><strong>Start and Enable the NFS Service</strong></a></li>
+        <li><a href="#apply-export-configuration"><strong>Apply Export Configuration</strong></a></li>
+      </ul>
+    </li>
+    <li><a href="#configure-an-nfs-client"><strong>Configure an NFS Client</strong></a>
+      <ul>
+        <li><a href="#create-a-mount-point"><strong>Create a Mount Point</strong></a></li>
+        <li><a href="#mount-an-nfs-share"><strong>Mount an NFS Share</strong></a></li>
+        <li><a href="#unmount-an-nfs-share"><strong>Unmount an NFS Share</strong></a></li>
+      </ul>
+    </li>
+    <li><a href="#mount-nfs-shares-automatically"><strong>Mount NFS Shares Automatically</strong></a></li>
+    <li><a href="#firewall-configuration"><strong>Firewall Configuration</strong></a></li>
+    <li><a href="#troubleshooting"><strong>Troubleshooting</strong></a>
+      <ul>
+        <li><a href="#the-client-cannot-connect-to-the-server"><strong>The Client Cannot Connect to the Server</strong></a></li>
+        <li><a href="#the-export-is-not-available"><strong>The Export Is Not Available</strong></a></li>
+        <li><a href="#permission-denied"><strong>Permission Denied</strong></a></li>
+        <li><a href="#inspect-nfs-logs"><strong>Inspect NFS Logs</strong></a></li>
+      </ul>
+    </li>
+    <li><a href="#further-reading"><strong>Further Reading</strong></a></li>
   </ul>
 </nav></div>
 
@@ -423,14 +446,14 @@
     <a href="https://www.mocaccino.org/docs/desktop/file-sharing/">File sharing</a>
   </li>
   <li class="breadcrumb-item active" aria-current="page">
-    <a href="https://www.mocaccino.org/docs/desktop/file-sharing/nfs/">NFS configuration</a>
+    <a href="https://www.mocaccino.org/docs/desktop/file-sharing/nfs/">NFS</a>
   </li>
   </ol>
 </nav>
             
 <div class="td-content">
-	<h1>NFS</h1>
-	<div class="lead">Configure NFS in MocaccinoOS</div>
+	<h1>NFS Configuration</h1>
+	<div class="lead">Configure Network File System (NFS) in MocaccinoOS to share directories between Linux and Unix-like systems.</div>
 	<header class="article-meta">
 		
 		
@@ -446,77 +469,373 @@
 		
 		
 	</header>    
-	<p>Configuring NFS (Network File System)</p>
-<p>Network File System (NFS) is the standard protocol for sharing files between Linux and Unix-like systems. It is generally faster and more suited for high-performance or internal network sharing than SMB.</p>
-<h2 id="define-exported-directories">Define Exported Directories</h2>
-<p>The list of directories that MocaccinoOS will share via NFS is controlled by the /etc/exports file. You may need to create this file if it doesn&rsquo;t exist.</p>
-<p>The syntax is: /path/to/share <client>(<options>)</p>
-<p>Here is an example, allowing the client at IP 192.168.1.100 read/write access:</p>
+	<h1 id="nfs-configuration">NFS Configuration</h1>
+<p>Network File System (NFS) allows you to share directories over a network.
+It is commonly used between Linux and Unix-like systems and is particularly
+useful for sharing files between computers on a trusted local network.</p>
+<p>An NFS setup consists of two roles:</p>
+<ul>
+<li><strong>NFS server:</strong> Exports local directories so other machines can access them.</li>
+<li><strong>NFS client:</strong> Mounts directories exported by an NFS server.</li>
+</ul>
+<p>This guide covers configuring both roles in MocaccinoOS.</p>
+<h2 id="requirements">Requirements</h2>
+<p>NFS support requires the NFS utilities and appropriate kernel support.
+The <code>nfs-utils</code> package provides the server and client utilities.</p>
+<p>The server and client must be able to communicate over the network. For
+reliable access, it is recommended to use stable IP addresses or hostnames
+that can be resolved consistently.</p>
+<p>The examples below use:</p>
+<ul>
+<li>Server hostname: <code>mocaccino-server</code></li>
+<li>Server IP address: <code>192.168.1.10</code></li>
+<li>Client network: <code>192.168.1.0/24</code></li>
+<li>Exported directory: <code>/srv/nfs/data</code></li>
+<li>Client mount point: <code>/mnt/nfs/data</code></li>
+</ul>
+<p>Replace these values with the addresses and directories used in your network.</p>
+<h2 id="configure-the-nfs-server">Configure the NFS Server</h2>
+<h3 id="create-a-shared-directory">Create a Shared Directory</h3>
+<p>Create the directory you want to make available to other machines:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo mkdir -p /srv/nfs/data
+</code></pre></td></tr></table>
+</div>
+</div><p>Set its ownership and permissions according to your requirements. For<br>
+example, to allow members of a shared group to access the directory, assign<br>
+the appropriate group and permissions:</p>
 <div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
 <table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
 <pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
 </span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
-</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">3
-</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">4
-</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">5
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#999;font-style:italic"># Share the /srv/nfs/data directory</span>
-/srv/nfs/data 192.168.1.100(rw,sync,no_subtree_check)
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo chown root:users /srv/nfs/data
+$ sudo chmod <span style="color:#3677a9">2775</span> /srv/nfs/data
+</code></pre></td></tr></table>
+</div>
+</div><p>The example above assumes that the <code>users</code> group exists. The set-group-ID<br>
+bit ensures that new files and directories inherit the directory&rsquo;s group.</p>
+<p>Choose permissions carefully. NFS does not replace normal Linux file<br>
+permissions.</p>
+<h3 id="define-exported-directories"><strong>Define Exported Directories</strong></h3>
+<p>NFS exports are configured in <code>/etc/exports</code>. Create the file if it does<br>
+not already exist.</p>
+<p>Each entry specifies the directory to share, the clients allowed to access<br>
+it and the permissions granted to those clients.</p>
+<p>For example, to grant read/write access to one client:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">/srv/nfs/data 192.168.1.100(rw,sync,no_subtree_check)
+</code></pre></td></tr></table>
+</div>
+</div><p>To grant read-only access to the entire local subnet:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">/srv/nfs/data 192.168.1.0/24(ro,sync,no_subtree_check)
+</code></pre></td></tr></table>
+</div>
+</div><p>You can also define multiple clients or networks in the same file.</p>
+<p>Common export options include:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rw</code></td>
+<td>Allows clients to read and write files.</td>
+</tr>
+<tr>
+<td><code>ro</code></td>
+<td>Allows clients to read files but not modify them.</td>
+</tr>
+<tr>
+<td><code>sync</code></td>
+<td>Replies only after changes have been committed to stable storage.</td>
+</tr>
+<tr>
+<td><code>no_subtree_check</code></td>
+<td>Disables subtree checking when accessing exported directories.</td>
+</tr>
+<tr>
+<td><code>root_squash</code></td>
+<td>Maps remote root users to an unprivileged account. This is the default and should normally remain enabled.</td>
+</tr>
+</tbody>
+</table>
+<p>For security, restrict exports to the specific clients or networks that<br>
+need access. Avoid using <code>*</code> unless you deliberately want to allow access<br>
+from any client.</p>
+<p><strong>Important:</strong> NFS permissions are also affected by file ownership and<br>
+permissions on the server. By default, NFS uses numeric user and group IDs<br>
+to determine access. Make sure users have matching UID and GID values on<br>
+the server and clients when appropriate.</p>
+<p>See <code>man exports</code> for the complete list of available options.</p>
+<h3 id="start-and-enable-the-nfs-service"><strong>Start and Enable the NFS Service</strong></h3>
+<p>MocaccinoOS uses systemd to manage services.</p>
+<p>Enable and start the NFS server and its RPC binding service:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">$ sudo systemctl <span style="color:#24909d">enable</span> --now rpcbind nfs-server
+</code></pre></td></tr></table>
+</div>
+</div><p>Check the service status:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ systemctl status nfs-server
+</code></pre></td></tr></table>
+</div>
+</div><h3 id="apply-export-configuration"><strong>Apply Export Configuration</strong></h3>
+<p>After editing <code>/etc/exports</code>, apply the configuration:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo exportfs -arv
+</code></pre></td></tr></table>
+</div>
+</div><p>This reloads the export definitions and displays the directories being<br>
+exported.</p>
+<p>To inspect the active exports:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo exportfs -v
+</code></pre></td></tr></table>
+</div>
+</div><p>You can also check which directories are exported:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo showmount -e localhost
+</code></pre></td></tr></table>
+</div>
+</div><h2 id="configure-an-nfs-client"><strong>Configure an NFS Client</strong></h2>
+<p>An NFS client can mount directories exported by another machine.</p>
+<h3 id="create-a-mount-point"><strong>Create a Mount Point</strong></h3>
+<p>Create a local directory where the remote share will be mounted:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo mkdir -p /mnt/nfs/data
+</code></pre></td></tr></table>
+</div>
+</div><p>Make sure the directory is not being used for other files. Files already<br>
+present in the mount point will become hidden while the NFS share is mounted.</p>
+<h3 id="mount-an-nfs-share"><strong>Mount an NFS Share</strong></h3>
+<p>Use the <code>mount</code> command to connect to the server:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo mount -t nfs mocaccino-server:/srv/nfs/data /mnt/nfs/data
+</code></pre></td></tr></table>
+</div>
+</div><p>You can use the server&rsquo;s IP address instead of its hostname:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo mount -t nfs 192.168.1.10:/srv/nfs/data /mnt/nfs/data
+</code></pre></td></tr></table>
+</div>
+</div><p>Verify that the share is mounted:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ findmnt /mnt/nfs/data
+</code></pre></td></tr></table>
+</div>
+</div><p>The remote directory is now accessible through <code>/mnt/nfs/data</code>, subject to<br>
+the permissions configured on the server.</p>
+<h3 id="unmount-an-nfs-share"><strong>Unmount an NFS Share</strong></h3>
+<p>To disconnect the share:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo umount /mnt/nfs/data
+</code></pre></td></tr></table>
+</div>
+</div><p>Make sure no applications are using files on the mounted share before<br>
+unmounting it.</p>
+<h2 id="mount-nfs-shares-automatically"><strong>Mount NFS Shares Automatically</strong></h2>
+<p>To mount an NFS share automatically, add an entry to <code>/etc/fstab</code> on the<br>
+client.</p>
+<p>For example:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">mocaccino-server:/srv/nfs/data /mnt/nfs/data nfs defaults,_netdev,nofail <span style="color:#3677a9">0</span> <span style="color:#3677a9">0</span>
+</code></pre></td></tr></table>
+</div>
+</div><p>The options used above are:</p>
+<ul>
+<li><code>defaults</code>: Uses the default mount options.</li>
+<li><code>_netdev</code>: Identifies the mount as a network filesystem.</li>
+<li><code>nofail</code>: Allows the system to continue booting if the share is unavailable.</li>
+</ul>
+<p>If you prefer the share to be mounted when it is first accessed, you can<br>
+use systemd automount:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-shell" data-lang="shell">mocaccino-server:/srv/nfs/data /mnt/nfs/data nfs defaults,_netdev,nofail,x-systemd.automount <span style="color:#3677a9">0</span> <span style="color:#3677a9">0</span>
+</code></pre></td></tr></table>
+</div>
+</div><p>After editing <code>/etc/fstab</code>, reload systemd&rsquo;s configuration:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo systemctl daemon-reload
+</code></pre></td></tr></table>
+</div>
+</div><p>Test the configuration by mounting the entry:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo mount /mnt/nfs/data
+</code></pre></td></tr></table>
+</div>
+</div><p>For additional details, see <code>man fstab</code> and <code>man nfs</code>.</p>
+<h2 id="firewall-configuration"><strong>Firewall Configuration</strong></h2>
+<p>NFS traffic must be allowed through the firewall between the server and<br>
+its clients.</p>
+<p>For a typical NFSv4 setup, the server uses TCP port <code>2049</code>.</p>
+<p>NFSv3 also relies on additional RPC services, including <code>rpcbind</code> and<br>
+the mount daemon. These services may use additional ports, so firewall<br>
+configuration is more involved.</p>
+<p>Only allow NFS traffic from trusted clients or networks. Do not expose<br>
+NFS services directly to the public Internet.</p>
+<p>For more information about firewall configuration in MocaccinoOS, see<br>
+Network Configuration.</p>
+<h2 id="troubleshooting"><strong>Troubleshooting</strong></h2>
+<h3 id="the-client-cannot-connect-to-the-server"><strong>The Client Cannot Connect to the Server</strong></h3>
+<p>Check that the server is reachable:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ ping mocaccino-server
+</code></pre></td></tr></table>
+</div>
+</div><p>Verify that the NFS server is running:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ systemctl status nfs-server
+</code></pre></td></tr></table>
+</div>
+</div><p>Check the active exports:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo exportfs -v
+</code></pre></td></tr></table>
+</div>
+</div><p>Also verify that the firewall permits NFS traffic from the client.</p>
+<h3 id="the-export-is-not-available"><strong>The Export Is Not Available</strong></h3>
+<p>If a newly configured export does not appear, reload the export list:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo exportfs -arv
+</code></pre></td></tr></table>
+</div>
+</div><p>Check <code>/etc/exports</code> for syntax errors and make sure the exported directory<br>
+exists.</p>
+<h3 id="permission-denied"><strong>Permission Denied</strong></h3>
+<p>NFS access depends on both the export options and the normal Linux<br>
+permissions of the exported files and directories.</p>
+<p>Check:</p>
+<ul>
+<li>Whether the client&rsquo;s IP address is allowed by <code>/etc/exports</code>.</li>
+<li>Whether the export is configured as <code>rw</code> or <code>ro</code>.</li>
+<li>Whether the user has the correct UID and GID on both systems.</li>
+<li>Whether the directory and its contents have suitable ownership and permissions.</li>
+</ul>
+<p>Avoid using <code>no_root_squash</code> as a workaround for permission problems. It<br>
+allows remote root users to act as root on the server&rsquo;s exported filesystem<br>
+and can create a significant security risk.</p>
+<h3 id="inspect-nfs-logs"><strong>Inspect NFS Logs</strong></h3>
+<p>Use the system journal to inspect NFS-related messages:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo journalctl -u nfs-server -b
+</code></pre></td></tr></table>
+</div>
+</div><p>For kernel-level messages:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo journalctl -k -b | grep -i nfs
+</code></pre></td></tr></table>
+</div>
+</div><h2 id="further-reading"><strong>Further Reading</strong></h2>
+<ul>
+<li><a href="https://wiki.gentoo.org/wiki/NFS">Gentoo Wiki: NFS</a></li>
+<li><a href="https://wiki.gentoo.org/wiki/Nfs-utils">Gentoo Wiki: nfs-utils</a></li>
+<li><a href="https://man7.org/linux/man-pages/man5/exports.5.html">exports(5) manual</a></li>
+<li><a href="https://man7.org/linux/man-pages/man5/nfs.5.html">nfs(5) manual</a></li>
+<li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.mount.html">systemd.mount manual</a></li>
+</ul>
 
-<span style="color:#999;font-style:italic"># Share the /home/public directory to the entire subnet (less secure)</span>
-/home/public 192.168.1.0/24(ro,sync,no_subtree_check)
-</code></pre></td></tr></table>
-</div>
-</div><p>Key NFS Options:</p>
-<p>rw: Allows read and write access. Use ro for read-only.</p>
-<p>sync: Forces all writes to disk before replying. (Safer, but slightly slower).</p>
-<p>no_subtree_check: Disables the security check that verifies the exported path. Recommended for stability.</p>
-<h2 id="start-and-enable-the-nfs-service">Start and Enable the NFS Service</h2>
-<p>You must start and enable the NFS server service. In MocaccinoOS (using a standard init system):</p>
-<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
-<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
-</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
-</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">3
-</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">4
-</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">5
-</span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#999;font-style:italic"># Enable the service to start automatically on boot</span>
-$ sudo systemctl <span style="color:#24909d">enable</span> nfs-server
-
-<span style="color:#999;font-style:italic"># Start the service immediately</span>
-$ sudo systemctl start nfs-server
-</code></pre></td></tr></table>
-</div>
-</div><h2 id="export-the-shares">Export the Shares</h2>
-<p>If you modify /etc/exports while the service is running, you must refresh the export list without restarting the entire server:</p>
-<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
-<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
-</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
-</span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#999;font-style:italic"># Reloads the export file and prints all exports</span>
-$ sudo exportfs -arv
-</code></pre></td></tr></table>
-</div>
-</div><h2 id="client-mounting-example">Client Mounting (Example)</h2>
-<p>On a Linux client machine, the share can be mounted using the mount command. Replace mocaccino-server with your server&rsquo;s hostname or IP address:</p>
-<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
-<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
-</span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo mount mocaccino-server:/srv/nfs/data /mnt/mocaccino_data
-</code></pre></td></tr></table>
-</div>
-</div>
 	
 	
 	<div class="text-muted mt-5 pt-3 border-top">
-  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/90c5b9d2f2ce5e9ddd0bcc4cd72686f250fc6cd9">Update Samba (90c5b9d)</a>
+  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/5548c90bcaf59def5622bc2412a221a2d736496f">Update NFS (5548c90)</a>
 </div>
 
 </div>
