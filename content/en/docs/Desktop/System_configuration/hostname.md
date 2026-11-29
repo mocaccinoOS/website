@@ -1,7 +1,7 @@
 ---
 title: "Hostname and Computer Identity"
 linkTitle: "Hostname"
-weight: 2
+weight: 3
 description: >-
      Configure the hostname of your MocaccinoOS computer using hostnamectl.
 ---

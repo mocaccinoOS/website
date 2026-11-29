@@ -1,7 +1,7 @@
 ---
 title: "Hardware Information and Drivers"
 linkTitle: "Hardware and Drivers"
-weight: 10
+weight: 11
 description: >-
      Identify hardware components, inspect kernel drivers and firmware,
      and troubleshoot hardware support in MocaccinoOS.

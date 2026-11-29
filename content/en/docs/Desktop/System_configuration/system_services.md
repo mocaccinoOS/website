@@ -1,7 +1,7 @@
 ---
 title: "Managing System Services"
 linkTitle: "System Services"
-weight: 4
+weight: 5
 description: >-
      Manage systemd services in MocaccinoOS using systemctl.
 ---

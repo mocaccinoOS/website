@@ -1,7 +1,7 @@
 ---
 title: "Display and Monitor Configuration"
 linkTitle: "Display and Monitors"
-weight: 7
+weight: 8
 description: >-
      Configure display resolution, refresh rates, scaling and multiple monitors
      in MocaccinoOS.

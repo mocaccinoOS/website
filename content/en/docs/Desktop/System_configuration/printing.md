@@ -1,7 +1,7 @@
 ---
 title: "Printing"
 linkTitle: "Printing"
-weight: 11
+weight: 12
 description: >-
      Configure and manage local and network printers in MocaccinoOS
      using CUPS and desktop environment tools.

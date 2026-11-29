@@ -1,7 +1,7 @@
 ---
 title: "Network Configuration"
 linkTitle: "Network Configuration"
-weight: 6
+weight: 7
 description: >-
      Configure wired and wireless networking, static IP addresses,
      DNS and firewall settings in MocaccinoOS.

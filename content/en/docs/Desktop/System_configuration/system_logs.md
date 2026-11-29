@@ -1,7 +1,7 @@
 ---
 title: "System Logs and Troubleshooting"
 linkTitle: "System Logs"
-weight: 5
+weight: 6
 description: >-
      Inspect system logs, investigate errors and troubleshoot MocaccinoOS
      using journalctl.

@@ -1,7 +1,7 @@
 ---
 title: "Storage and Filesystem Management"
 linkTitle: "Storage and Filesystems"
-weight: 9
+weight: 10
 description: >-
      Identify storage devices, manage partitions and filesystems, mount
      additional disks and monitor storage usage in MocaccinoOS.

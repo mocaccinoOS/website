@@ -1,7 +1,7 @@
 ---
 title: "User and Group Management"
 linkTitle: "Users and Groups"
-weight: 3
+weight: 4
 description: >-
      Manage user accounts, passwords and group memberships in MocaccinoOS.
 ---

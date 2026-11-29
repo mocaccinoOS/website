@@ -1,7 +1,7 @@
 ---
 title: "Power Management"
 linkTitle: "Power Management"
-weight: 8
+weight: 9
 description: >-
      Configure power management, battery behaviour, suspend and hibernation
      in MocaccinoOS.
