@@ -22,7 +22,7 @@ $ hostnamectl
 
 To display only the static hostname:
 
-```
+```bash
 $ hostnamectl --static
 ```
 
@@ -32,7 +32,7 @@ To change the hostname, use the `hostname` operation of `hostnamectl`.
 
 For example, to set the hostname to `mocaccino-pc`, run:
 
-```
+```bash
 $ sudo hostnamectl hostname mocaccino-pc
 ```
 
@@ -40,7 +40,7 @@ The change takes effect immediately. You do not need to reboot the system.
 
 You can verify the new hostname with:
 
-```
+```bash
 $ hostnamectl
 ```
 
@@ -56,7 +56,7 @@ Systemd distinguishes between three types of hostname:
 
 To view each value, use:
 
-```
+```bash
 $ hostnamectl --static
 $ hostnamectl --transient
 $ hostnamectl --pretty
@@ -64,7 +64,7 @@ $ hostnamectl --pretty
 
 To set a descriptive pretty hostname, run:
 
-```
+```bash
 $ sudo hostnamectl --pretty set-hostname "Mocaccino Desktop"
 ```
 
@@ -76,7 +76,7 @@ The static hostname is stored in `/etc/hostname`. When using `hostnamectl`, syst
 
 You can inspect its contents with:
 
-```
+```bash
 $ cat /etc/hostname
 ```
 
@@ -88,7 +88,7 @@ The `/etc/hosts` file maps hostnames to IP addresses. It can be used to define l
 
 For example:
 
-```
+```bash
 127.0.0.1    localhost
 ::1          localhost
 192.168.1.10 nas.home.lan nas
@@ -103,7 +103,7 @@ On MocaccinoOS, which uses systemd, changing the hostname with `hostnamectl` is 
 
 For more information about `hostnamectl`, consult its manual page:
 
-```
+```bash
 $ man hostnamectl
 ```
 
