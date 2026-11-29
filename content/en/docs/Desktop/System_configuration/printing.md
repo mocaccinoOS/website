@@ -1,9 +1,12 @@
 ---
 title: "Printing"
 linkTitle: "Printing"
-weight: 60
+weight: 11
 description: >-
-  Set up and manage printers on MocaccinoOS using CUPS.
+     Configure and manage local and network printers in MocaccinoOS
+     using CUPS and desktop environment tools.
+aliases:
+  - /docs/desktop/printing/
 ---
 
 # Printing
@@ -69,7 +72,7 @@ Most modern network printers support **IPP** (Internet Printing Protocol). To ad
 3. Select **Internet Printing Protocol (IPP)** as the connection type.
 4. Enter the printer URI in the **Connection** field:
 
-```
+```shell
 ipp://<printer-ip-address>/ipp/print
 ```
 
@@ -81,7 +84,7 @@ If a printer is shared by another machine running CUPS on your network, it may b
 
 If it does not appear, add it manually using:
 
-```
+```shell
 ipp://<host-ip>:631/printers/<printer-name>
 ```
 
@@ -92,7 +95,7 @@ To connect to a printer shared by a Windows PC:
 1. Select **Windows Printer via SAMBA** as the connection type.
 2. Enter the SMB URI:
 
-```
+```shell
 smb://<host-ip>/<printer-name>
 ```
 
