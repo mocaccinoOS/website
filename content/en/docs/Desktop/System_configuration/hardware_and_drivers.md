@@ -45,7 +45,7 @@ $ lspci -nnk
 
 Example output:
 
-```text
+```shell
 03:00.0 Network controller [0280]: Intel Corporation Wi-Fi 6 AX200 [8086:2723]
         Subsystem: Intel Corporation Device [8086:0084]
         Kernel driver in use: iwlwifi
@@ -269,41 +269,92 @@ Firmware is commonly required by:
 - Bluetooth adapters.
 - Other specialised devices.
 
-Firmware files are normally provided through the distribution's firmware
-packages and installed under:
+MocaccinoOS packages Linux firmware separately. The original
+`linux-firmware` collection is split into individual packages, with each
+firmware directory provided as its own package under the `firmware/`
+category.
 
-```text
-/lib/firmware/
+For example:
+
+- `firmware/i915` provides firmware for Intel integrated graphics.
+- `firmware/nvidia` provides firmware for NVIDIA graphics hardware.
+- `firmware/matrox` provides firmware for Matrox graphics hardware.
+
+Most commonly required firmware packages are preinstalled in MocaccinoOS.
+However, some hardware may require an additional firmware package.
+
+### List Installed Firmware Packages
+
+To list installed firmware packages:
+
+```bash
+$ sudo luet search firmware/ -q --installed
 ```
 
-When a driver initializes a device, the kernel requests the required
-firmware file.
+### Search Available Firmware Packages
 
-If the firmware is missing, the device may not function correctly even
-when its kernel driver is available.
+To list all available firmware packages, including those that are not
+installed:
+
+```bash
+$ sudo luet search firmware/
+```
+
+The output includes the package name, version, description, repository
+and installation status.
+
+For example:
+
+```shell
+> firmware/i915-20261019
+ -> Category: firmware
+ -> Name: i915
+ -> Version: 20261019
+ -> Description: Microcode and firmware blobs required by Intel integrated graphics (i915 driver), covering GPU initialization and display features.
+ -> Repository: mocaccino-desktop
+ -> Uri: https://git.kernel.org/?p=linux/kernel/git/firmware/linux-firmware.git
+ -> Installed: true
+
+> firmware/matrox-20261019
+ -> Category: firmware
+ -> Name: matrox
+ -> Version: 20261019
+ -> Description: Firmware for Matrox video / graphics hardware, used in legacy graphics cards and display subsystems.
+ -> Repository: mocaccino-desktop
+ -> Uri: https://git.kernel.org/?p=linux/kernel/git/firmware/linux-firmware.git
+ -> Installed: false
+```
+
+### Install Additional Firmware
+
+If a required firmware package is not installed, install it using Luet.
+
+For example, to install the Matrox firmware package:
+
+```bash
+$ sudo luet install firmware/matrox
+```
+
+Replace `firmware/matrox` with the package corresponding to your hardware.
+
+After installation, some devices may require a driver reload or system
+restart before the firmware is used.
 
 ### Check for Missing Firmware
 
-Inspect kernel messages for firmware-related errors:
+If a device does not work correctly, inspect the kernel log for firmware
+loading errors:
 
 ```bash
 $ sudo journalctl -k -b | grep -i firmware
 ```
 
-You can also inspect the kernel log for general errors:
-
-```bash
-$ sudo journalctl -k -b | grep -iE 'error|failed|timeout'
-```
-
 Messages indicating that firmware could not be loaded usually identify
 the missing filename.
 
-Check whether the requested file exists under `/lib/firmware/` and verify
-that the appropriate firmware package is installed.
-
-MocaccinoOS users should use the distribution's package management tools
-to install or update firmware packages.
+Use the hardware information from `lspci -nnk` or `lsusb` to identify
+the device and its driver. Then check whether the corresponding firmware
+package is installed.
 
 > **Note:** Firmware availability depends on the hardware and its driver.
 > Installing a general firmware collection does not guarantee support for
