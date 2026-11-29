@@ -21,7 +21,7 @@ We use GitHub to host code, to track issues and feature requests, as well as acc
 
 ## Stay in touch
 
-Join us in [Slack](https://luet.slack.com/join/shared_invite/enQtOTQxMjcyNDQ0MDUxLWQ5ODVlNTI1MTYzNDRkYzkyYmM1YWE5YjM0NTliNDEzNmQwMTkxNDRhNDIzM2Y5NDBlOTZjZTYxYWQyNDE4YzY#/) and hang out with the community! It will be much easier to get started and take your first steps toward contributing to the project.
+Join us in [Discord](https://discord.gg/4nrpXkS) and hang out with the community! It will be much easier to get started and take your first steps toward contributing to the project.
 
 ## All Code Changes Happen Through Pull Requests
 Pull requests are the best way to propose changes to the codebase. We actively welcome your pull requests:
