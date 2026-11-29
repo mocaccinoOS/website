@@ -2,7 +2,6 @@
 title: "Using the command shell"
 linkTitle: "Using the command shell"
 weight: 1
-date: 2019-12-14
 description: >
   Using Luet commands in the command shell
 ---
@@ -16,9 +15,7 @@ Luet does not recognize packages installed on top of its layers (e.g., by Flatpa
 This command updates your repository database.
 
 ```bash
-
 $ sudo luet repo update
-
 ```
 
 ## Installing a package
@@ -26,17 +23,13 @@ $ sudo luet repo update
 To install a package with `luet`, simply run:
 
 ```bash
-
 $ sudo luet install <package_name>
-
 ```
 Be sure you write the full package name that includes the category. 
 So if you are installing for example `neofetch`:
 
 ```bash
-
 $ sudo luet install apps/neofetch
-
 ```
 
 ## Uninstalling a package
@@ -44,9 +37,7 @@ $ sudo luet install apps/neofetch
 To uninstall a package with `luet`, simply run:
 
 ```bash
-
 $ sudo luet uninstall <package_name>
-
 ```
 
 ## Upgrading the system
@@ -54,9 +45,7 @@ $ sudo luet uninstall <package_name>
 To upgrade your system, simply run:
 
 ```bash
-
 $ sudo luet upgrade
-
 ```
 
 ## Searching a package
@@ -64,25 +53,19 @@ $ sudo luet upgrade
 To search a package:
 
 ```bash
-
 $ sudo luet search <regex>
-
 ```
 
 To search a package and display results in a table:
 
 ```bash
-
 $ sudo luet search --table <regex>
-
 ```
 
 To look into the installed packages:
 
 ```bash
-
 $ sudo luet search --installed <regex>
-
 ```
 
 Note: the regex argument is optional
@@ -95,26 +78,20 @@ Search can return results in the terminal in different ways: as terminal output,
 #### JSON
 
 ```bash
-
 $ sudo luet search --json <regex>
-
 ```
 
 #### YAML
 
 ```bash
-
 $ sudo luet search --yaml <regex>
-
 ```
 
 #### Tabular
 
 
 ```bash
-
 $ sudo luet search --table <regex>
-
 ```
 
 ## Luet Package Search (GUI tool)
@@ -126,9 +103,7 @@ The Luet gui tool is still under development but considered stable.
 If you prefer a graphical tool to perform simple tasks you can consider installing [Vajo](/docs/desktop/luet/vajo/)
 
 ```bash
-
 $ sudo luet install apps/vajo
-
 ```
 
 ## References
