@@ -7913,7 +7913,7 @@ $ cat /sys/kernel/sched_ext/root/ops
 &lt;h2 id=&#34;we-develop-with-github&#34;&gt;We Develop with GitHub&lt;/h2&gt;
 &lt;p&gt;We use GitHub to host code, to track issues and feature requests, as well as accept pull requests.&lt;/p&gt;
 &lt;h2 id=&#34;stay-in-touch&#34;&gt;Stay in touch&lt;/h2&gt;
-&lt;p&gt;Join us in &lt;a href=&#34;https://luet.slack.com/join/shared_invite/enQtOTQxMjcyNDQ0MDUxLWQ5ODVlNTI1MTYzNDRkYzkyYmM1YWE5YjM0NTliNDEzNmQwMTkxNDRhNDIzM2Y5NDBlOTZjZTYxYWQyNDE4YzY#/&#34;&gt;Slack&lt;/a&gt; and hang out with the community! It will be much easier to get started and take your first steps toward contributing to the project.&lt;/p&gt;
+&lt;p&gt;Join us in &lt;a href=&#34;https://discord.gg/4nrpXkS&#34;&gt;Discord&lt;/a&gt; and hang out with the community! It will be much easier to get started and take your first steps toward contributing to the project.&lt;/p&gt;
 &lt;h2 id=&#34;all-code-changes-happen-through-pull-requests&#34;&gt;All Code Changes Happen Through Pull Requests&lt;/h2&gt;
 &lt;p&gt;Pull requests are the best way to propose changes to the codebase. We actively welcome your pull requests:&lt;/p&gt;
 &lt;ol&gt;
