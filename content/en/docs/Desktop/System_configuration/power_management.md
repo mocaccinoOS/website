@@ -113,8 +113,7 @@ If power is completely lost while suspended, unsaved work may be lost.
 
 To suspend the system:
 
-bash
-```
+```bash
 $ sudo systemctl suspend
 ```
 
