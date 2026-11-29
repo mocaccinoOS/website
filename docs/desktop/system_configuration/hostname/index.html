@@ -25,12 +25,12 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://www.mocaccino.org/docs/desktop/system_configuration/hostname/" /><meta property="article:section" content="docs" />
 
-<meta property="article:modified_time" content="2026-11-29T10:44:35+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
+<meta property="article:modified_time" content="2026-11-29T10:53:27+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
 
 <meta itemprop="name" content="Hostname and Computer Identity">
 <meta itemprop="description" content="Configure the hostname of your MocaccinoOS computer using hostnamectl.">
-<meta itemprop="dateModified" content="2026-11-29T10:44:35+01:00" />
-<meta itemprop="wordCount" content="419">
+<meta itemprop="dateModified" content="2026-11-29T10:53:27+01:00" />
+<meta itemprop="wordCount" content="432">
 <meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="Hostname and Computer Identity"/>
 <meta name="twitter:description" content="Configure the hostname of your MocaccinoOS computer using hostnamectl."/>
@@ -154,7 +154,7 @@
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="/offline-search-index.30ddb788a3f6ae4912874391902b264c.json"
+  data-offline-search-index-json-src="/offline-search-index.8275a3514525f4e9b77169e47f2cd607.json"
   data-offline-search-base-href="/"
   data-offline-search-max-results="10"
 >
@@ -177,7 +177,7 @@
   aria-label="Search this site…"
   autocomplete="off"
   
-  data-offline-search-index-json-src="/offline-search-index.30ddb788a3f6ae4912874391902b264c.json"
+  data-offline-search-index-json-src="/offline-search-index.8275a3514525f4e9b77169e47f2cd607.json"
   data-offline-search-base-href="/"
   data-offline-search-max-results="10"
 >
@@ -448,15 +448,36 @@
 </code></pre></td></tr></table>
 </div>
 </div><p>To display only the static hostname:</p>
-<pre tabindex="0"><code>$ hostnamectl --static
-</code></pre><h2 id="changing-the-hostname"><strong>Changing the hostname</strong></h2>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ hostnamectl --static
+</code></pre></td></tr></table>
+</div>
+</div><h2 id="changing-the-hostname"><strong>Changing the hostname</strong></h2>
 <p>To change the hostname, use the <code>hostname</code> operation of <code>hostnamectl</code>.</p>
 <p>For example, to set the hostname to <code>mocaccino-pc</code>, run:</p>
-<pre tabindex="0"><code>$ sudo hostnamectl hostname mocaccino-pc
-</code></pre><p>The change takes effect immediately. You do not need to reboot the system.</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo hostnamectl hostname mocaccino-pc
+</code></pre></td></tr></table>
+</div>
+</div><p>The change takes effect immediately. You do not need to reboot the system.</p>
 <p>You can verify the new hostname with:</p>
-<pre tabindex="0"><code>$ hostnamectl
-</code></pre><p>Choose a hostname that is easy to recognize on your local network. For compatibility, use lowercase letters, numbers and hyphens. Avoid spaces and do not begin or end the hostname with a hyphen.</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ hostnamectl
+</code></pre></td></tr></table>
+</div>
+</div><p>Choose a hostname that is easy to recognize on your local network. For compatibility, use lowercase letters, numbers and hyphens. Avoid spaces and do not begin or end the hostname with a hyphen.</p>
 <h2 id="static-transient-and-pretty-hostnames"><strong>Static, transient and pretty hostnames</strong></h2>
 <p>Systemd distinguishes between three types of hostname:</p>
 <ul>
@@ -465,30 +486,70 @@
 <li><strong>Pretty hostname:</strong> A descriptive, human-friendly name that may contain spaces and special characters.</li>
 </ul>
 <p>To view each value, use:</p>
-<pre tabindex="0"><code>$ hostnamectl --static
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">3
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ hostnamectl --static
 $ hostnamectl --transient
 $ hostnamectl --pretty
-</code></pre><p>To set a descriptive pretty hostname, run:</p>
-<pre tabindex="0"><code>$ sudo hostnamectl --pretty set-hostname &quot;Mocaccino Desktop&quot;
-</code></pre><p>The pretty hostname is intended for display purposes. The static hostname remains the system&rsquo;s network identifier.</p>
+</code></pre></td></tr></table>
+</div>
+</div><p>To set a descriptive pretty hostname, run:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ sudo hostnamectl --pretty set-hostname <span style="color:#ed9d13">&#34;Mocaccino Desktop&#34;</span>
+</code></pre></td></tr></table>
+</div>
+</div><p>The pretty hostname is intended for display purposes. The static hostname remains the system&rsquo;s network identifier.</p>
 <h2 id="the-etchostname-file"><strong>The /etc/hostname file</strong></h2>
 <p>The static hostname is stored in <code>/etc/hostname</code>. When using <code>hostnamectl</code>, systemd updates this file automatically.</p>
 <p>You can inspect its contents with:</p>
-<pre tabindex="0"><code>$ cat /etc/hostname
-</code></pre><p>Normally, you should use <code>hostnamectl</code> to change the hostname instead of editing this file directly.</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ cat /etc/hostname
+</code></pre></td></tr></table>
+</div>
+</div><p>Normally, you should use <code>hostnamectl</code> to change the hostname instead of editing this file directly.</p>
 <h2 id="the-etchosts-file"><strong>The /etc/hosts file</strong></h2>
 <p>The <code>/etc/hosts</code> file maps hostnames to IP addresses. It can be used to define local names for computers and other devices that are not resolved by your network&rsquo;s DNS server.</p>
 <p>For example:</p>
-<pre tabindex="0"><code>127.0.0.1    localhost
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">2
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">3
+</span><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">4
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">127.0.0.1    localhost
 ::1          localhost
 192.168.1.10 nas.home.lan nas
 192.168.1.20 printer.home.lan printer
-</code></pre><p>The addresses above are examples; replace them with the addresses and names used on your network.</p>
+</code></pre></td></tr></table>
+</div>
+</div><p>The addresses above are examples; replace them with the addresses and names used on your network.</p>
 <p>On MocaccinoOS, which uses systemd, changing the hostname with <code>hostnamectl</code> is normally sufficient. You do not need to add the hostname to <code>/etc/hosts</code> just to set the system hostname. Only add entries when you need local name-to-address mappings, and take care not to remove existing entries.</p>
 <h2 id="additional-information"><strong>Additional information</strong></h2>
 <p>For more information about <code>hostnamectl</code>, consult its manual page:</p>
-<pre tabindex="0"><code>$ man hostnamectl
-</code></pre><p>You can also consult the Gentoo Handbook:</p>
+<div class="highlight"><div style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4">
+<table style="border-spacing:0;padding:0;margin:0;border:0;width:auto;overflow:auto;display:block;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code><span style="margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#686868">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">$ man hostnamectl
+</code></pre></td></tr></table>
+</div>
+</div><p>You can also consult the Gentoo Handbook:</p>
 <ul>
 <li><a href="https://wiki.gentoo.org/wiki/Handbook:AMD64/Installation/System">Gentoo Wiki – Configuring the system</a></li>
 <li><a href="https://www.freedesktop.org/software/systemd/man/latest/hostnamectl.html">systemd – hostnamectl</a></li>
@@ -497,7 +558,7 @@ $ hostnamectl --pretty
 	
 	
 	<div class="text-muted mt-5 pt-3 border-top">
-  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/43f8b6cd4503ac6025ccfcaea492d52d5fdc4328">Add Hostname and Computer Identity (43f8b6c)</a>
+  Last modified November 29, 2026: <a href="https://github.com/MocaccinoOS/website/commit/3a79ac71e62e283a083844c3a6e10dda4bacedff">update Hostname and Computer Identity (3a79ac7)</a>
 </div>
 
 </div>
