@@ -23,11 +23,14 @@ This guide covers configuring both roles in MocaccinoOS.
 ## Requirements
 
 NFS support requires the NFS utilities and appropriate kernel support.
-The `nfs-utils` package provides the server and client utilities.
 
-The server and client must be able to communicate over the network. For
-reliable access, it is recommended to use stable IP addresses or hostnames
-that can be resolved consistently.
+The `nfs-utils` package, included in the `layers/sys-fs` layer, provides
+the NFS server and client utilities. It is already installed in
+MocaccinoOS, so no additional package installation is required.
+
+The server and client must be able to communicate over the network.
+For reliable access, it is recommended to use stable IP addresses or
+hostnames that can be resolved consistently.
 
 The examples below use:
 
