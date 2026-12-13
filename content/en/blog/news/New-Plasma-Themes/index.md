@@ -2,6 +2,7 @@
 title: "New Plasma Themes Coming to MocaccinoOS"
 linkTitle: "New Plasma Themes Coming to MocaccinoOS"
 date: 2026-06-25
+author: "Joost Ruis"
 description: >-
     New Plasma Themes Coming to MocaccinoOS
 ---
