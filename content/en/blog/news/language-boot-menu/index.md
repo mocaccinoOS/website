@@ -6,7 +6,7 @@ author: "Joost Ruis"
 
 We are working on a new feature for the MocaccinoOS live ISOs: choosing your language straight from the boot menu. Select it, and the live session starts in that language, so you can try the system and go through the installer without changing settings first.
 
-![The MocaccinoOS XFCE live session and installer running in Russian](Снимок%20экрана_2026-12-13_22-32-01.png)
+![The MocaccinoOS XFCE live session and installer running in Russian](feature.png)
 
 ## Which languages?
 
