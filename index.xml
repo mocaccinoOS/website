@@ -13,6 +13,39 @@
     
     
     <item>
+      <title>Blog: Coming soon: pick your language at boot</title>
+      <link>https://www.mocaccino.org/blog/2026/12/13/coming-soon-pick-your-language-at-boot/</link>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.mocaccino.org/blog/2026/12/13/coming-soon-pick-your-language-at-boot/</guid>
+      <description>
+        
+        
+        &lt;p&gt;We are working on a new feature for the MocaccinoOS live ISOs: choosing your language straight from the boot menu. Select it, and the live session starts in that language, so you can try the system and go through the installer without changing settings first.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;%D0%A1%D0%BD%D0%B8%D0%BC%D0%BE%D0%BA%20%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0_2026-12-13_22-32-01.png&#34; alt=&#34;The MocaccinoOS XFCE live session and installer running in Russian&#34;&gt;&lt;/p&gt;
+&lt;h2 id=&#34;which-languages&#34;&gt;Which languages?&lt;/h2&gt;
+&lt;p&gt;Next to the default English entry, the menu currently offers:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Português (Brasil)&lt;/li&gt;
+&lt;li&gt;Español (Latinoamérica) and Español (España)&lt;/li&gt;
+&lt;li&gt;Deutsch&lt;/li&gt;
+&lt;li&gt;Français&lt;/li&gt;
+&lt;li&gt;Italiano&lt;/li&gt;
+&lt;li&gt;Japanese&lt;/li&gt;
+&lt;li&gt;Russian&lt;/li&gt;
+&lt;li&gt;Chinese (Simplified)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The last three are listed by their English names, because the boot menu can&amp;rsquo;t reliably display their own scripts.&lt;/p&gt;
+&lt;h2 id=&#34;how-it-works&#34;&gt;How it works&lt;/h2&gt;
+&lt;p&gt;On UEFI systems, pick your language from the menu. On older BIOS systems, type the language code at the &lt;code&gt;boot:&lt;/code&gt; prompt, for example &lt;code&gt;pt_BR&lt;/code&gt; or &lt;code&gt;ja_JP&lt;/code&gt;, and press Enter.&lt;/p&gt;
+&lt;h2 id=&#34;still-in-progress&#34;&gt;Still in progress&lt;/h2&gt;
+&lt;p&gt;This is an upcoming feature, so details may change. Typing in Japanese or Chinese needs additional input method setup, and you may still come across some English text here and there.&lt;/p&gt;
+&lt;p&gt;Have a language you would like to see, or spotted a translation that looks off? Let us know.&lt;/p&gt;
+
+      </description>
+    </item>
+    
+    <item>
       <title>Blog: MocaccinoOS v26.12</title>
       <link>https://www.mocaccino.org/blog/2026/12/01/mocaccinoos-v26.12/</link>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
