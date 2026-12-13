@@ -2,6 +2,7 @@
 title: "New: optional x86-64-v3 builds, zero risk for everyone else"
 linkTitle: "New: optional x86-64-v3 builds, zero risk for everyone else"
 date: 2026-08-05
+author: "Joost Ruis"
 description: >-
     New: optional x86-64-v3 builds, zero risk for everyone else
 ---
@@ -34,7 +35,7 @@ This isn't a MocaccinoOS invention — it's a mechanism glibc itself has support
 
 That fallback is the whole point. There's no detection script to write, no config file to maintain, no risk of breaking anything for CPUs that don't qualify. Older and newer hardware use the exact same package tree; only the dynamic linker's own runtime decision differs.
 
-![Hwcaps diagram](mocaccino-hwcaps-diagram.svg)
+![Hwcaps diagram](feature.svg)
 
 ## How to get it, for now
 
