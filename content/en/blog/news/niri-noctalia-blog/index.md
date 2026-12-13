@@ -2,6 +2,7 @@
 title: "Niri + Noctalia on MocaccinoOS"
 linkTitle: "Niri + Noctalia on MocaccinoOS"
 date: 2026-06-12
+author: "Joost Ruis"
 description: >-
     Niri + Noctalia on MocaccinoOS
 ---
@@ -12,7 +13,7 @@ It started like many things do in open source — with a question in the Discord
 
 Someone popped into the channel asking if anyone had managed to get niri running on MocaccinoOS with the Noctalia shell. They'd heard good things about the scrollable-tiling Wayland compositor and wanted to try something different from the usual desktop environments MocaccinoOS ships. Nobody had documented it yet, so I decided to figure it out.
 
-![Noctalia on niri](niri-noctalia.png)
+![Noctalia on niri](feature.png)
 
 ## Installing the Pieces
 
