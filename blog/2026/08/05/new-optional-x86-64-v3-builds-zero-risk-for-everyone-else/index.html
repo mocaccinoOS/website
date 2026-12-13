@@ -23,15 +23,16 @@
 <meta property="og:title" content="New: optional x86-64-v3 builds, zero risk for everyone else" />
 <meta property="og:description" content="New: optional x86-64-v3 builds, zero risk for everyone else" />
 <meta property="og:type" content="article" />
-<meta property="og:url" content="https://www.mocaccino.org/blog/2026/08/05/new-optional-x86-64-v3-builds-zero-risk-for-everyone-else/" /><meta property="article:section" content="blog" />
+<meta property="og:url" content="https://www.mocaccino.org/blog/2026/08/05/new-optional-x86-64-v3-builds-zero-risk-for-everyone-else/" /><meta property="og:image" content="https://www.mocaccino.org/blog/2026/08/05/new-optional-x86-64-v3-builds-zero-risk-for-everyone-else/feature.svg"/><meta property="article:section" content="blog" />
 <meta property="article:published_time" content="2026-08-05T00:00:00+00:00" />
-<meta property="article:modified_time" content="2026-12-14T00:07:11+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
+<meta property="article:modified_time" content="2026-12-14T00:08:17+01:00" /><meta property="og:site_name" content="MocaccinoOS" />
 
 <meta itemprop="name" content="New: optional x86-64-v3 builds, zero risk for everyone else">
 <meta itemprop="description" content="New: optional x86-64-v3 builds, zero risk for everyone else"><meta itemprop="datePublished" content="2026-08-05T00:00:00+00:00" />
-<meta itemprop="dateModified" content="2026-12-14T00:07:11+01:00" />
-<meta itemprop="wordCount" content="1062">
-<meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary"/>
+<meta itemprop="dateModified" content="2026-12-14T00:08:17+01:00" />
+<meta itemprop="wordCount" content="1062"><meta itemprop="image" content="https://www.mocaccino.org/blog/2026/08/05/new-optional-x86-64-v3-builds-zero-risk-for-everyone-else/feature.svg">
+<meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://www.mocaccino.org/blog/2026/08/05/new-optional-x86-64-v3-builds-zero-risk-for-everyone-else/feature.svg"/>
 <meta name="twitter:title" content="New: optional x86-64-v3 builds, zero risk for everyone else"/>
 <meta name="twitter:description" content="New: optional x86-64-v3 builds, zero risk for everyone else"/>
 
@@ -344,7 +345,7 @@
 	<h1>New: optional x86-64-v3 builds, zero risk for everyone else</h1>
 	<div class="lead">New: optional x86-64-v3 builds, zero risk for everyone else</div>
 	<div class="td-byline mb-4">
-		
+		By <b>Joost Ruis</b> |
 		<time datetime="2026-08-05" class="text-muted">Wednesday, August 05, 2026</time>
 	</div>
 	<header class="article-meta">
@@ -379,7 +380,7 @@
 <p>We rebuild a specific set of graphics and media libraries — currently <strong>Mesa, Vulkan-loader, libepoxy, libglvnd, GLEW, FFmpeg, and OpenAL</strong>, with more planned — at the x86-64-v3 level, and install the resulting shared libraries into a special directory: <code>/usr/lib64/glibc-hwcaps/x86-64-v3/</code>.</p>
 <p>This isn&rsquo;t a MocaccinoOS invention — it&rsquo;s a mechanism glibc itself has supported since 2.33. The dynamic linker checks, at every process launch, whether the running CPU supports v3. If it does, it transparently prefers the optimized version of any library it finds there. If it doesn&rsquo;t, it falls straight through to the normal library your system already has — the same one every other MocaccinoOS install uses.</p>
 <p>That fallback is the whole point. There&rsquo;s no detection script to write, no config file to maintain, no risk of breaking anything for CPUs that don&rsquo;t qualify. Older and newer hardware use the exact same package tree; only the dynamic linker&rsquo;s own runtime decision differs.</p>
-<p><img src="mocaccino-hwcaps-diagram.svg" alt="Hwcaps diagram"></p>
+<p><img src="feature.svg" alt="Hwcaps diagram"></p>
 <h2 id="how-to-get-it-for-now">How to get it, for now</h2>
 <p>This isn&rsquo;t shipped by default, and isn&rsquo;t (yet) part of the graphical installer. Right now, it&rsquo;s an opt-in layer you install manually if you want it and your CPU supports it. We may add it as a selectable option in Calamares down the line, but we&rsquo;d rather ship something solid and tested manually first than rush a default that isn&rsquo;t proven yet.</p>
 <p>To install run this command: <code> $ sudo luet install layers/X-v3</code></p>
