@@ -181,10 +181,17 @@ enable = false
         desc = "Join us on the official Telegram group!"
 
 [[params.links.user]]
-	name = "Twitter"
-	url = "https://twitter.com/MocaccinoOs"
-	icon = "fab fa-twitter"
-        desc = "Follow us on Twitter!"
+        name = "Mastodon"
+        url = "https://fosstodon.org/@mocaccinoos"
+        icon = "fab fa-mastodon"
+        desc = "Follow us on Mastodon!"
+        rel = "me"
+
+#[[params.links.user]]
+#	name = "Twitter"
+#	url = "https://twitter.com/MocaccinoOs"
+#	icon = "fab fa-twitter"
+#        desc = "Follow us on Twitter!"
 
 [[params.links.user]]
         name = "Matrix chat"
