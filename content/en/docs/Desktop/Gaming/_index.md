@@ -75,15 +75,14 @@ After installation, start Steam from your application menu and sign in to your a
 
 [Proton](https://github.com/ValveSoftware/Proton) is a compatibility layer developed by Valve that allows many Windows games to run on Linux. It is integrated into Steam and can be selected individually for each game.
 
-To enable Proton for a game:
+To choose a Proton version for a game:
 
 1. Open your Steam Library.
 2. Right-click the game and select **Properties**.
 3. Open **Compatibility**.
-4. Enable **Force the use of a specific Steam Play compatibility tool**.
-5. Select the Proton version you want to use.
+4. Under **Select compatibility tool**, choose the Proton version you want to use. Choose **Default** to go back.
 
-You can also enable Proton for all supported games through Steam's Compatibility settings.
+Games without a native Linux version use Proton by default, so you only need this to pick another version. If a game does have a native version, selecting Proton switches it to the Windows build: Steam may download the game again and your saves may not carry over. Back them up first; see [switching between the native and Proton versions](https://steamvaults.org/blog/steam-linux-native-vs-proton-build#switch).
 
 Not every Windows game works perfectly with Proton. Compatibility can vary depending on the game, its launcher and any anti-cheat technology it uses.
 
