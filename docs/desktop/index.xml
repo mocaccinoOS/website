@@ -83,15 +83,14 @@
 &lt;/div&gt;&lt;p&gt;After installation, start Steam from your application menu and sign in to your account.&lt;/p&gt;
 &lt;h3 id=&#34;proton&#34;&gt;Proton&lt;/h3&gt;
 &lt;p&gt;&lt;a href=&#34;https://github.com/ValveSoftware/Proton&#34;&gt;Proton&lt;/a&gt; is a compatibility layer developed by Valve that allows many Windows games to run on Linux. It is integrated into Steam and can be selected individually for each game.&lt;/p&gt;
-&lt;p&gt;To enable Proton for a game:&lt;/p&gt;
+&lt;p&gt;To choose a Proton version for a game:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;Open your Steam Library.&lt;/li&gt;
 &lt;li&gt;Right-click the game and select &lt;strong&gt;Properties&lt;/strong&gt;.&lt;/li&gt;
 &lt;li&gt;Open &lt;strong&gt;Compatibility&lt;/strong&gt;.&lt;/li&gt;
-&lt;li&gt;Enable &lt;strong&gt;Force the use of a specific Steam Play compatibility tool&lt;/strong&gt;.&lt;/li&gt;
-&lt;li&gt;Select the Proton version you want to use.&lt;/li&gt;
+&lt;li&gt;Under &lt;strong&gt;Select compatibility tool&lt;/strong&gt;, choose the Proton version you want to use. Choose &lt;strong&gt;Default&lt;/strong&gt; to go back.&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;You can also enable Proton for all supported games through Steam&amp;rsquo;s Compatibility settings.&lt;/p&gt;
+&lt;p&gt;Games without a native Linux version use Proton by default, so you only need this to pick another version. If a game does have a native version, selecting Proton switches it to the Windows build: Steam may download the game again and your saves may not carry over. Back them up first; see &lt;a href=&#34;https://steamvaults.org/blog/steam-linux-native-vs-proton-build#switch&#34;&gt;switching between the native and Proton versions&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Not every Windows game works perfectly with Proton. Compatibility can vary depending on the game, its launcher and any anti-cheat technology it uses.&lt;/p&gt;
 &lt;h3 id=&#34;proton-ge&#34;&gt;Proton GE&lt;/h3&gt;
 &lt;p&gt;&lt;a href=&#34;https://github.com/GloriousEggroll/proton-ge-custom&#34;&gt;Proton GE&lt;/a&gt; is a community-maintained version of Proton that includes additional patches and fixes not necessarily available in Valve&amp;rsquo;s standard releases.&lt;/p&gt;
