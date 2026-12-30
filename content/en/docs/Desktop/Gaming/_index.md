@@ -1,7 +1,7 @@
 ---
 title: "Gaming"
 linkTitle: "Gaming"
-weight: 6
+weight: 50
 description: >-
      Set up gaming on MocaccinoOS with Steam, Proton, NVIDIA drivers,
      game launchers and performance monitoring tools.
